@@ -1,0 +1,3569 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>BALI 2026.12 · 11天全要素旅居手册 | Apple × 1mage.ai</title>
+  <style>
+    /* Pure Monochrome Apple × 1mage.ai Design System */
+    :root {
+      --bg-canvas: #F5F5F7;
+      --bg-white: #FFFFFF;
+      --bg-black: #0D0D0F;
+      --bg-black-elev: #1A1A1D;
+      --bg-soft: #EBEBF0;
+      --ink-black: #1D1D1F;
+      --ink-dark: #3A3A3C;
+      --ink-muted: #6E6E73;
+      --ink-light: #86868B;
+      --ink-on-dark: #F5F5F7;
+      --ink-on-dark-muted: #A1A1A6;
+      --line-light: rgba(0, 0, 0, 0.08);
+      --line-dark: rgba(255, 255, 255, 0.12);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "SFMono-Regular", ui-monospace, "JetBrains Mono", Menlo, monospace;
+      --r-stage: 28px;
+      --r-card: 22px;
+      --r-inner: 14px;
+      --r-pill: 980px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    ::selection { background: #1D1D1F; color: #FFFFFF; }
+
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background-color: var(--bg-canvas);
+      color: var(--ink-black);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    table, .tabular { font-variant-numeric: tabular-nums; }
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Apple Floating Frosted Monochrome Nav */
+    .nav-shell {
+      position: sticky;
+      top: 14px;
+      z-index: 80;
+      padding: 0 24px;
+      pointer-events: none;
+    }
+    .nav-pill {
+      pointer-events: auto;
+      max-width: 960px;
+      margin: 0 auto;
+      height: 52px;
+      padding: 0 10px 0 20px;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: saturate(180%) blur(24px);
+      -webkit-backdrop-filter: saturate(180%) blur(24px);
+      border-radius: var(--r-pill);
+      border: 1px solid rgba(0, 0, 0, 0.07);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink-black);
+      white-space: nowrap;
+    }
+    .logo-mark {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--bg-black);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      padding: 6px 12px;
+      border-radius: var(--r-pill);
+      white-space: nowrap;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .nav-links a:hover {
+      background: rgba(0, 0, 0, 0.05);
+      color: var(--ink-black);
+    }
+    .nav-badge {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: var(--r-pill);
+      background: var(--bg-black);
+      color: #FFFFFF;
+      white-space: nowrap;
+    }
+
+    /* Apple Centered Minimal Hero */
+    .hero {
+      padding: 76px 0 44px;
+      text-align: center;
+    }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--r-pill);
+      background: var(--bg-white);
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.04em;
+      margin-bottom: 22px;
+    }
+    .hero h1 {
+      font-size: clamp(36px, 5.6vw, 64px);
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      margin: 0 auto 18px;
+      max-width: 16ch;
+      color: var(--ink-black);
+    }
+    .hero-sub {
+      font-size: 17px;
+      line-height: 1.58;
+      color: var(--ink-muted);
+      max-width: 58ch;
+      margin: 0 auto 28px;
+      font-weight: 400;
+    }
+    .hero-cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border-radius: var(--r-pill);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1.5px solid var(--bg-black);
+      transition: transform 0.16s ease, opacity 0.16s ease, background 0.16s ease;
+    }
+    .pill-btn:hover { transform: translateY(-1px); }
+    .pill-btn.solid {
+      background: var(--bg-black);
+      color: #FFFFFF;
+    }
+    .pill-btn.outline {
+      background: var(--bg-white);
+      color: var(--ink-black);
+      border-color: rgba(0, 0, 0, 0.14);
+    }
+    .pill-btn.outline:hover { border-color: var(--bg-black); }
+
+    /* Apple Bento Grid (Monochrome Pure B&W) */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+      text-align: left;
+    }
+    .bento {
+      border-radius: var(--r-card);
+      padding: 26px 28px;
+      background: var(--bg-white);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease;
+    }
+    .bento:hover { transform: translateY(-2px); }
+    .bento.dark {
+      background: var(--bg-black);
+      color: var(--ink-on-dark);
+    }
+    .bento.span-3 { grid-column: span 3; }
+    .bento.span-4 { grid-column: span 4; }
+    .bento.span-6 { grid-column: span 6; }
+    .bento.span-8 { grid-column: span 8; }
+    .bento.span-12 { grid-column: span 12; }
+
+    .b-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      margin-bottom: 10px;
+    }
+    .bento.dark .b-eyebrow { color: var(--ink-on-dark-muted); }
+    .b-metric {
+      font-size: clamp(28px, 3vw, 38px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+    .b-desc {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.52;
+    }
+    .bento.dark .b-desc { color: var(--ink-on-dark-muted); }
+
+    /* Flight Route Bento */
+    .flight-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .f-step {
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: var(--r-inner);
+      padding: 14px 16px;
+    }
+    .f-code {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 4px;
+    }
+    .f-time {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #D1D1D6;
+      margin-bottom: 6px;
+    }
+    .f-note {
+      font-size: 12px;
+      color: var(--ink-on-dark-muted);
+      line-height: 1.45;
+    }
+
+    /* P0 Monochrome Alert Strip inside Bento */
+    .p0-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .p0-tile {
+      background: var(--bg-canvas);
+      border-radius: var(--r-inner);
+      padding: 16px 18px;
+      font-size: 13px;
+      color: var(--ink-dark);
+      line-height: 1.55;
+    }
+    .p0-tile strong {
+      display: block;
+      color: var(--ink-black);
+      font-size: 13.5px;
+      margin-bottom: 5px;
+    }
+    .p0-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--r-pill);
+      background: var(--bg-black);
+      color: #FFFFFF;
+      margin-bottom: 8px;
+    }
+
+    /* Section Header */
+    .sec, .hero {
+      scroll-margin-top: 84px;
+    }
+    .sec {
+      padding: 56px 0 28px;
+    }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+    .sec-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-light);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .sec h2 {
+      font-size: clamp(26px, 3.4vw, 38px);
+      font-weight: 700;
+      letter-spacing: -0.028em;
+      line-height: 1.12;
+      margin: 0;
+      color: var(--ink-black);
+    }
+    .sec-caption {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      max-width: 44ch;
+    }
+
+    /* Apple Pill Filter Controls */
+    .pill-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip-btn {
+      appearance: none;
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      background: var(--bg-white);
+      color: var(--ink-dark);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: var(--r-pill);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .chip-btn:hover {
+      border-color: var(--bg-black);
+      color: var(--ink-black);
+    }
+    .chip-btn.active {
+      background: var(--bg-black);
+      color: #FFFFFF;
+      border-color: var(--bg-black);
+    }
+
+    /* ============================================================
+       1MAGE.AI SIGNATURE MASONRY WATERFALL (Row-First Balanced)
+       ============================================================ */
+    .masonry-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+    .masonry-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .masonry-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+    .m-card {
+      display: block;
+      width: 100%;
+      margin-bottom: 0;
+      border-radius: var(--r-card);
+      overflow: hidden;
+      background: var(--bg-white);
+      color: var(--ink-black);
+      transition: transform 0.22s ease;
+    }
+    .m-card:hover { transform: translateY(-3px); }
+    .m-card.invert {
+      background: var(--bg-black);
+      color: var(--ink-on-dark);
+    }
+
+    /* Editorial Monochrome Artwork Cover inside Masonry Card */
+    .m-cover {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 20px;
+      background: #EAEAEF;
+      color: var(--ink-black);
+    }
+    .m-card.invert .m-cover {
+      background: #18181B;
+      color: #FFFFFF;
+    }
+    .m-cover.h-sm { min-height: 118px; }
+    .m-cover.h-md { min-height: 152px; }
+    .m-cover.h-lg { min-height: 188px; }
+    .m-cover svg.art-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.22;
+    }
+    .m-card.invert .m-cover svg.art-bg { opacity: 0.28; }
+    .m-cover-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.05em;
+    }
+    .m-phase-pill {
+      padding: 3px 10px;
+      border-radius: var(--r-pill);
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--ink-black);
+      font-weight: 600;
+    }
+    .m-card.invert .m-phase-pill {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+    }
+    .m-cover-day {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .m-big-num {
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1;
+    }
+    .m-date-sub {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      opacity: 0.72;
+    }
+
+    .m-body {
+      padding: 20px 22px 22px;
+    }
+    .m-title {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.32;
+      letter-spacing: -0.015em;
+      margin: 0 0 10px;
+    }
+    .m-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .m-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: var(--r-pill);
+      background: var(--bg-canvas);
+      color: var(--ink-dark);
+    }
+    .m-tag.solid {
+      background: var(--bg-black);
+      color: #FFFFFF;
+    }
+    .m-card.invert .m-tag {
+      background: rgba(255, 255, 255, 0.11);
+      color: #E5E5EA;
+    }
+    .m-card.invert .m-tag.solid {
+      background: #FFFFFF;
+      color: var(--bg-black);
+      font-weight: 600;
+    }
+
+    .m-summary {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      margin: 0 0 14px;
+      line-height: 1.56;
+    }
+    .m-card.invert .m-summary { color: var(--ink-on-dark-muted); }
+
+    /* Expandable Timeline inside Masonry Card */
+    .m-details {
+      display: none;
+      border-top: 1px solid var(--line-light);
+      padding-top: 14px;
+      margin-top: 10px;
+    }
+    .m-card.invert .m-details { border-top-color: var(--line-dark); }
+    .m-card.expanded .m-details { display: block; }
+
+    .m-slot {
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      border-radius: var(--r-inner);
+      background: var(--bg-canvas);
+    }
+    .m-card.invert .m-slot { background: rgba(255, 255, 255, 0.06); }
+    .m-slot.work {
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      background: var(--bg-white);
+    }
+    .m-card.invert .m-slot.work {
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.09);
+    }
+    .m-slot-t {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+    .m-card.invert .m-slot-t { color: #D1D1D6; }
+    .m-slot-p {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink-dark);
+    }
+    .m-card.invert .m-slot-p { color: #E5E5EA; }
+    .m-slot-p strong { color: var(--ink-black); }
+    .m-card.invert .m-slot-p strong { color: #FFFFFF; }
+
+    .m-rain {
+      margin-top: 10px;
+      padding: 11px 13px;
+      border-radius: var(--r-inner);
+      background: var(--bg-soft);
+      font-size: 12.5px;
+      color: var(--ink-dark);
+      line-height: 1.5;
+    }
+    .m-card.invert .m-rain {
+      background: rgba(255, 255, 255, 0.1);
+      color: #E5E5EA;
+    }
+    body.rain-mode .m-rain {
+      background: var(--bg-black);
+      color: #FFFFFF;
+    }
+    body.rain-mode .m-card.invert .m-rain {
+      background: #FFFFFF;
+      color: var(--bg-black);
+    }
+
+    .m-toggle-btn {
+      width: 100%;
+      margin-top: 4px;
+      padding: 9px 14px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--line-light);
+      background: transparent;
+      color: var(--ink-black);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .m-card.invert .m-toggle-btn {
+      border-color: var(--line-dark);
+      color: #FFFFFF;
+    }
+    .m-toggle-btn:hover { background: rgba(0, 0, 0, 0.04); }
+    .m-card.invert .m-toggle-btn:hover { background: rgba(255, 255, 255, 0.08); }
+
+    /* Monochrome Reference Tables */
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .ref-table th {
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-light);
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--line-light);
+      white-space: nowrap;
+    }
+    .ref-table td {
+      padding: 10px;
+      border-bottom: 1px solid var(--line-light);
+      color: var(--ink-dark);
+      vertical-align: top;
+    }
+    .ref-table tr:last-child td { border-bottom: none; }
+    .bento.dark .ref-table th { color: var(--ink-on-dark-muted); border-bottom-color: var(--line-dark); }
+    .bento.dark .ref-table td { color: #D1D1D6; border-bottom-color: var(--line-dark); }
+    .bento.dark .ref-table td strong { color: #FFFFFF; }
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: var(--r-pill);
+      background: var(--bg-canvas);
+      color: var(--ink-black);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .bento.dark .link-pill {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+    }
+
+    /* Apple Dark Hardware Stage for 4-Person AA Calculator */
+    .stage-black {
+      background: var(--bg-black);
+      color: var(--ink-on-dark);
+      border-radius: var(--r-stage);
+      padding: 36px;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 24px;
+      align-items: start;
+      margin-top: 24px;
+    }
+    .calc-box {
+      background: var(--bg-black-elev);
+      border-radius: var(--r-card);
+      padding: 22px;
+    }
+    .c-field { margin-bottom: 14px; }
+    .c-field label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--ink-on-dark-muted);
+      margin-bottom: 6px;
+    }
+    .c-field input[type="number"] {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #0D0D0F;
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 14px;
+    }
+    .c-field input[type="number"]:focus {
+      outline: none;
+      border-color: #FFFFFF;
+    }
+    .pax-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .pax-pill-card {
+      background: #FFFFFF;
+      color: var(--ink-black);
+      border-radius: 20px;
+      padding: 18px;
+    }
+    .pax-pill-card.alt {
+      background: var(--bg-black-elev);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .pp-name { font-size: 14px; font-weight: 700; }
+    .pp-days { font-family: var(--font-mono); font-size: 11px; opacity: 0.65; margin: 2px 0 10px; }
+    .pp-val { font-family: var(--font-mono); font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+    .pp-sub { font-size: 11.5px; opacity: 0.72; margin-top: 4px; }
+
+    /* Dual Progress Pills & Masonry Checklists (iOS Reminders Monochrome) */
+    .prog-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .prog-pill-box {
+      background: var(--bg-white);
+      border-radius: var(--r-card);
+      padding: 20px 24px;
+    }
+    .prog-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+    }
+    .prog-label { font-size: 15px; font-weight: 700; color: var(--ink-black); }
+    .prog-num { font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--ink-black); }
+    .prog-rail {
+      height: 6px;
+      border-radius: var(--r-pill);
+      background: var(--bg-soft);
+      overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%;
+      border-radius: var(--r-pill);
+      background: var(--bg-black);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .chk-card {
+      display: block;
+      width: 100%;
+      margin-bottom: 0;
+      background: var(--bg-white);
+      border-radius: var(--r-card);
+      padding: 22px 24px;
+    }
+    .chk-card.p0-dark {
+      background: var(--bg-black);
+      color: #FFFFFF;
+    }
+    .chk-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--line-light);
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .chk-card.p0-dark .chk-head { border-bottom-color: var(--line-dark); }
+    .chk-cnt {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-light);
+      font-weight: 600;
+    }
+    .chk-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      cursor: pointer;
+    }
+    .chk-card.p0-dark .chk-item { border-bottom-color: rgba(255, 255, 255, 0.08); }
+    .chk-item:last-child { border-bottom: none; padding-bottom: 2px; }
+    .chk-item input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1.5px solid #86868B;
+      background: transparent;
+      flex-shrink: 0;
+      margin-top: 2px;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.15s ease;
+    }
+    .chk-item input[type="checkbox"]:checked {
+      background: var(--bg-black);
+      border-color: var(--bg-black);
+    }
+    .chk-card.p0-dark .chk-item input[type="checkbox"]:checked {
+      background: #FFFFFF;
+      border-color: #FFFFFF;
+    }
+    .chk-item input[type="checkbox"]:checked::after {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 3px;
+      width: 5px;
+      height: 9px;
+      border: solid #FFFFFF;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+    .chk-card.p0-dark .chk-item input[type="checkbox"]:checked::after {
+      border-color: var(--bg-black);
+    }
+    .chk-copy { flex: 1; font-size: 13.5px; line-height: 1.5; }
+    .chk-copy strong { font-weight: 600; display: block; }
+    .chk-copy small { display: block; font-size: 12px; color: var(--ink-muted); margin-top: 2px; }
+    .chk-card.p0-dark .chk-copy small { color: var(--ink-on-dark-muted); }
+    .chk-item.done .chk-copy strong { text-decoration: line-through; opacity: 0.45; }
+    .chk-item.done .chk-copy small { opacity: 0.4; }
+
+    .mini-pill {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 3px 9px;
+      border-radius: var(--r-pill);
+      white-space: nowrap;
+      margin-top: 2px;
+      background: var(--bg-canvas);
+      color: var(--ink-dark);
+      font-weight: 600;
+    }
+    .chk-card.p0-dark .mini-pill {
+      background: rgba(255, 255, 255, 0.13);
+      color: #D1D1D6;
+    }
+    .mini-pill.solid {
+      background: var(--bg-black);
+      color: #FFFFFF;
+    }
+    .chk-card.p0-dark .mini-pill.solid {
+      background: #FFFFFF;
+      color: var(--bg-black);
+    }
+    .mini-pill.ring {
+      background: #FFFFFF;
+      color: var(--ink-black);
+      border: 1.5px solid var(--bg-black);
+    }
+    .chk-card.p0-dark .mini-pill.ring {
+      background: transparent;
+      color: #FFFFFF;
+      border: 1.5px solid #FFFFFF;
+    }
+
+
+    /* D08 Tulamben Diving Telemetry Strip */
+    .dive-photo-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 14px 0 18px;
+    }
+    .dive-photo-tile {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: none;
+      border-radius: var(--r-inner);
+      overflow: hidden;
+      background: #141416;
+      aspect-ratio: 16 / 10;
+      cursor: zoom-in;
+    }
+    .dive-photo-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .dive-photo-tile:hover img { transform: scale(1.045); }
+    .dive-kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .dive-kpi {
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: var(--r-inner);
+      padding: 12px 14px;
+    }
+    .dive-kpi-l { font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-on-dark-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .dive-kpi-v { font-size: 16px; font-weight: 700; color: #FFFFFF; margin-top: 4px; }
+    .dive-kpi-s { font-size: 11.5px; color: #D1D1D6; margin-top: 2px; line-height: 1.45; }
+    .dive-bio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 16px 0 18px;
+    }
+    .dive-bio-box {
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: var(--r-inner);
+      padding: 14px 16px;
+    }
+    .dive-bio-box > strong { display: block; font-size: 13.5px; color: #FFFFFF; margin-bottom: 6px; }
+    .dive-bio-box p strong { color: #FFFFFF; }
+    .dive-bio-box p { margin: 0; font-size: 12.5px; line-height: 1.65; color: #D1D1D6; }
+    @media (max-width: 900px) {
+      .dive-kpi-row { grid-template-columns: repeat(2, 1fr); }
+      .dive-photo-strip, .dive-bio-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Gym Grand Slam Photo Card Styles */
+    .g-hero-btn {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      margin: 0;
+      border: none;
+      background: #141416;
+      overflow: hidden;
+      cursor: zoom-in;
+      aspect-ratio: 16 / 10;
+    }
+    .g-hero-btn img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.38s ease;
+    }
+    .g-hero-btn:hover img { transform: scale(1.045); }
+    .g-badge-tr {
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      padding: 4px 10px;
+      border-radius: var(--r-pill);
+      background: rgba(255, 255, 255, 0.92);
+      color: #0D0D0F;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      pointer-events: none;
+    }
+    .d-card.invert .g-badge-tr {
+      background: rgba(13, 13, 15, 0.84);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .g-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 10px 0 12px;
+      padding: 9px 12px;
+      border-radius: var(--r-inner);
+      background: var(--bg-canvas);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-dark);
+    }
+    .d-card.invert .g-meta-row {
+      background: rgba(255, 255, 255, 0.08);
+      color: #F5F5F7;
+    }
+    .gym-bonus-strip {
+      margin-top: 18px;
+      background: var(--bg-black);
+      color: #FFFFFF;
+      border-radius: var(--r-card);
+      padding: 22px 26px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .gym-bonus-item {
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: var(--r-inner);
+      padding: 14px 16px;
+    }
+    .gym-bonus-item strong { display: block; font-size: 14px; margin-bottom: 4px; color: #FFFFFF; }
+    .gym-bonus-item span { display: block; font-family: var(--font-mono); font-size: 11px; color: var(--ink-on-dark-muted); margin-bottom: 6px; }
+    .gym-bonus-item p { margin: 0; font-size: 12.5px; line-height: 1.55; color: #D1D1D6; }
+    @media (max-width: 860px) {
+      .gym-bonus-strip { grid-template-columns: 1fr; }
+    }
+
+    /* Dining Card Styles (Monochrome Apple × 1mage.ai Photo Gallery) */
+    .d-card {
+      display: block;
+      width: 100%;
+      border-radius: var(--r-card);
+      overflow: hidden;
+      padding: 0;
+      background: var(--bg-white);
+      color: var(--ink-black);
+      transition: transform 0.22s ease;
+    }
+    .d-body {
+      padding: 20px 22px 22px;
+    }
+    .d-gallery {
+      display: grid;
+      grid-template-columns: 1.08fr 1fr;
+      gap: 2px;
+      background: var(--bg-canvas);
+      width: 100%;
+    }
+    .d-card.invert .d-gallery {
+      background: #000000;
+    }
+    .d-photo-btn {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      margin: 0;
+      border: none;
+      background: #1C1C1E;
+      overflow: hidden;
+      cursor: zoom-in;
+      aspect-ratio: 4 / 3;
+    }
+    .d-gallery.tall .d-photo-btn {
+      aspect-ratio: 1 / 1;
+    }
+    .d-photo-btn img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .d-photo-btn:hover img {
+      transform: scale(1.05);
+    }
+    .d-photo-label {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      padding: 3px 9px;
+      border-radius: var(--r-pill);
+      background: rgba(13, 13, 15, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      pointer-events: none;
+    }
+
+    /* Apple Frosted Monochrome Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(13, 13, 15, 0.88);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.hidden { display: none; }
+    .lb-box {
+      max-width: 880px;
+      width: 100%;
+      background: #141416;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+    }
+    .lb-img-wrap {
+      width: 100%;
+      max-height: 66vh;
+      background: #0A0A0B;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .lb-img-wrap img {
+      max-width: 100%;
+      max-height: 66vh;
+      object-fit: contain;
+      display: block;
+    }
+    .lb-bar {
+      padding: 16px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .lb-title { font-size: 16px; font-weight: 700; }
+    .lb-sub { font-size: 12.5px; color: #A1A1A6; margin-top: 2px; }
+    .lb-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .lb-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: transparent;
+      color: #FFFFFF;
+      padding: 7px 14px;
+      border-radius: var(--r-pill);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lb-btn.active, .lb-btn:hover {
+      background: #FFFFFF;
+      color: #0D0D0F;
+      border-color: #FFFFFF;
+    }
+    .d-card:hover { transform: translateY(-2px); }
+    .d-card.invert {
+      background: var(--bg-black);
+      color: #FFFFFF;
+    }
+    .d-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-light);
+    }
+    .d-card.invert .d-top { color: var(--ink-on-dark-muted); }
+    .d-name {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0 0 4px;
+    }
+    .d-area {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+    .d-card.invert .d-area { color: var(--ink-on-dark-muted); }
+    .d-dish-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--line-light);
+      padding-top: 12px;
+    }
+    .d-card.invert .d-dish-list { border-top-color: var(--line-dark); }
+    .d-dish-list li {
+      font-size: 13px;
+      line-height: 1.55;
+      margin-bottom: 8px;
+      color: var(--ink-dark);
+    }
+    .d-card.invert .d-dish-list li { color: #E5E5EA; }
+    .d-dish-list li strong { color: var(--ink-black); }
+    .d-card.invert .d-dish-list li strong { color: #FFFFFF; }
+    .d-tip {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: var(--r-inner);
+      background: var(--bg-canvas);
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+    .d-card.invert .d-tip {
+      background: rgba(255, 255, 255, 0.08);
+      color: #D1D1D6;
+    }
+    .indo-card {
+      background: var(--bg-black);
+      color: #FFFFFF;
+      border-radius: var(--r-card);
+      padding: 24px 28px;
+      margin-bottom: 22px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .indo-phrase {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      line-height: 1.6;
+      padding: 14px 16px;
+      border-radius: var(--r-inner);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      margin-top: 10px;
+    }
+
+    /* 坎古大本营别墅 Showcase (Pure Monochrome Apple × 1mage.ai Bento Gallery) */
+    .villa-gallery {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .villa-col-left {
+      display: grid;
+      grid-template-rows: 1.25fr 1fr;
+      gap: 14px;
+    }
+    .villa-col-right {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .v-photo {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 185px;
+      padding: 0;
+      border: none;
+      border-radius: var(--r-card);
+      overflow: hidden;
+      background: #141416;
+      cursor: zoom-in;
+    }
+    .villa-col-left .v-photo { min-height: 240px; }
+    .v-photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .v-photo:hover img { transform: scale(1.04); }
+    .v-photo-tag {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      padding: 4px 12px;
+      border-radius: var(--r-pill);
+      background: rgba(13, 13, 15, 0.76);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      pointer-events: none;
+    }
+    .villa-spec-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+    .v-pill {
+      padding: 5px 13px;
+      border-radius: var(--r-pill);
+      background: var(--bg-canvas);
+      color: var(--ink-black);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .bento.dark .v-pill {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+    }
+    .radar-svg-wrap {
+      background: #141416;
+      border-radius: var(--r-inner);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .radar-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .dist-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .dist-item {
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: var(--r-inner);
+      padding: 11px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .dist-name { font-size: 12.5px; font-weight: 600; color: #FFFFFF; }
+    .dist-sub { font-size: 11px; color: var(--ink-on-dark-muted); margin-top: 2px; }
+    .dist-time {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: #FFFFFF;
+      white-space: nowrap;
+      padding: 3px 9px;
+      border-radius: var(--r-pill);
+      background: rgba(255, 255, 255, 0.13);
+    }
+
+    .hidden { display: none !important; }
+    .table-scroll { overflow-x: auto; }
+
+    footer {
+      padding: 44px 0 64px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-light);
+    }
+
+    @media (max-width: 1024px) {
+      .masonry-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .bento.span-3, .bento.span-4 { grid-column: span 6; }
+      .bento.span-8 { grid-column: span 12; }
+      .flight-strip { grid-template-columns: repeat(2, 1fr); }
+      .calc-grid { grid-template-columns: 1fr; }
+      .pax-row { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 720px) {
+      .masonry-3, .masonry-2 { grid-template-columns: 1fr; }
+      .indo-card, .villa-gallery, .dist-grid { grid-template-columns: 1fr; }
+      .villa-col-right { grid-template-columns: repeat(2, 1fr); }
+      .bento.span-3, .bento.span-4, .bento.span-6, .bento.span-8, .bento.span-12 { grid-column: span 12; }
+      .flight-strip, .p0-row, .prog-row, .pax-row { grid-template-columns: 1fr; }
+      .nav-badge { display: none; }
+      .stage-black { padding: 24px 18px; border-radius: 22px; }
+      .hero { padding: 48px 0 32px; }
+    }
+    @media print {
+      .nav-shell, .hero-cta-row, .pill-bar, .calc-box { display: none !important; }
+      .m-details { display: block !important; }
+      body { background: #FFFFFF; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- APPLE FLOATING CAPSULE NAV -->
+  <div class="nav-shell">
+    <header class="nav-pill">
+      <div class="nav-logo">
+        <span class="logo-mark">B</span>
+        <span>BALI 26.12</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#overview">总览</a>
+        <a href="#villa">住所</a>
+        <a href="#waterfall">11天行程</a>
+        <a href="#gyms">6大健身房</a>
+        <a href="#wellness">拉伸·Spa·冥想</a>
+        <a href="#dining">减脂餐</a>
+        <a href="#radar">跑团·潜浪</a>
+        <a href="#budget">AA分账</a>
+        <a href="#packing">行李行前</a>
+      </nav>
+      <div class="nav-badge tabular" id="navReady">READY 0%</div>
+    </header>
+  </div>
+
+  <main class="container">
+    <!-- APPLE MINIMALIST MONOCHROME HERO -->
+    <section class="hero" id="overview">
+      <div class="hero-kicker tabular">2026.12.11 PKX → 12.12–12.22 BALI → 12.23–12.31 CAN/SZX → PEK T3</div>
+      <h1>巴厘岛 11 天<br />全要素旅居手册</h1>
+      <p class="hero-sub">
+        零牺牲大项，无缝集齐巴厘岛 6 大流派顶流地标健身房与 9 大拉伸/Spa/冥想圣地；前期 2 人清晨社交跑、梯田水净化与 Nirvana 全日恢复，12 月 18 日汇合亚楠姐妹组成 4 人小队，升级 D08 图兰奔沉船全岸潜（完美适配 2 位 OW 姐妹 + 梦娇浅水浮潜/DSD）、千平空调攀岩、量子声浴与库塔中文冲浪 + 乌鲁瓦图火舞，每日锁定 16:00–18:00 轻办公窗。
+      </p>
+      <div class="hero-cta-row">
+        <a class="pill-btn solid" href="#waterfall">探索 11 天瀑布流</a>
+        <a class="pill-btn outline" href="#packing">打开打包与行前清单</a>
+      </div>
+
+      <!-- APPLE BENTO GRID (PURE B&W) -->
+      <div class="bento-grid tabular">
+        <div class="bento dark span-3">
+          <div class="b-eyebrow">01 / Total Span</div>
+          <div>
+            <div class="b-metric">20 Days</div>
+            <div class="b-desc">北京 0°C → 巴厘岛 30°C (11晚) → 广深 18°C (8天) 跨三季行程</div>
+          </div>
+        </div>
+
+        <div class="bento span-3">
+          <div class="b-eyebrow">02 / Canggu Villa</div>
+          <div>
+            <div class="b-metric">¥6,325</div>
+            <div class="b-desc">坎古 2卧私人泳池独栋别墅 · 确认码见群内私发 · 免费退改至 12-07 15:00</div>
+          </div>
+        </div>
+
+        <div class="bento dark span-3">
+          <div class="b-eyebrow">03 / Dive Margin</div>
+          <div>
+            <div class="b-metric">77h–82h+</div>
+            <div class="b-desc">D4 先徒步 → D8 携 OW 姐妹沉船 2 潜 → 姐妹 12-22 19:40 / 你 12-23 00:55 飞</div>
+          </div>
+        </div>
+
+        <div class="bento span-3">
+          <div class="b-eyebrow">04 / Team Roster</div>
+          <div>
+            <div class="b-metric">2 → 4 Pax</div>
+            <div class="b-desc">D1–D6 Erica+梦娇 (11晚)；D7–D11 汇合亚楠姐妹 (4晚·30人夜分账)</div>
+          </div>
+        </div>
+
+        <!-- 5-SEGMENT FLIGHT BENTO + SISTERS 2-SEGMENT -->
+        <div class="bento dark span-12">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <div class="b-eyebrow" style="margin:0;">05 / Ticketed Flight Telemetry · Erica 5 段（大兴走·首都T3回）× 亚楠姐妹 2 段（广州直飞）</div>
+            <div style="font-family:var(--font-mono);font-size:11px;color:var(--ink-on-dark-muted);">UTC+8 零时差</div>
+          </div>
+          <div class="flight-strip">
+            <div class="f-step">
+              <div class="f-code">01 · CZ3114</div>
+              <div class="f-time">12-11 (五) 21:30 PKX → 00:45+1 CAN T2</div>
+              <div class="f-note">打车去大兴勿停私家车；值机确认南航行李直挂 DPS</div>
+            </div>
+            <div class="f-step">
+              <div class="f-code">02 · CZ8481</div>
+              <div class="f-time">12-12 (六) 02:20 CAN T2 → 07:35 DPS</div>
+              <div class="f-note">白云 T2 中转仅 1h35m；早到寄包后 15:00 入住</div>
+            </div>
+            <div class="f-step">
+              <div class="f-code">03 · MU5030</div>
+              <div class="f-time">12-23 (三) 00:55 DPS I → 07:10 PVG T1</div>
+              <div class="f-note">12-22 21:30 离别墅；12-22 全天严禁任何水肺潜水</div>
+            </div>
+            <div class="f-step">
+              <div class="f-code">04 · FM9305</div>
+              <div class="f-time">12-23 (三) 09:00 PVG T1 → 11:35 CAN T3</div>
+              <div class="f-note">浦东入境急转 1h50m；衔接 12-25–30 广深 6 天交付</div>
+            </div>
+            <div class="f-step">
+              <div class="f-code">05 · ZH9111</div>
+              <div class="f-time">12-31 (四) 14:00 SZX T3 → 18:50 PEK T3</div>
+              <div class="f-note">落首都 T3 非大兴！严禁将羽绒服寄存大兴机场</div>
+            </div>
+          </div>
+          <div style="margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.1);display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;">
+            <div class="f-step">
+              <div class="f-code">姐妹去程 · 翎亚航空 8B968（姐妹二人）</div>
+              <div class="f-time">12-18 (五) 02:05 CAN T2 → 07:20 DPS（飞 5h15m）</div>
+              <div class="f-note">通宵红眼抵岛约 09:30 直入别墅补觉；廉航请核对是否含托运行李额</div>
+            </div>
+            <div class="f-step">
+              <div class="f-code">姐妹返程 · 翎亚航空 8B969（两人往返 ¥4,740）</div>
+              <div class="f-time">12-22 (二) 19:40 DPS → 01:05+1 CAN T2（飞 5h25m）</div>
+              <div class="f-note">[红线] 12-22 15:45–16:00 须发车赴机场！已将 D11 Spa 提前至 12:30 顺路送机</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VILLA & 2026 DIGITAL BORDER BENTO -->
+        <div class="bento span-6">
+          <div class="b-eyebrow">06 / Basecamp &amp; Compliance</div>
+          <div style="font-size:18px;font-weight:700;margin-bottom:12px;">坎古别墅坐标、插座与交通铁律</div>
+          <div class="table-scroll">
+            <table class="ref-table">
+              <tbody>
+                <tr>
+                  <td style="width:78px;color:var(--ink-light);">别墅地址</td>
+                  <td><strong>坎古 Tibubeneng / Kerobokan Kaja 静谧独栋片区（详细门牌见群）</strong><br />房东 <code>Balimmo</code> · 距 Reload Sanctuary 10–20min<br /><a class="link-pill" style="margin-top:6px;" href="#villa" >查看别墅区位雷达 ↓</a></td>
+                </tr>
+                <tr>
+                  <td style="color:var(--ink-light);">电源电压</td>
+                  <td><strong>欧标两圆孔 Type C / F（230V / 50Hz）</strong>，必带 2 个欧标转换插头</td>
+                </tr>
+                <tr>
+                  <td style="color:var(--ink-light);">交通合规</td>
+                  <td>印尼<strong>不认中国驾照</strong>与淘宝翻译件；短途用 <strong>Grab / Gojek</strong>，跨区包车配司机</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bento span-6">
+          <div class="b-eyebrow">07 / 2026 Indonesia Official Border (.go.id Only)</div>
+          <div style="font-size:18px;font-weight:700;margin-bottom:12px;">2026 印尼入境三件套与领保</div>
+          <div class="table-scroll">
+            <table class="ref-table">
+              <tbody>
+                <tr>
+                  <td style="width:82px;"><strong>e-VOA</strong></td>
+                  <td><a class="link-pill" href="https://evisa.imigrasi.go.id" target="_blank" rel="noopener">evisa.imigrasi.go.id ↗</a> · IDR 500,000（刷自助闸机）</td>
+                </tr>
+                <tr>
+                  <td><strong>入境卡</strong></td>
+                  <td><a class="link-pill" href="https://allindonesia.imigrasi.go.id" target="_blank" rel="noopener">allindonesia.imigrasi.go.id ↗</a> · <strong>免费</strong>，起飞前 72h 内填报（已合并海关与健康申报）</td>
+                </tr>
+                <tr>
+                  <td><strong>旅游税</strong></td>
+                  <td><a class="link-pill" href="https://lovebali.baliprov.go.id" target="_blank" rel="noopener">lovebali.baliprov.go.id ↗</a> · IDR 150,000（存离线 QR）</td>
+                </tr>
+                <tr>
+                  <td><strong>紧急联络</strong></td>
+                  <td>领保 <code>12308</code> · 登巴萨总领馆 <code>+62-361-239902</code> · 报警 <code>110</code> / 急救 <code>118</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- P0 ALERTS BENTO -->
+        <div class="bento span-12">
+          <div class="b-eyebrow">08 / P0 Non-Negotiable Pre-Trip Checks</div>
+          <div class="p0-row">
+            <div class="p0-tile">
+              <span class="p0-tag">P0 · 12-07 15:00 前</span>
+              <strong>别墅 4 人入住补登核查</strong>
+              订单 <code>确认码见群内私发</code> 当前仅登记 3 人，须本周私信房东 <code>Balimmo</code> 确认 12-18–22 期间 2+2 床型、第 4 人护照补登与加人费，并约 12-12 09:30 寄包。
+            </div>
+            <div class="p0-tile">
+              <span class="p0-tag">P0 · 保险与海关禁药</span>
+              <strong>补齐 AOW 运动险 &amp; 严守禁药线</strong>
+              既有保单全免责潜水/冲浪/攀岩，必单买含 30m 潜水+高压氧舱+东南亚医疗转运险；印尼严禁可待因止咳药、CBD 与违禁安眠镇静药。
+            </div>
+            <div class="p0-tile">
+              <span class="p0-tag">P0 · 跨城通讯与减负</span>
+              <strong>国内主卡不断线 &amp; 广深寄衣</strong>
+              主号开国际漫游（关数据仅收网银审批验证码）+ 叠 Telkomsel eSIM；广深 8 天厚衣/配件建议直接从北京顺丰寄往广深合作点。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 01.5: VILLA NANU 3 FULL SHOWCASE (PHOTOS + AMBIANCE + LOCATION RADAR) -->
+    <section class="sec" id="villa">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow">01 / Our Canggu Basecamp · Verified Real Photos &amp; Location</div>
+          <h2>住所全景 · 坎古 2卧私人泳池别墅</h2>
+        </div>
+        <div class="sec-caption">坎古 Tibubeneng 静谧巷 No.12（独立入户静巷）· 12-12 15:00 至 12-23 11:00（11晚全款已付 ¥6,325.35）· 点击任意实拍图可全屏放大切换</div>
+      </div>
+
+      <!-- 6-PHOTO APPLE BENTO GALLERY -->
+      <div class="villa-gallery" id="villaGalleryRoot"></div>
+
+      <!-- AMBIANCE & LOCATION BENTO CARDS -->
+      <div class="bento-grid">
+        <div class="bento span-6">
+          <div>
+            <div class="b-eyebrow">Space &amp; Interior · 工业微水泥 × 热带庭院</div>
+            <div style="font-size:21px;font-weight:700;letter-spacing:-0.02em;margin-bottom:6px;">为什么这栋别墅极度契合你们 11 天行程？</div>
+            <div class="villa-spec-pills">
+              <span class="v-pill">2 间独立大床套房</span>
+              <span class="v-pill">全封闭空调下沉客厅</span>
+              <span class="v-pill">4人原木长桌可轻办公</span>
+              <span class="v-pill">私人泳池中庭</span>
+              <span class="v-pill">天窗石墙雨淋卫浴</span>
+              <span class="v-pill">静谧铺砖巷无夜店吵</span>
+            </div>
+            <div class="table-scroll">
+              <table class="ref-table">
+                <tbody>
+                  <tr>
+                    <td style="width:98px;white-space:nowrap;color:var(--ink-light);">房型实核</td>
+                    <td><strong>2 间空调大双人床卧室（各带独立石墙雨淋卫浴）</strong>，配黑钢落地玻璃门直通庭院；物理床位可舒适住下 <strong>2+2 共 4 人</strong>（仍须 12-07 15:00 前私信 Balimmo 补登第 4 人护照与确认加费）。</td>
+                  </tr>
+                  <tr>
+                    <td style="white-space:nowrap;color:var(--ink-light);">抗雨季设计</td>
+                    <td><strong>全封闭空调微水泥下沉客厅 + 开放式厨房</strong>（含双门冰箱、炉灶、微波炉、全套锅具餐具），12 月午后下暴雨也能清爽关门吹空调，彻底免受露天客厅蚊虫与闷热困扰。</td>
+                  </tr>
+                  <tr>
+                    <td style="white-space:nowrap;color:var(--ink-light);">居家轻办公</td>
+                    <td>客厅配整块<strong>大原木 4 人长餐桌 + 高速 Wi-Fi</strong>，落地钢窗直望泳池，你和梦娇每天 16:00–18:00 居家评审/开会效率拉满。</td>
+                  </tr>
+                  <tr>
+                    <td style="white-space:nowrap;color:var(--ink-light);">入离与门头</td>
+                    <td>认准铺砖静巷石砌拱门 <strong>独立入户静巷</strong>，钥匙盒自助入住（前 48h 开放密码）；<strong>退房在 12-23 11:00</strong>，等于 12-22 晚 21:30 去机场前可优雅洗澡收拾。</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+            <a class="pill-btn solid" style="padding:9px 18px;font-size:13px;" href="#villa">打开 Google Maps 导航 ↗</a>
+            <button class="pill-btn outline" style="padding:9px 18px;font-size:13px;" id="openVillaTourBtn" type="button">全屏浏览 6 张别墅实拍</button>
+          </div>
+        </div>
+
+        <div class="bento dark span-6">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+              <div class="b-eyebrow" style="margin:0;">Location Radar · 精准区位与周边车程</div>
+              <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-on-dark-muted);">坎古核心静谧片区</span>
+            </div>
+            <div style="font-size:20px;font-weight:700;letter-spacing:-0.02em;margin-bottom:12px;">Tibubeneng / Padonan 黄金静音腹地</div>
+
+            <!-- Minimalist Monochrome Proximity Schematic SVG -->
+            <div class="radar-svg-wrap">
+              <svg viewBox="0 0 520 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="坎古大本营别墅 周边方位与车程示意图">
+                <g stroke="rgba(255,255,255,0.14)" stroke-width="1" fill="none">
+                  <circle cx="260" cy="95" r="42" stroke-dasharray="3 3"/>
+                  <circle cx="260" cy="95" r="82" stroke-dasharray="3 3"/>
+                  <line x1="30" y1="95" x2="490" y2="95"/>
+                  <line x1="260" y1="12" x2="260" y2="178"/>
+                </g>
+                <!-- Center Pin -->
+                <circle cx="260" cy="95" r="7" fill="#FFFFFF"/>
+                <circle cx="260" cy="95" r="13" fill="none" stroke="#FFFFFF" stroke-width="1.2"/>
+                <text x="276" y="99" fill="#FFFFFF" font-size="11.5" font-weight="700" font-family="SFMono-Regular, Menlo, monospace">VILLA NANU 3 (C3)</text>
+
+                <!-- Key Landmarks -->
+                <circle cx="218" cy="62" r="4" fill="#D1D1D6"/>
+                <text x="16" y="42" fill="#F5F5F7" font-size="11" font-weight="600">Seseh / Pererenan</text>
+                <text x="16" y="56" fill="#A1A1A6" font-size="9.5" font-family="SFMono-Regular, Menlo, monospace">Rock Island · Shelter · 15-25m</text>
+
+                <circle cx="232" cy="118" r="4" fill="#FFFFFF"/>
+                <text x="16" y="136" fill="#F5F5F7" font-size="11" font-weight="600">Reload HYROX &amp; Batu Bolong</text>
+                <text x="16" y="150" fill="#A1A1A6" font-size="9.5" font-family="SFMono-Regular, Menlo, monospace">Reload 5-8m · La Brisa / Ji 15-25m</text>
+
+                <circle cx="312" cy="54" r="4" fill="#D1D1D6"/>
+                <text x="324" y="46" fill="#F5F5F7" font-size="11" font-weight="600">Kalapa Yoga &amp; 北线梯田</text>
+                <text x="324" y="60" fill="#A1A1A6" font-size="9.5" font-family="SFMono-Regular, Menlo, monospace">Kalapa 5-8m · Jatiluwih 1.5-2h</text>
+
+                <circle cx="298" cy="136" r="4" fill="#D1D1D6"/>
+                <text x="312" y="136" fill="#F5F5F7" font-size="11" font-weight="600">Berawa · 机场 · 南线</text>
+                <text x="312" y="150" fill="#A1A1A6" font-size="9.5" font-family="SFMono-Regular, Menlo, monospace">Pepito/BAKED 5-15m · DPS 45-60m</text>
+              </svg>
+            </div>
+
+            <div class="dist-grid tabular">
+              <div class="dist-item">
+                <div><div class="dist-name">Pepito / Frestive 超市 &amp; ATM</div><div class="dist-sub">买桶装水/水果/BCA取现 · 1.5–3km</div></div>
+                <span class="dist-time">5–8 min</span>
+              </div>
+              <div class="dist-item">
+                <div><div class="dist-name">Reload Sanctuary (HYROX)</div><div class="dist-sub">官方训练场 + 冰浴桑拿 · 1.5–2.5km</div></div>
+                <span class="dist-time">5–8 min</span>
+              </div>
+              <div class="dist-item">
+                <div><div class="dist-name">Kalapa Yoga 瑜伽中心</div><div class="dist-sub">D7 姐妹汇合温和舒展 · 2–3km</div></div>
+                <span class="dist-time">5–8 min</span>
+              </div>
+              <div class="dist-item">
+                <div><div class="dist-name">Berawa（BAKED / Hungry Bird）</div><div class="dist-sub">早午餐与稳网办公主圈 · 3.5–5km</div></div>
+                <span class="dist-time">10–20 min</span>
+              </div>
+              <div class="dist-item">
+                <div><div class="dist-name">Batu Bolong / Pererenan 海滩</div><div class="dist-sub">La Brisa / Skool / Ji / Rock Island · 4–7km</div></div>
+                <span class="dist-time">15–25 min</span>
+              </div>
+              <div class="dist-item">
+                <div><div class="dist-name">DPS 国际机场 / Sanur 码头</div><div class="dist-sub">16–19km · 16:00–19:00 高峰需加 25min</div></div>
+                <span class="dist-time">45–60 min</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: 1MAGE.AI 3-COLUMN MASONRY WATERFALL ITINERARY -->
+    <section class="sec" id="waterfall">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow">02 / 1mage.ai Editorial Masonry Waterfall</div>
+          <h2>11 天全要素行程瀑布流</h2>
+        </div>
+        <div class="sec-caption">黑白反转视觉韵律 · 点击任意卡片展开完整 4 时段与 12 月雨季秒切 Plan B</div>
+      </div>
+
+      <div class="pill-bar">
+        <div class="pill-group" id="filterGroup">
+          <button class="chip-btn active" data-filter="all">全部 11 天</button>
+          <button class="chip-btn" data-filter="phase1">Phase 1 · 2人 (D1–D6)</button>
+          <button class="chip-btn" data-filter="phase2">Phase 2 · 4人 (D7–D11)</button>
+          <button class="chip-btn" data-filter="run">6大健身房 &amp; 跑团</button>
+          <button class="chip-btn" data-filter="recovery">拉伸 · Spa · 冥想</button>
+          <button class="chip-btn" data-filter="water">潜水 · 出海 · 冲浪</button>
+        </div>
+        <div class="pill-group">
+          <button class="chip-btn" id="rainToggle">雨季 Plan B 反色高亮</button>
+          <button class="chip-btn" id="expandAllBtn">全部展开详情</button>
+        </div>
+      </div>
+
+      <div class="masonry-3" id="masonryRoot"></div>
+    </section>
+
+    <!-- SECTION 03: BALI 6 FAMOUS GYMS GRAND SLAM GALLERY -->
+    <section class="sec" id="gyms">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow">03 / Bali Famous Gyms Grand Slam · 6 Distinct Styles</div>
+          <h2>巴厘岛 6 大顶流地标健身房巡礼</h2>
+        </div>
+        <div class="sec-caption">坎古大本营别墅 正处全球健身圣地圆心（全员 5–22 分钟摩的可达）· 高强度与深度恢复科学交替，点击实拍图可全屏巡礼</div>
+      </div>
+
+      <div class="indo-card" style="margin-bottom:20px;">
+        <div>
+          <div class="b-eyebrow" style="color:var(--ink-on-dark-muted);margin-bottom:6px;">6 馆大满贯节奏与预算提示</div>
+          <div style="font-size:17px;font-weight:700;">零牺牲旅行大项 · 单次 Day Pass 合计约 IDR 3.1M–3.3M（¥1,400–1,500）</div>
+          <div style="font-size:12.5px;color:#D1D1D6;margin-top:8px;line-height:1.6;">
+            <strong>实测更名避坑：</strong>网红顶流 <strong>Wrong Gym</strong> 已正式更名升级为 <strong>RITE Gym</strong>（原址 Pererenan No.158）。Body Factory 与 Nirvana Life 标价另加 <strong>15% 税服（++）</strong>。
+          </div>
+        </div>
+        <div style="font-size:12.5px;color:var(--ink-on-dark-muted);line-height:1.65;">
+          <strong style="color:#FFFFFF;display:block;margin-bottom:6px;">负荷错峰与安全铁律</strong>
+          1. <strong>高低交替护颈腰</strong>：D2/D3/D11 爆发训练 × D6 Nirvana 全日恢复 × D7/D9 器械雕刻 + 温泉桑拿。<br />
+          2. <strong>潜水绝对红线</strong>：D8 携 OW 姐妹图兰奔沉船深潜当日及当晚严禁撸铁与高温桑拿，隔日 D9 满 17h+ 再赴 RITE。
+        </div>
+      </div>
+
+      <div class="masonry-3" id="gymsRoot"></div>
+
+      <div class="gym-bonus-strip">
+        <div class="gym-bonus-item">
+          <strong>彩蛋① · Bali Social Club</strong>
+          <span>Kayutulang · 10–15 min · IDR 350k–550k</span>
+          <p>巴厘岛最火高端社群俱乐部：顶级 Padel 网球 + Lagree 普拉提 + 2°C 极寒冰浴，极适合 Phase 2 带姐妹临时加玩一场。</p>
+        </div>
+        <div class="gym-bonus-item">
+          <strong>彩蛋② · SOMA Fight Club</strong>
+          <span>Tibubeneng 别墅同片区 · 5–8 min</span>
+          <p>亚洲顶流现代格斗馆（泰拳/拳击/巴柔），同时配备堪比奢华铁馆的高端力量区，想加练一节泰拳随时可约。</p>
+        </div>
+        <div class="gym-bonus-item">
+          <strong>彩蛋③ · Bambu Fitness</strong>
+          <span>Bingin, Uluwatu · D10 顺路 10 min</span>
+          <p>全竹构建筑美学神殿 + Burgener 举重台 + 4°C 冰浴 + 空调共享办公；若 D10 对悬崖躺平无感可秒切进馆刷第 7 馆。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: STRETCH, TOP SPAS & 3 MEDITATION SANCTUARIES -->
+    <section class="sec" id="wellness">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow">04 / Stretch Rehab · Top Spas · 3 Meditation Sanctuaries</div>
+          <h2>拉伸康复 × 顶流 Spa × 三大冥想圣地</h2>
+        </div>
+        <div class="sec-caption">3 大运动拉伸与护颈腰理疗 × 3 大口碑顶流按摩 Spa × 3 场巴厘岛核心冥想（水净化① + 竹屋冥想② + 量子声浴③），全部官网实拍可点击放大</div>
+      </div>
+
+      <div class="pill-bar">
+        <div class="pill-group" id="wellnessFilterGroup">
+          <button class="chip-btn active" data-wfilter="all">全部 9 大疗愈地标</button>
+          <button class="chip-btn" data-wfilter="stretch">运动拉伸 &amp; 颈腰理疗 (3)</button>
+          <button class="chip-btn" data-wfilter="spa">顶流按摩 &amp; 深度 Spa (3)</button>
+          <button class="chip-btn" data-wfilter="meditation">巴厘岛三大冥想圣地 (3)</button>
+        </div>
+      </div>
+
+      <div class="masonry-3" id="wellnessRoot"></div>
+    </section>
+
+    <!-- SECTION 05: HEALTHY NO-BEEF/NO-LAMB DINING MASONRY -->
+    <section class="sec" id="dining">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow">05 / Clean High-Protein Dining · Zero Beef &amp; Zero Lamb</div>
+          <h2>按行程匹配的减脂美食瀑布流</h2>
+        </div>
+        <div class="sec-caption">严格剔除牛肉与羊肉 · 围绕每日动线锁定高蛋白海鲜、炭烤鸡肉、天贝蔬食与控油本土名菜</div>
+      </div>
+
+      <div class="indo-card">
+        <div>
+          <div class="b-eyebrow" style="color:var(--ink-on-dark-muted);margin-bottom:6px;">点餐万能印尼语卡片（直接亮给服务员）</div>
+          <div style="font-size:16px;font-weight:700;">无牛羊 · 少油清烤或清蒸</div>
+          <div class="indo-phrase">“Saya tidak makan daging sapi dan kambing. Tolong sedikit minyak, bakar atau kukus saja. Sauce on the side.”</div>
+        </div>
+        <div style="font-size:13px;color:var(--ink-on-dark-muted);line-height:1.62;">
+          <strong style="color:#FFFFFF;display:block;margin-bottom:6px;">4 个必避雷区（牛羊 &amp; 减脂伪健康陷阱）</strong>
+          1. <strong>牛羊禁区</strong>：避开 <code>Rendang</code>（牛肉）、<code>Bakso</code>（常含牛丸）、<code>Sate/Gulai Kambing</code>（羊）、<code>Soto Betawi/Rawon</code>（牛）。<br />
+          2. <strong>热量炸弹</strong>：避开浇满蜂蜜麦片的 Smoothie Bowl、油浸炒饭/炸脏鸭、高糖鸡尾酒（换青椰/苏打青柠/无糖康普茶）。
+        </div>
+      </div>
+
+      <div class="pill-bar">
+        <div class="pill-group" id="diningFilterGroup">
+          <button class="chip-btn active" data-dfilter="all">全部 14 家精选</button>
+          <button class="chip-btn" data-dfilter="fitness">高蛋白健身早午餐</button>
+          <button class="chip-btn" data-dfilter="dinner">质感海鲜/明火晚餐</button>
+          <button class="chip-btn" data-dfilter="local">巴厘岛本土低脂</button>
+          <button class="chip-btn" data-dfilter="book">必提前订座</button>
+        </div>
+      </div>
+
+      <div class="masonry-3" id="diningRoot"></div>
+    </section>
+
+    <!-- SECTION 06: SOCIAL RUN CLUBS, SURF SCHOOLS & COWORKING RADAR -->
+    <section class="sec" id="radar">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow">06 / Community Runs, Tulamben Diving, Chinese Surf &amp; Work</div>
+          <h2>清晨社交跑团 · 沉船潜水 · 中文冲浪 · 轻办公</h2>
+        </div>
+        <div class="sec-caption">清晨 06:00–07:00 凉爽开跑 · 每日 16:00–18:00 锁定稳网咖啡馆避开坎古晚高峰</div>
+      </div>
+
+      <div class="bento-grid">
+        <div class="bento dark span-6">
+          <div class="b-eyebrow">Morning Social Run Clubs · Free &amp; Just Show Up</div>
+          <div style="font-size:20px;font-weight:700;margin-bottom:14px;">方案 A 精选 4 大巴厘岛跑团</div>
+          <div class="table-scroll">
+            <table class="ref-table">
+              <thead>
+                <tr><th>排入日</th><th>跑团 &amp; IG</th><th>时间与路线特色</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>D02 (日)</strong></td>
+                  <td><strong>Body Factory Bali</strong><br /><code>@bodyfactorybali</code></td>
+                  <td>周日 <code>07:00</code> · 坎古海岸与街区；跑完直接进冰浴+桑拿恢复社交</td>
+                </tr>
+                <tr>
+                  <td><strong>D05 (三)</strong></td>
+                  <td><strong>Flowerboy Studio</strong><br /><code>@flowerboy.studio</code></td>
+                  <td>周三/六 <code>06:00</code> · Seseh 绝美稻田 5km/10km，避尾气；跑后回咖啡馆</td>
+                </tr>
+                <tr>
+                  <td><strong>D07 (五)</strong></td>
+                  <td><strong>Nomads / TRNC</strong><br /><code>@trnclub_</code></td>
+                  <td>周五 <code>07:00</code> · 2.5k/5k 轻快配速，适合潜后隔日轻松排酸</td>
+                </tr>
+                <tr>
+                  <td><strong>D09 (日)</strong></td>
+                  <td><strong>Rise Run Bali</strong><br /><code>@riserunbali</code></td>
+                  <td>周日/周中 <code>06:00</code> · 强社交破冰、对新手姐妹极友好（周一备选 <code>@keencafe_</code>）</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bento span-6">
+          <div class="b-eyebrow">16:00–18:00 Daily Remote Work · Reliable Fiber</div>
+          <div style="font-size:20px;font-weight:700;margin-bottom:14px;">5 大高稳网轻办公咖啡馆</div>
+          <div class="table-scroll">
+            <table class="ref-table">
+              <thead>
+                <tr><th>据点</th><th>区域</th><th>核心优势与适配日</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Hungry Bird Coffee</strong></td>
+                  <td>Berawa</td>
+                  <td>自烘精品咖啡 + 极稳高速网，深度 Zoom 评审首选（D02）</td>
+                </tr>
+                <tr>
+                  <td><strong>NOAH Coworking</strong></td>
+                  <td>Pererenan 交界</td>
+                  <td>点餐即可用楼下全空调静音办公室，午后暴雨最稳（D03）</td>
+                </tr>
+                <tr>
+                  <td><strong>ZIN Cafe</strong></td>
+                  <td>Canggu 核心</td>
+                  <td>多层竹构数字游民地标，插座充足餐饮全（D01 / D05）</td>
+                </tr>
+                <tr>
+                  <td><strong>BAKED.</strong></td>
+                  <td>Berawa</td>
+                  <td>早间 85+ Mbps 稳网 + 顶级酸种早午餐（D01 早到空档）</td>
+                </tr>
+                <tr>
+                  <td><strong>Rock Island / BWork</strong></td>
+                  <td>Pererenan / Canggu</td>
+                  <td>D09 攀岩馆自带咖啡办公区；重度交付切 24/7 全空调 BWork</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- BEGINNER CHINESE-FRIENDLY SURF SCHOOLS BENTO -->
+        <div class="bento span-12">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <div class="b-eyebrow" style="margin:0;">Beginner Surf Schools · 中文授课优先 &amp; 纯沙底护腰选课指南</div>
+            <div style="font-family:var(--font-mono);font-size:11px;color:var(--ink-light);">黄金浪窗 07:00–09:00 · 强烈建议选 1v1 专人推板护颈腰</div>
+          </div>
+          <div style="font-size:20px;font-weight:700;margin-bottom:14px;">库塔纯沙底中文冲浪首选（D10 顺路南下零绕路）× 坎古家门口备选</div>
+          <div class="table-scroll">
+            <table class="ref-table">
+              <thead>
+                <tr>
+                  <th style="min-width:148px;white-space:nowrap;">冲浪学校</th>
+                  <th style="min-width:156px;white-space:nowrap;">海滩与距别墅车程</th>
+                  <th>中文授课实情</th>
+                  <th>新手亮点与参考价（1.5–2h）</th>
+                  <th style="min-width:210px;">预约渠道</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="white-space:nowrap;"><strong>Gabe Surf School</strong></td>
+                  <td style="white-space:nowrap;">库塔 Kuta 纯沙底<br /><span style="color:var(--ink-light);font-size:11.5px;">25–35 min · D10 顺路</span></td>
+                  <td><strong>官网明确提供普通话 1v1 私教</strong></td>
+                  <td>零礁石划伤风险；含软顶板、水母衣、储物淋浴 · 约 <strong>IDR 450k–700k</strong>（¥200–315）</td>
+                  <td><a class="link-pill" href="https://balisurf.web.id" target="_blank" rel="noopener">balisurf.web.id ↗</a> / WhatsApp 提前锁 Mandarin 教练</td>
+                </tr>
+                <tr>
+                  <td style="white-space:nowrap;"><strong>Odysseys Surf School</strong></td>
+                  <td style="white-space:nowrap;">库塔 Kuta 纯沙底<br /><span style="color:var(--ink-light);font-size:11.5px;">25–35 min · D10 顺路</span></td>
+                  <td><strong>简体中文官网客服</strong>；私教可提前申请中文教练</td>
+                  <td>老牌规范大校、主打零基础“首课站立保障”，淋浴设施完善 · 约 <strong>IDR 450k–750k</strong></td>
+                  <td><a class="link-pill" href="https://odysseysurfschool.com" target="_blank" rel="noopener">odysseysurfschool.com ↗</a> 提前备注指定中文</td>
+                </tr>
+                <tr>
+                  <td style="white-space:nowrap;"><strong>27 Surf Bali</strong></td>
+                  <td style="white-space:nowrap;">库塔 Kuta 纯沙底<br /><span style="color:var(--ink-light);font-size:11.5px;">25–35 min · D10 顺路</span></td>
+                  <td><strong>中文友好爆款</strong>（教练熟常用中文口令、情绪价值拉满）</td>
+                  <td>性价比与出片率最高，可选 1v1 推板且多套餐含/低价配水中跟拍 · 约 <strong>¥160–260/人</strong></td>
+                  <td>Klook / 携程全中文下单备注中文口令教练</td>
+                </tr>
+                <tr>
+                  <td style="white-space:nowrap;"><strong>常驻华人独立私教</strong></td>
+                  <td style="white-space:nowrap;">坎古 / 库塔可约<br /><span style="color:var(--ink-light);font-size:11.5px;">15–30 min</span></td>
+                  <td><strong>100% 全程流利母语中文</strong>（细腻动作拆解+复盘）</td>
+                  <td>适合 4 人直接包华人私教小班 · 约 <strong>¥350–550/人</strong>（常含板与跟拍）</td>
+                  <td>小红书 / 携程提前 1 周搜“巴厘岛中文冲浪私教”锁档</td>
+                </tr>
+                <tr>
+                  <td style="white-space:nowrap;"><strong>Matahari / We Surf</strong></td>
+                  <td style="white-space:nowrap;">坎古 Batu Bolong<br /><span style="color:var(--ink-light);font-size:11.5px;">15–25 min · D03 家门口</span></td>
+                  <td>基础英文 + 直观手势（偶有简单中文口令，非专职中文）</td>
+                  <td>离 坎古大本营别墅 最近；<strong>务必选清晨中–高潮下水</strong>避底礁 · 约 <strong>IDR 350k–600k</strong></td>
+                  <td>Klook / 官网预约（优先 1v1 护腰起乘）</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- D08 TULAMBEN SCUBA DIVING COMPLETE INTELLIGENCE BENTO -->
+        <div class="bento dark span-12" id="divingBrief">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+            <div class="b-eyebrow" style="margin:0;">D08 · 12-19 Tulamben Scuba Diving · 潜点参数 × 12月能见度 × 生物清单 × 6大潜店</div>
+            <div style="font-family:var(--font-mono);font-size:11px;color:var(--ink-on-dark-muted);">AOW + 2×OW + 梦娇同点浮潜/DSD · 14:00 出水距起飞 77h–82h+</div>
+          </div>
+          <div style="font-size:21px;font-weight:700;margin-bottom:4px;color:#FFFFFF;">东岸图兰奔（Tulamben）USAT Liberty 沉船全岸潜实况指南</div>
+          <div style="font-size:13px;color:var(--ink-on-dark-muted);">东北背风岸 12 月全岛最稳 · 避开佩妮达西北季风强放流与南岸封点风险 · 火山鹅卵石入水请带涉水鞋并请当地 Porter 搬气瓶</div>
+
+          <div class="dive-photo-strip" id="divePhotoStrip"></div>
+
+          <div class="dive-kpi-row tabular">
+            <div class="dive-kpi">
+              <div class="dive-kpi-l">12 月实测水温</div>
+              <div class="dive-kpi-v">27°C – 29°C</div>
+              <div class="dive-kpi-s">穿 3mm 湿衣极舒适，不像 7–10 月冷到 19°C 发抖</div>
+            </div>
+            <div class="dive-kpi">
+              <div class="dive-kpi-l">12 月实测能见度</div>
+              <div class="dive-kpi-v">10m – 20m+</div>
+              <div class="dive-kpi-s">雨季略逊干季 30m，但沉船全景与微距清晰度极佳</div>
+            </div>
+            <div class="dive-kpi">
+              <div class="dive-kpi-l">水流与入水形态</div>
+              <div class="dive-kpi-v">极弱流 · 全岸潜</div>
+              <div class="dive-kpi-s">零晕船、无下降流，OW 与久未下水复训天花板</div>
+            </div>
+            <div class="dive-kpi">
+              <div class="dive-kpi-l">无证梦娇适配</div>
+              <div class="dive-kpi-v">4–5m 浅滩俯瞰</div>
+              <div class="dive-kpi-s">沉船顶部极浅，浮潜或 1v1 DSD 可拍 4 人沉船合照</div>
+            </div>
+          </div>
+
+          <div class="table-scroll" style="margin-bottom:16px;">
+            <table class="ref-table">
+              <thead>
+                <tr>
+                  <th style="min-width:155px;white-space:nowrap;">潜点名称</th>
+                  <th style="min-width:98px;white-space:nowrap;">水深范围</th>
+                  <th style="min-width:128px;white-space:nowrap;">12月水况 / 适配</th>
+                  <th>地形景观与为什么选它</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="white-space:nowrap;"><strong>① USAT Liberty 沉船</strong><br /><span style="color:var(--ink-on-dark-muted);font-size:11px;">D08 第 1 潜必潜</span></td>
+                  <td style="white-space:nowrap;"><strong>5m – 30m</strong><br /><span style="color:var(--ink-on-dark-muted);font-size:11px;">核心区 6–18m</span></td>
+                  <td style="white-space:nowrap;">几乎无流 · <strong>OW/AOW+浮潜全兼容</strong></td>
+                  <td>120 米长二战运输船横卧黑沙坡，满船软珊瑚海扇；最浅处仅 4–5m，姐妹 OW 完全在 18m 内看尽精髓，梦娇上方浮潜/DSD 零割裂</td>
+                </tr>
+                <tr>
+                  <td style="white-space:nowrap;"><strong>② Coral Garden 珊瑚花园</strong><br /><span style="color:var(--ink-on-dark-muted);font-size:11px;">D08 第 2 潜推荐</span></td>
+                  <td style="white-space:nowrap;"><strong>3m – 25m</strong></td>
+                  <td style="white-space:nowrap;">极平静 · <strong>OW 放松神点</strong></td>
+                  <td>离岸游即达，浅水珊瑚礁块、水下雕像、大片荧光海葵小丑鱼与花园鳗群，作为第 2 潜轻松拍大片</td>
+                </tr>
+                <tr>
+                  <td style="white-space:nowrap;"><strong>③ The Drop Off 断层墙</strong><br /><span style="color:var(--ink-on-dark-muted);font-size:11px;">可选加潜 / 进阶</span></td>
+                  <td style="white-space:nowrap;"><strong>3m – 60m+</strong></td>
+                  <td style="white-space:nowrap;">偶有轻流 · <strong>AOW 看大蓝水</strong></td>
+                  <td>图兰奔湾东端垂直陡壁直落深蓝，巨型海扇与桶状海绵林立，外围大蓝水偶遇白鳍/黑鳍礁鲨</td>
+                </tr>
+                <tr>
+                  <td style="white-space:nowrap;"><strong>备选 · Padang Bai</strong><br /><span style="color:var(--ink-on-dark-muted);font-size:11px;">巴丹拜 · 车程仅 1.5h</span></td>
+                  <td style="white-space:nowrap;"><strong>5m – 22m</strong></td>
+                  <td style="white-space:nowrap;">温和避风 · <strong>OW 友好</strong></td>
+                  <td>若东北岸罕见大涌，潜店自动切此备用点；可见白鳍礁鲨、蓝点鳐、墨鱼与大海龟，车程比图兰奔近一半</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="dive-bio-grid">
+            <div class="dive-bio-box">
+              <strong>大货鱼群与礁石常客（高概率）</strong>
+              <p><strong>巨型隆头鹦哥鱼群</strong>（Bumphead Parrotfish，清晨最易成群入船）、<strong>杰克鱼风暴</strong>（Bigeye Trevally）、海狼（Barracuda）、石斑、甜唇鱼、<strong>绿海龟 / 玳瑁</strong>、花园鳗、偶遇白鳍/黑鳍礁鲨。</p>
+            </div>
+            <div class="dive-bio-box">
+              <strong>世界级黑沙微距宝藏（潜导必指）</strong>
+              <p>图兰奔是全球水摄圣地：<strong>豆丁海马</strong>（Pygmy Seahorse）、<strong>鬼龙</strong>（Ghost Pipefish）、叶蝎鱼、青蛙鱼（Frogfish）、螳螂虾与各色海兔（Nudibranchs），雨季表层略浊也丝毫不影响微距清晰度。</p>
+            </div>
+            <div class="dive-bio-box">
+              <strong>12 月看不到的诚实避雷</strong>
+              <p><strong>[无缘] Mola-Mola 翻车鱼</strong>（仅 7–10 月 18–22°C 冷水上涌期出现）；<strong>[避坑] 12 月放弃佩妮达主潜点</strong>（西北季风下南岸 Manta Point 常封点且强放流/下降流对 OW 风险过高）。</p>
+            </div>
+          </div>
+
+          <div style="font-size:15px;font-weight:700;color:#FFFFFF;margin:6px 0 10px;">6 大核验正规潜店推荐（3 家中文 PADI 优先 × 3 家国际 PADI 5 星含坎古接送）</div>
+          <div class="table-scroll">
+            <table class="ref-table">
+              <thead>
+                <tr>
+                  <th style="min-width:155px;white-space:nowrap;">潜店名称 &amp; 资质</th>
+                  <th style="min-width:128px;white-space:nowrap;">中文教练实情</th>
+                  <th style="min-width:152px;white-space:nowrap;">2–3 潜参考价 &amp; 接送</th>
+                  <th>适配亮点与预约渠道</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="white-space:nowrap;"><strong>UDive Bali</strong><br /><span style="color:var(--ink-on-dark-muted);font-size:11px;">PADI 5 星 IDC · 图兰奔</span></td>
+                  <td style="white-space:nowrap;"><strong>中 / 英双语潜导教练</strong></td>
+                  <td style="white-space:nowrap;">中高端透明报价<br /><span style="color:var(--ink-on-dark-muted);font-size:11px;">可协调坎古专车接送</span></td>
+                  <td>老牌 5 星教练发展中心、安全口碑极佳；覆盖 DSD/OW 复训/Fun Dive · <a class="link-pill" href="https://udivebali.com" target="_blank" rel="noopener">udivebali.com ↗</a></td>
+                </tr>
+                <tr>
+                  <td style="white-space:nowrap;"><strong>Dive &amp; Dwell 呆呆潜水</strong><br /><span style="color:var(--ink-on-dark-muted);font-size:11px;">PADI 注册潜店 · 图兰奔</span></td>
+                  <td style="white-space:nowrap;"><strong>100% 母语中文教练</strong></td>
+                  <td style="white-space:nowrap;">微信直联包车团<br /><span style="color:var(--ink-on-dark-muted);font-size:11px;">近沉船配餐食淋浴</span></td>
+                  <td>紧邻 USAT Liberty，最适合 4 人直接微信约中文 OW 浅水复训 + 梦娇中文 1v1 DSD（PADI 官网可查）</td>
+                </tr>
+                <tr>
+                  <td style="white-space:nowrap;"><strong>Gravity Diving School</strong><br /><span style="color:var(--ink-on-dark-muted);font-size:11px;">PADI 5 星 · 三亚分店</span></td>
+                  <td style="white-space:nowrap;"><strong>全中文专业教练团</strong></td>
+                  <td style="white-space:nowrap;">中文客服全包对接<br /><span style="color:var(--ink-on-dark-muted);font-size:11px;">提前约坎古接送</span></td>
+                  <td>三亚知名大店在图兰奔直营分店，沟通零障碍，极适合带 2 位 OW 姐妹与无证 DSD 同行（PADI 官网可查）</td>
+                </tr>
+                <tr>
+                  <td style="white-space:nowrap;"><strong>AquaMarine Diving</strong><br /><span style="color:var(--ink-on-dark-muted);font-size:11px;">PADI 5 星 IDC · 国际顶流</span></td>
+                  <td style="white-space:nowrap;">英文为主（精品小团）</td>
+                  <td style="white-space:nowrap;"><strong>IDR 2.2M–3.0M+</strong><br /><span style="color:var(--ink-on-dark-muted);font-size:11px;">含坎古上门接送+Porter</span></td>
+                  <td>巴厘岛服务与装备维护天花板，无缝包办坎古接送与当地搬运工扛气瓶 · <a class="link-pill" href="https://aquamarinediving.com" target="_blank" rel="noopener">aquamarinediving.com ↗</a></td>
+                </tr>
+                <tr>
+                  <td style="white-space:nowrap;"><strong>Blue Season Bali</strong><br /><span style="color:var(--ink-on-dark-muted);font-size:11px;">PADI 5 星 CDC · 沙努尔</span></td>
+                  <td style="white-space:nowrap;">英文为主（安全标杆）</td>
+                  <td style="white-space:nowrap;"><strong>IDR 2.0M–2.5M+</strong><br /><span style="color:var(--ink-on-dark-muted);font-size:11px;">订前核对坎古接送费</span></td>
+                  <td>老牌最高级别 PADI CDC 中心，流程极规范，2–3 潜沉船+珊瑚花园经典线 · <a class="link-pill" href="https://baliocean.com" target="_blank" rel="noopener">baliocean.com ↗</a></td>
+                </tr>
+                <tr>
+                  <td style="white-space:nowrap;"><strong>Dive Concepts Bali</strong><br /><span style="color:var(--ink-on-dark-muted);font-size:11px;">性价比之王 · 图兰奔大基地</span></td>
+                  <td style="white-space:nowrap;">英文为主</td>
+                  <td style="white-space:nowrap;"><strong>IDR 1.05M–1.5M</strong><br /><span style="color:var(--ink-on-dark-muted);font-size:11px;">含南部/坎古拼车接送</span></td>
+                  <td>图兰奔自有大基地价格极香，Klook/官网可订（下单务必确认全套租装与坎古接送是否全含）· <a class="link-pill" href="https://diveconcepts.com" target="_blank" rel="noopener">diveconcepts.com ↗</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 07: APPLE BLACK STAGE 4-PERSON AA CALCULATOR -->
+    <section class="sec" id="budget">
+      <div class="stage-black">
+        <div class="sec-head" style="margin-bottom:12px;">
+          <div>
+            <div class="sec-eyebrow" style="color:var(--ink-on-dark-muted);">07 / Dynamic 4-Person Financial Ledger</div>
+            <h2 style="color:#FFFFFF;">4 人动态 AA 分账试算器</h2>
+          </div>
+          <div class="sec-caption" style="color:var(--ink-on-dark-muted);">按 30 人夜精准均摊别墅房费（宋/吴各 11 晚 + 姐妹 12.18–22 各 4 晚，12-22 16:00 离岛），不含机票，修改左侧参数实时重算</div>
+        </div>
+
+        <div class="calc-grid">
+          <div class="calc-box">
+            <div class="c-field">
+              <label><span>已付别墅总房费 (CNY)</span><span>11晚全款</span></label>
+              <input type="number" id="inVilla" value="6325.35" step="10" />
+            </div>
+            <div class="c-field">
+              <label><span>房东第 4 人补登加费 (CNY)</span><span>待确认</span></label>
+              <input type="number" id="inExtraGuest" value="0" step="100" />
+            </div>
+            <div class="c-field">
+              <label><span>参考汇率 (10万 IDR 折 CNY)</span><span>估算</span></label>
+              <input type="number" id="inRate" value="45" step="1" />
+            </div>
+            <div class="c-field">
+              <label><span>D8 图兰奔2潜/持证人 (万 IDR)</span><span>3人含租装接送</span></label>
+              <input type="number" id="inDive" value="240" step="10" />
+            </div>
+            <div class="c-field">
+              <label><span>D8 梦娇浅滩浮潜/DSD (万 IDR)</span><span>浮潜100 / DSD220</span></label>
+              <input type="number" id="inBoat" value="100" step="20" />
+            </div>
+            <div class="c-field" style="margin-bottom:0;">
+              <label><span>日均餐饮与咖啡/人 (CNY)</span><span>弹性</span></label>
+              <input type="number" id="inFood" value="230" step="10" />
+            </div>
+          </div>
+
+          <div>
+            <div class="pax-row tabular" id="paxCards"></div>
+            <div class="calc-box">
+              <div class="table-scroll">
+                <table class="ref-table" style="color:#FFFFFF;">
+                  <thead>
+                    <tr>
+                      <th style="color:#A1A1A6;border-bottom-color:rgba(255,255,255,0.12);">费用类别</th>
+                      <th style="color:#A1A1A6;border-bottom-color:rgba(255,255,255,0.12);">分摊逻辑</th>
+                      <th style="color:#A1A1A6;border-bottom-color:rgba(255,255,255,0.12);">Erica</th>
+                      <th style="color:#A1A1A6;border-bottom-color:rgba(255,255,255,0.12);">梦娇</th>
+                      <th style="color:#A1A1A6;border-bottom-color:rgba(255,255,255,0.12);">亚楠</th>
+                      <th style="color:#A1A1A6;border-bottom-color:rgba(255,255,255,0.12);">姐姐</th>
+                    </tr>
+                  </thead>
+                  <tbody id="budgetTbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 08: MASONRY PACKING & PRE-TRIP CHECKLIST HUB -->
+    <section class="sec" id="packing">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow">08 / Packing &amp; Pre-Departure Masonry Hub</div>
+          <h2>全量打包行李 &amp; 行前倒计时清单</h2>
+        </div>
+        <div class="sec-caption">瀑布流勾选卡片 · 自动本地持久化（localStorage），手机打开直接边收拾箱子边划掉</div>
+      </div>
+
+      <div class="prog-row tabular">
+        <div class="prog-pill-box">
+          <div class="prog-head">
+            <span class="prog-label">行李与证件打包进度</span>
+            <span class="prog-num" id="packStat">0 / 0 (0%)</span>
+          </div>
+          <div class="prog-rail"><div class="prog-fill" id="packBar"></div></div>
+        </div>
+        <div class="prog-pill-box">
+          <div class="prog-head">
+            <span class="prog-label">行前倒计时进度（11-23 → 12-11）</span>
+            <span class="prog-num" id="prepStat">0 / 0 (0%)</span>
+          </div>
+          <div class="prog-rail"><div class="prog-fill" id="prepBar"></div></div>
+        </div>
+      </div>
+
+      <div class="pill-bar">
+        <div class="pill-group" id="hubTabGroup">
+          <button class="chip-btn active" data-tab="pack">打包行李清单 (38项 · 5大模块)</button>
+          <button class="chip-btn" data-tab="prep">行前倒计时时间轴 (17项 · 11-23→12-11)</button>
+        </div>
+        <div class="pill-group" id="packFilterGroup">
+          <button class="chip-btn active" data-pfilter="all">全部行李</button>
+          <button class="chip-btn" data-pfilter="carry">随身登机必带</button>
+          <button class="chip-btn" data-pfilter="check">托运行李</button>
+          <button class="chip-btn" data-pfilter="todo">仅看未打包</button>
+        </div>
+        <div class="pill-group">
+          <button class="chip-btn" id="resetHubBtn">重置本页勾选</button>
+        </div>
+      </div>
+
+      <div class="masonry-2" id="packRoot"></div>
+      <div class="masonry-2 hidden" id="prepRoot"></div>
+    </section>
+  </main>
+
+  <!-- APPLE MONOCHROME PHOTO LIGHTBOX -->
+  <div class="lightbox hidden" id="photoLightbox" role="dialog" aria-modal="true">
+    <div class="lb-box">
+      <div class="lb-img-wrap"><img id="lbImg" src="" alt="" /></div>
+      <div class="lb-bar">
+        <div>
+          <div class="lb-title" id="lbTitle"></div>
+          <div class="lb-sub" id="lbSub"></div>
+        </div>
+        <div class="lb-controls">
+          <button class="lb-btn" id="lbBtnEnv" type="button">环境 SPACE</button>
+          <button class="lb-btn" id="lbBtnDish" type="button">招牌 DISH</button>
+          <button class="lb-btn" id="lbClose" type="button">关闭</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    BALI 2026.12 PLAN A · 6-GYM GRAND SLAM &amp; 9-WELLNESS SANCTUARIES · MONOCHROME APPLE × 1MAGE.AI MASONRY · UPDATED 2026-11-25
+  </footer>
+
+  <script>
+    /* Minimalist Geometric B&W Artwork Generators for 1mage.ai Masonry Covers */
+    function coverSvg(kind, dark) {
+      const stroke = dark ? "#FFFFFF" : "#111111";
+      const patterns = {
+        grid: `<svg class="art-bg" viewBox="0 0 400 200" preserveAspectRatio="none"><g stroke="${stroke}" stroke-width="0.8" fill="none"><line x1="0" y1="50" x2="400" y2="50"/><line x1="0" y1="100" x2="400" y2="100"/><line x1="0" y1="150" x2="400" y2="150"/><line x1="100" y1="0" x2="100" y2="200"/><line x1="200" y1="0" x2="200" y2="200"/><line x1="300" y1="0" x2="300" y2="200"/><circle cx="320" cy="40" r="68"/></g></svg>`,
+        rings: `<svg class="art-bg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice"><g stroke="${stroke}" stroke-width="1" fill="none"><circle cx="310" cy="110" r="32"/><circle cx="310" cy="110" r="64"/><circle cx="310" cy="110" r="96"/><circle cx="310" cy="110" r="128"/><circle cx="310" cy="110" r="160"/></g></svg>`,
+        waves: `<svg class="art-bg" viewBox="0 0 400 200" preserveAspectRatio="none"><g stroke="${stroke}" stroke-width="1" fill="none"><path d="M0 70 Q100 30 200 70 T400 70"/><path d="M0 100 Q100 60 200 100 T400 100"/><path d="M0 130 Q100 90 200 130 T400 130"/><path d="M0 160 Q100 120 200 160 T400 160"/></g></svg>`,
+        terrace: `<svg class="art-bg" viewBox="0 0 400 200" preserveAspectRatio="none"><g stroke="${stroke}" stroke-width="1" fill="none"><path d="M0 175 C90 140, 260 155, 400 95"/><path d="M0 145 C110 110, 240 125, 400 65"/><path d="M0 115 C130 80, 230 95, 400 35"/><path d="M0 85 C140 50, 220 65, 400 10"/></g></svg>`,
+        depth: `<svg class="art-bg" viewBox="0 0 400 200" preserveAspectRatio="none"><g stroke="${stroke}" stroke-width="0.9" fill="none"><line x1="40" y1="20" x2="40" y2="185"/><line x1="32" y1="40" x2="55" y2="40"/><line x1="32" y1="80" x2="70" y2="80"/><line x1="32" y1="120" x2="95" y2="120"/><line x1="32" y1="160" x2="120" y2="160"/><circle cx="290" cy="110" r="72"/><circle cx="290" cy="110" r="36"/></g></svg>`,
+        arch: `<svg class="art-bg" viewBox="0 0 400 200" preserveAspectRatio="none"><g stroke="${stroke}" stroke-width="1" fill="none"><path d="M180 200 L180 90 A80 80 0 0 1 340 90 L340 200"/><path d="M210 200 L210 95 A50 50 0 0 1 310 95 L310 200"/><line x1="0" y1="170" x2="400" y2="170"/></g></svg>`
+      };
+      return patterns[kind] || patterns.grid;
+    }
+
+    const ITINERARY = [
+      {
+        day: "D01", date: "12-12", weekday: "周六", phase: "phase1", pax: "2人",
+        invert: false, height: "h-sm", art: "grid",
+        title: "红眼落地回血 · 寄包早午餐 + Spa① Therapy 有机芳疗",
+        summary: "07:35 落地 DPS 刷 e-VOA 出关，化解 15:00 入住前 5h 空档；12:00 进 Therapy Day Spa 轻柔按摩消肿 + 入住补觉，首日轻办公 1h 封顶。",
+        tags: [{ t: "07:35 落地 DPS", solid: true }, { t: "Spa① Therapy", solid: false }, { t: "15:00 入住", solid: false }],
+        cats: ["phase1", "recovery"],
+        slots: [
+          { t: "07:35–12:00 上午", body: "CZ8481 落地 DPS → 刷 e-VOA 自助闸机出关 → 专车抵坎古约 09:30；至别墅寄包（或赴 <strong>BAKED. Berawa / ZIN Cafe</strong> 早午餐）。" },
+          { t: "12:00–15:30 午后", body: "赴 Pererenan 极简口碑馆 <strong>Therapy Day Spa</strong>（约 IDR 400k+）做 60–90 分钟轻柔有机芳疗按摩舒缓红眼机僵硬 → <strong>15:00 钥匙盒入住别墅</strong>补觉 1.5h。" },
+          { t: "16:00–17:30 轻办公", body: "别墅内轻量收发急件、确认下周国内团队节点（1–1.5h 封顶）。", work: true },
+          { t: "18:30+ 晚间", body: "泳池放松 + 清爽晚餐；采买桶装水、水果、电解质与防蚊液，22:30 前早睡。" }
+        ],
+        planb: "机场直打 GrabCar 至全室内 BAKED. / ZIN Cafe 与 Therapy Spa，全程零降雨暴露。"
+      },
+      {
+        day: "D02", date: "12-13", weekday: "周日", phase: "phase1", pax: "2人",
+        invert: true, height: "h-lg", art: "rings",
+        title: "健身房① Body Factory 全馆 + 拉伸① DISTRIK. 运动康复",
+        summary: "07:00 Body Factory 社区晨跑后直接买 Gold Day Pass 进馆练上肢/核心 + 泳池冰浴桑拿社交；午后 DISTRIK. / The Bali Physio 针对性拉伸松解颈腰椎。",
+        tags: [{ t: "健身房① Body Factory", solid: true }, { t: "拉伸① DISTRIK.", solid: true }, { t: "颈腰椎评估", solid: false }],
+        cats: ["phase1", "run", "recovery"],
+        slots: [
+          { t: "07:00–11:30 上午", body: "参加 <strong>Body Factory Bali Run Club</strong>（<code>@bodyfactorybali</code>）周日 5km 社区跑 → 买 <strong>Gold Day Pass（IDR 540k++）</strong>进馆练上肢/核心与户外功能架 + <strong>泳池/冰浴/桑拿恢复社交</strong> + 高蛋白 Brunch。" },
+          { t: "12:30–15:00 午后", body: "预约 <strong>DISTRIK. Performance Recovery</strong>（60min 运动辅助拉伸/理疗 IDR 550k–650k + Therabody 气压靴）或 <strong>The Bali Physio</strong>（临床物理治疗师颈腰椎松解）。" },
+          { t: "16:00–18:00 轻办公", body: "Berawa <strong>Hungry Bird Coffee</strong>（极稳高速网）完成 2h 远程同步。", work: true },
+          { t: "18:30+ 晚间", body: "水明漾 / Berawa 质感晚餐，补齐物理防晒泥。" }
+        ],
+        planb: "若清晨大雨跑团取消，直接提前进 Body Factory 室内空调器械大厅训练 + 冰浴桑拿。"
+      },
+      {
+        day: "D03", date: "12-14", weekday: "周一", phase: "phase1", pax: "2人",
+        invert: false, height: "h-md", art: "waves",
+        title: "健身房② Reload Sanctuary HYROX 首战 + 坎古温和浪",
+        summary: "距别墅 10 分钟官方 HYROX 俱乐部 07:00 团课 + 冷热交替恢复；午后视体能且遇中高潮刷 Batu Bolong 温和白花浪，NOAH 全空调办公。",
+        tags: [{ t: "健身房② Reload HYROX", solid: true }, { t: "冲浪热身", solid: false }],
+        cats: ["phase1", "run", "water"],
+        slots: [
+          { t: "07:00–11:00 上午", body: "<strong>Reload Sanctuary</strong> 周一 07:00 官方 <strong>HYROX 团课</strong>（提前 7 天 App 抢位，Sunrise Pass IDR 449k / Full Day 549k–600k），课后冰浴/桑拿/蒸汽房 + Reload Kitchen 补蛋白。" },
+          { t: "12:00–15:30 午后", body: "回别墅深度午休；如体力充沛且遇中–高潮，可在家门口 Batu Bolong 约 <strong>Matahari / We Surf Bali</strong> 1v1 温和白花浪热身（低潮避底礁）。" },
+          { t: "16:00–18:00 轻办公", body: "别墅或 <strong>NOAH Coworking Cafe</strong>（全空调静音办公室）过评审/催款。", work: true },
+          { t: "18:30+ 晚间", body: "Pererenan 宝藏餐厅晚餐，备妥次日梯田徒步鞋与圣泉干衣。" }
+        ],
+        planb: "HYROX 与冰浴均遮雨；午后阵雨取消下水，直接延长 NOAH 全空调办公与按摩。"
+      },
+      {
+        day: "D04", date: "12-15", weekday: "周二", phase: "phase1", pax: "2人",
+        invert: true, height: "h-lg", art: "terrace",
+        title: "先山后海 · Jatiluwih 梯田徒步 + 冥想① 峡谷圣泉水净化",
+        summary: "12 月最翠绿的世界遗产梯田平缓环线，返程顺路 Taman Beji Griya 圣泉瀑布 Melukat 仪式；严守潜前先爬山安全律，兼作健身房主动恢复日。",
+        tags: [{ t: "先山后海安全锁", solid: true }, { t: "冥想① 圣泉水净化", solid: true }, { t: "梯田徒步", solid: false }],
+        cats: ["phase1", "recovery"],
+        slots: [
+          { t: "07:00–12:30 上午", body: "专车出发（1.5–2h）赴 <strong>Jatiluwih 世界遗产梯田</strong>（12 月翠绿巅峰），走 2–3h 平缓护腰步道并梯田午餐。" },
+          { t: "13:00–15:30 午后", body: "返程顺路 45min 赴 <strong>Taman Beji Griya 圣泉瀑布</strong>，祭司引导完成传统 <strong>Melukat 水净化冥想仪式①</strong>（约 IDR 100k–300k）。" },
+          { t: "16:30–18:00 轻办公", body: "返别墅冲澡后处理 1.5h 国内同步。", work: true },
+          { t: "18:30+ 晚间", body: "坎古轻松晚餐。（想换巴图尔火山 Jeep 仅可替本日，严禁放 D8 潜后）。" }
+        ],
+        planb: "随车带折叠雨衣、防滑鞋与干衣；山区强雷暴改室内瑜伽 + 传统咖啡庄园。"
+      },
+      {
+        day: "D05", date: "12-16", weekday: "周三", phase: "phase1", pax: "2人",
+        invert: false, height: "h-md", art: "rings",
+        title: "社交跑② Flowerboy 稻田跑 + 冥想② The Practice 竹屋静坐",
+        summary: "把 Nirvana 挪至 D06 后彻底告别赶场！清晨 06:00 绝美 Seseh 稻田 5km 轻跑喝咖啡，午后从容进标志大竹棚 The Practice 静坐冥想②，晚上 Luma 吃地中海烤章鱼。",
+        tags: [{ t: "社交跑② 稻田", solid: true }, { t: "冥想② 竹屋静坐", solid: true }, { t: "松弛节奏", solid: false }],
+        cats: ["phase1", "run", "recovery"],
+        slots: [
+          { t: "06:00–10:30 上午", body: "<strong>Flowerboy Studio Run Club</strong>（<code>@flowerboy.studio</code>）周三 Seseh 稻田 5km 轻松配速跑，原地精品咖啡社交 + 午休补眠。" },
+          { t: "13:30–15:30 午后", body: "赴 Batu Bolong 标志全开放巨型竹构殿堂 <strong>The Practice Bali</strong>（单课约 IDR 150k–200k）上 <strong>Pranayama 传统呼吸法 + 静坐冥想② / 阴瑜伽</strong>，三场冥想全齐。" },
+          { t: "16:00–18:00 轻办公", body: "<strong>ZIN Cafe</strong> 或别墅完成 2h 远程同步。", work: true },
+          { t: "18:30+ 晚间", body: "赴 <strong>Luma Canggu</strong> 吃柴火炭烤章鱼与鲜鱼，早睡蓄力。" }
+        ],
+        planb: "清晨雷雨则改 The Practice 晨间阴瑜伽与呼吸课，全天室内零暴露。"
+      },
+      {
+        day: "D06", date: "12-17", weekday: "周四", phase: "phase1", pax: "2人",
+        invert: true, height: "h-lg", art: "rings",
+        title: "健身房③ Nirvana Life 全日深度体验 + 水明漾慢逛日",
+        summary: "潜水挪至 D08 携 OW 姐妹同潜，彻底解放无证的梦娇！今日睡到自然醒，把 ¥375 的 Nirvana Life 门票彻底玩回本（2 节灵活性/体操课 + 4°C/10°C 双冰浴 + 稻田泳池），午后水明漾逛买。",
+        tags: [{ t: "健身房③ Nirvana 全日", solid: true }, { t: "4°C/10°C 双冰浴", solid: false }, { t: "水明漾逛买", solid: false }],
+        cats: ["phase1", "run", "recovery"],
+        slots: [
+          { t: "09:30–13:30 上午", body: "距别墅 8–15 min 赴 <strong>Nirvana Life</strong>（Life Pass IDR 725k++ 含最多 3 节团课）：从容刷 <strong>Mobility 开肩开髋 + 体操柔韧/呼吸课</strong> + <strong>4°C/10°C 双温冰浴 & 红外桑拿</strong> + 稻田泳池晒太阳。" },
+          { t: "13:30–16:00 午后", body: "<strong>Motion Café</strong> 补高蛋白餐盘 → 逛水明漾/坎古设计师买手店与咖啡街区（想加练也可随时去隔壁 Bali Social Club 玩 Padel/Lagree）。" },
+          { t: "16:00–18:00 轻办公", body: "返别墅封闭空调客厅完成 2h 深度同步。", work: true },
+          { t: "18:30+ 晚间", body: "赴 <strong>Skool Kitchen</strong> 吃木炭明火直烤金枪鱼与鸡排，迎接次日姐妹汇合。" }
+        ],
+        planb: "Nirvana 全室内训练房 + 桑拿恢复区 + 买手店，全天免疫 12 月阵雨。"
+      },
+      {
+        day: "D07", date: "12-18", weekday: "周五", phase: "phase2", pax: "4人",
+        invert: false, height: "h-sm", art: "grid",
+        title: "健身房④ Obsidian 温泉 + 姐妹 07:20 落地汇合 + Kalapa 拉伸②",
+        summary: "姐妹乘 8B968 07:20 红眼落地直抵别墅冲澡补觉；你与梦娇早刷 Obsidian 温泉回家 11:30 汇合 Brunch，午后 Kalapa 木亭舒展 + 4 人欢迎晚宴。",
+        tags: [{ t: "8B968 07:20 汇合", solid: true }, { t: "健身房④ Obsidian", solid: true }, { t: "舒展② Kalapa", solid: false }],
+        cats: ["phase2", "run", "recovery"],
+        slots: [
+          { t: "07:20–11:30 上午", body: "提前约专车 <strong>07:20 DPS 举牌接亚楠姐妹（翎亚 8B968）</strong>约 09:30 直入别墅冲澡补觉 2h；你与梦娇 <strong>07:30–10:15 刷 Obsidian Bali</strong>（Panatta 器械 + 日式 Onsen 温泉，IDR 440k），回别墅正好汇合。" },
+          { t: "12:00–15:30 午后", body: "4 人泳池破冰 + 高颜值 Brunch；14:00 就近赴别墅旁 5–8 min 的 <strong>Kalapa Bali 热带木亭瑜伽亭</strong>温和拉伸舒展，帮姐妹化解红眼飞行僵硬。" },
+          { t: "16:00–17:30 轻办公", body: "你与梦娇收尾周五工作（姐妹泳池/足疗）。", work: true },
+          { t: "18:30+ 晚间", body: "<strong>4 人欢迎晚宴</strong>，检查全员潜水证（AOW + 2×OW）与日抛隐形，<strong>22:00 前早睡</strong>备战次日图兰奔沉船潜。" }
+        ],
+        planb: "Obsidian 全室内大馆 + 温泉桑拿，全流程完全无视 12 月阵雨。"
+      },
+      {
+        day: "D08", date: "12-19", weekday: "周六", phase: "phase2", pax: "4人",
+        invert: true, height: "h-lg", art: "depth",
+        title: "4 人东岸图兰奔沉船潜水日（完美适配 2×OW 姐妹 + 吴浮潜）",
+        summary: "12 月雨季最稳全岸潜、几乎零水流！你（AOW）携亚楠姐妹（2×OW，5–18m 完美在 OW 深度内）刷 USAT Liberty 二战沉船 2 潜，梦娇在 5m 沉船正上方浮潜或 1v1 DSD 拍 4 人水下大合照；14:00 出水距起飞 82h+。",
+        tags: [{ t: "OW 黄金沉船 2 潜", solid: true }, { t: "距起飞 82h+", solid: false }, { t: "Spa② AMO 轻柔按摩", solid: true }],
+        cats: ["phase2", "water", "recovery"],
+        slots: [
+          { t: "06:15–12:30 上午", body: "潜店专车别墅接人（2.5–3h）赴东岸背风湾 <strong>Tulamben 图兰奔</strong>：<strong>你 + 亚楠姐妹 3 人刷 USAT Liberty 百米沉船 + 珊瑚花园 2 潜</strong>（全岸潜零水流、5–18m 完美适配 OW，久未下水先做 10min 浅水复训）；<strong>无证的梦娇可选 1v1 DSD 体验潜（同框拍 4 人沉船合照）或 5m 浅滩直接浮潜俯瞰整船</strong>。" },
+          { t: "12:30–17:00 午后", body: "图兰奔海边午餐，<strong>14:00 前完成最后一潜出水</strong>（距 12-23 00:55 起飞 <strong>82h+</strong>，远超禁飞红线）→ 专车返坎古约 17:00 抵。" },
+          { t: "17:15–17:45 轻办公", body: "周六压缩至 30min 手机速扫急件，无急事直接跳过。", work: true },
+          { t: "18:00+ 晚间", body: "<strong>4 人预约 AMO Spa Canggu 温和精油舒缓按摩</strong>（<strong>[潜后红线] 当晚仅做轻柔按摩，严禁蒸极热桑拿与极寒冰浴</strong>）→ 赴 <strong>Ji Restaurant Bali</strong> 古庙海景日料吃刺身拼盘。" }
+        ],
+        planb: "图兰奔 12 月抗西北季风全岛最稳（避开了 12 月佩妮达强放流与南岸封点风险）；若罕见东北涌由潜店切至巴丹拜（Padang Bai）温和湾。"
+      },
+      {
+        day: "D09", date: "12-20", weekday: "周日", phase: "phase2", pax: "4人",
+        invert: false, height: "h-lg", art: "arch",
+        title: "健身房⑤ RITE（原 Wrong Gym）+ 攀岩 + 冥想③ Udara 量子声浴",
+        summary: "Pererenan 动线丝滑零折返：07:30 打卡原 Wrong Gym 专属臀腿房，10:00 顺路逛 La Brisa 市集，午后空调攀岩 + Udara 海景量子声音疗愈穹顶③ + 日落。",
+        tags: [{ t: "健身房⑤ RITE Gym", solid: true }, { t: "冥想③ Udara 声浴", solid: true }, { t: "千平空调攀岩", solid: false }],
+        cats: ["phase2", "run", "recovery"],
+        slots: [
+          { t: "07:30–12:00 上午", body: "<strong>07:30–09:30 打卡 RITE Gym（原 Wrong Gym）</strong>（Pererenan No.158，IDR 300k–450k）：体验极简暗黑建筑空间、专属臀腿房（Glute Room）与冰浴泳池 → 10:00 顺路 10min 逛 <strong>La Brisa Sunday Market</strong>（仅周日开放）。" },
+          { t: "12:30–17:30 午后", body: "12:30–14:30 同片区 Pererenan 千平全空调 <strong>Rock Island Climbing</strong>（抱石+顶绳+午餐）→ 15:30–17:30 Seseh <strong>Udara Bali 量子声音疗愈穹顶（冥想③ Quantum Sound Healing）</strong>。" },
+          { t: "周日弹性轻办公", body: "利用 Rock Island 咖啡办公区或声浴前后手机 30min 速扫。", work: true },
+          { t: "18:00+ 晚间", body: "提前订好 <strong>La Brisa Bali</strong> 海边落日席 + 晚餐。" }
+        ],
+        planb: "RITE 健身房 + 空调岩馆 + 室内声浴穹顶全天 100% 免疫暴雨；La Brisa 遇雨切有顶木屋。"
+      },
+      {
+        day: "D10", date: "12-21", weekday: "周一", phase: "phase2", pax: "4人",
+        invert: true, height: "h-lg", art: "terrace",
+        title: "周一错峰大环线 · 库塔中文 1v1 沙底冲浪 + 乌鲁瓦图火舞",
+        summary: "一条直线南下零绕路：07:00 先到库塔纯沙底上中文 1v1 新手冲浪（避开外礁划伤），洗漱后顺路南下悬崖俱乐部（周一省 40% 低消）与卡恰火舞。",
+        tags: [{ t: "库塔中文 1v1 冲浪", solid: true }, { t: "纯沙底新手安全", solid: false }, { t: "卡恰火舞", solid: false }],
+        cats: ["phase2", "water"],
+        slots: [
+          { t: "07:00–10:30 上午", body: "07:00 4 人包车正南 25min 直抵 <strong>库塔海滩（纯沙底无暗礁）</strong>，预约 <strong>Gabe Surf（普通话 1v1）/ Odysseys（中文客服）/ 27 Surf（Klook 中文口令含跟拍）</strong>上 2h 初学者 1v1 冲浪课，专人推板护颈腰。" },
+          { t: "11:15–15:30 午后", body: "库塔冲浪店淋浴换衣 → 继续顺路南下 40min 进 <strong>乌鲁瓦图悬崖俱乐部</strong>（松弛选 Single Fin；高奢无边池选 Ulu Cliffhouse［周一低消 IDR 1.5M］或 El Kabron；午食选 Mana Uluwatu；<em>健身狂彩蛋：顺路 10min 可换全竹构 Bambu Fitness</em>）。" },
+          { t: "间隙轻办公 1.5h", body: "悬崖休息区或转场间隙完成周一 1.5h 远程工作同步。", work: true },
+          { t: "16:15–20:30 晚间", body: "16:15 抵 <strong>乌鲁瓦图情人崖神庙</strong>（收好眼镜防猴子！）→ 17:15 占座 → <strong>18:00–19:00 卡恰火舞</strong> → 10min 车程至 <strong>Kala Uluwatu</strong> 吃希腊明火海鲜与烤半鸡，避峰返坎古。" }
+        ],
+        planb: "提前 24h 看雷达，如周一晚预报大雨可与 D08/D09 对调；火舞小雨发雨衣照演，暴雨改南岸室内海景餐厅。"
+      },
+      {
+        day: "D11", date: "12-22", weekday: "周二", phase: "phase2", pax: "4人",
+        invert: false, height: "h-md", art: "arch",
+        title: "健身房⑥ Wanderlust + 厨艺课 + Bodyworks Spa → 错峰双送机（禁潜）",
+        summary: "精准错峰两拨航班零撞车！早起 Wanderlust 收官 6 馆 → 08:00 4 人厨艺收官大餐 → 12:30 带箱赴水明漾 Bodyworks Spa → 15:45 姐妹直赴 DPS 赶 19:40 8B969 → 你与吴 21:30 赴机场。",
+        tags: [{ t: "姐妹 16:00 赴机场", solid: true }, { t: "健身房⑥ Wanderlust", solid: true }, { t: "全天绝对禁潜", solid: false }],
+        cats: ["phase2", "run", "recovery"],
+        slots: [
+          { t: "06:30–11:45 上午", body: "<strong>06:30–07:45 冲刺 Wanderlust Fitness Village</strong>（距别墅 5–12 min）收齐 6 馆大满贯 → 回别墅冲澡衔接 <strong>08:00–11:45 4 人巴厘岛传统厨艺课</strong>（逛早市 + 现磨香料 + 亲手做 5–6 道大餐作为 <strong>4 人收官丰盛午餐</strong>）。" },
+          { t: "12:30–16:00 午后", body: "姐妹打包好行李随车带上，<strong>4 人 12:30 提前进水明漾 Bodyworks Spa 传奇宫殿</strong>（70–90min 深度巴厘岛按摩，南向顺路机场省 30min 堵车）→ <strong>15:45–16:00 专车送姐妹直赴 DPS 赶 19:40 8B969</strong>。" },
+          { t: "16:30–18:00 轻办公", body: "你与梦娇返别墅完成离岛前最后一轮远程交接，衔接次日广州落地与 12-25–30 开发。", work: true },
+          { t: "18:15–21:30 离岛", body: "<strong>你与梦娇 2 人赴 Hippie Fish 吃清烤鲜鱼收官晚餐</strong> → 19:45 回别墅从容冲澡打包（房订到 12-23 11:00）→ <strong>21:15–21:30 专车赴 DPS</strong> 赶 <strong>12-23 00:55 MU5030</strong>。" }
+        ],
+        planb: "顶棚大仓训练 + 全室内厨艺与 Bodyworks 宫殿 Spa 收官，零天气风险；严守全员 0 水肺潜水。"
+      }
+    ];
+
+    const PACK_GROUPS = [
+      {
+        title: "01 / 证件、电子凭证与金融支付", dark: true,
+        items: [
+          { id: "p01", bag: "carry", text: "护照原件", note: "有效期须晚于 2027-06-12、至少 2 页空白、绝对无破损水渍" },
+          { id: "p02", bag: "carry", text: "中国居民身份证", note: "北京/浦东/广州/深圳国内段及广深酒店必需" },
+          { id: "p03", bag: "carry", text: "PADI / SSI 潜水证（你 AOW · 亚楠姐妹 OW）", note: "实体卡或 App 离线截图（D8 图兰奔 USAT Liberty 沉船 2 潜）" },
+          { id: "p04", bag: "carry", text: "Visa + Mastercard + 银联免境外取现借记卡", note: "支持 Tap 闪付；落地 BCA / Mandiri 银行网点内 ATM 取印尼盾" },
+          { id: "p05", bag: "carry", text: "$200–300 全新无折痕美元（或 ¥1,000 人民币）", note: "巴厘岛换汇点拒收折痕旧版美钞；严禁路边小摊换汇" },
+          { id: "p06", bag: "carry", text: "常用银行 / 远程办公安全验证工具", note: "保障海外项目回款与发薪审批不断线" },
+          { id: "p07", bag: "carry", text: "纸质备份 + 离线相册（5段英文机票、别墅单、入境3码、保单）", note: "护照首页与领保 12308 抄存钱包一份" }
+        ]
+      },
+      {
+        title: "02 / 电子设备与轻办公/广深开发外设", dark: false,
+        items: [
+          { id: "p08", bag: "carry", text: "欧标两圆孔（Type C / F）转换插头 ×2 + 100W 多口氮化镓", note: "巴厘岛 230V/50Hz 两圆孔，中国扁插全插不进" },
+          { id: "p09", bag: "carry", red: true, text: "合规充电宝（清晰 3C 标识与 ≤100Wh 能量标注）", note: "严禁托运！南航/东航对无清晰标识充电宝拦截极严" },
+          { id: "p10", bag: "carry", text: "MacBook + 电源 + 防泼水电脑内胆包 + 鼠标/扩展坞", note: "12 月坎古随时阵雨，外出办公包务必防泼水" },
+          { id: "p11", bag: "carry", text: "iPhone + Apple Watch 磁吸充电线 + 降噪耳机", note: "记录睡眠/HRV/社交跑/HYROX，降噪兼顾红眼机与开会" },
+          { id: "p12", bag: "carry", text: "DingTalk A1 磁吸录音卡 + 专属充电线", note: "持续个人语音遥测沉淀不断档" },
+          { id: "p13", bag: "carry", text: "运动相机（GoPro/Insta360/Action + 浮力棒）或高密封防水袋", note: "用于 D8 图兰奔 4 人沉船大合照与 D10 库塔冲浪拍摄" }
+        ]
+      },
+      {
+        title: "03 / 全要素运动与水上专项装备", dark: false,
+        items: [
+          { id: "p14", bag: "check", text: "透气路跑/HYROX 训练鞋 + 防滑徒步/轻越野鞋", note: "兼顾清晨社交跑、Reload HYROX 及 D4 梯田湿滑步道" },
+          { id: "p15", bag: "check", text: "速干运动服、运动内衣与防磨运动袜（4–5 套）", note: "12 月湿度 85%+ 难一日晾干，带足替换" },
+          { id: "p16", bag: "check", text: "电解质粉 / 泡腾片（15–20 条）+ 便携运动水杯", note: "清晨高湿爆汗与潜后补水救命" },
+          { id: "p17", bag: "check", text: "跑步腰包 + 空顶防晒帽 + 防滑运动墨镜", note: "晨跑装手机零钱，防晒不闷热" },
+          { id: "p18", bag: "check", text: "长袖紧身水母衣 + 高腰防走光冲浪泳衣 2 套", note: "切忌细系带比基尼（随身包也塞 1 套防行李延误）" },
+          { id: "p19", bag: "check", text: "珊瑚友好物理防晒泥（Zinc Stick）+ 防水防晒霜", note: "冲浪浮潜高强紫外线必备" },
+          { id: "p20", bag: "check", text: "涉水溯溪鞋 / 洞洞鞋", note: "D8 图兰奔沉船为火山鹅卵石海滩岸潜入水，防硌脚割伤" },
+          { id: "p21", bag: "check", text: "10–20L 防水干袋（Dry Bag）+ 超细纤维速干浴巾", note: "D8 图兰奔岸潜与 D10 冲浪保护手机、毛巾与干衣" },
+          { id: "p22", bag: "check", text: "攀岩弹性长裤 + 高弹力发圈多根 + 潜水电脑表（如有）", note: "行前剪短手指甲防劈甲；岩鞋现场租" },
+          { id: "p23", bag: "check", text: "圣泉水净化专备：深色遮肩过膝湿衣 + 塑料湿衣袋", note: "D4 圣泉淋湿后车上秒换干衣" }
+        ]
+      },
+      {
+        title: "04 / 跨三季衣鞋 & 红眼护颈助眠包", dark: false,
+        items: [
+          { id: "p24", bag: "carry", text: "极轻可压缩羽绒服 / 冲锋衣（穿去大兴）", note: "扛北京 0°C、广深降温与 12-31 落首都 T3，绝不存大兴！" },
+          { id: "p25", bag: "check", text: "巴厘岛夏装 4–5 套 + 悬崖俱乐部得体度假装 1–2 套", note: "El Kabron / Ulu Cliffhouse / La Brisa 打卡穿搭" },
+          { id: "p26", bag: "check", text: "轻量折叠晴雨伞 + 便携雨衣 + 防滑凉拖", note: "12 月午后阵雨与海滩别墅高频必备" },
+          { id: "p27", bag: "check", text: "广深 8 天开发期衣物（薄长袖/休闲裤/商务装）", note: "嫌重建议出发前从北京顺丰直寄广深合作点" },
+          { id: "p28", bag: "carry", text: "1 套轻便夏装 + 内衣放随身登机包", note: "防去程白云 T2 1h35m 急转行李晚到一班" },
+          { id: "p29", bag: "carry", text: "记忆棉强支撑 U 型护颈枕 + 遮光眼罩 + 梯度压缩长袜", note: "应对两趟通宵红眼，护颈腰椎 防久坐水肿" },
+          { id: "p30", bag: "carry", text: "机舱保湿包（牙刷/润唇膏/面霜小样/折叠拖鞋）", note: "液体单瓶 ≤100ml 装透明密封袋" }
+        ]
+      },
+      {
+        title: "05 / 医药急救与个人洗护（严守印尼海关红线）", dark: true,
+        items: [
+          { id: "p31", bag: "carry", red: true, text: "印尼禁药自查：零可待因、零 CBD、零违禁安眠镇静药", note: "所有药品保留原包装；处方药必带英文医生证明并主动申报" },
+          { id: "p32", bag: "carry", text: "防 Bali Belly：蒙脱石散 + 口服补液盐 III + 益生菌", note: "在岛绝不喝自来水，刷牙优先用瓶装水" },
+          { id: "p33", bag: "carry", text: "常规晕车/晕船药 + 普通布洛芬 / 对乙酰氨基酚", note: "备战图兰奔/乌鲁瓦图山路车程，兼顾运动与生理期" },
+          { id: "p34", bag: "check", text: "防水创可贴 + 碘伏棉签 + 莫匹罗星软膏", note: "冲浪/攀岩/礁石小划伤下水防水防发炎" },
+          { id: "p35", bag: "check", text: "含 DEET / 派卡瑞丁强效防蚊液 + 止痒膏", note: "12 月雨季防登革热（也可落地买当地 Soffell / Autan）" },
+          { id: "p36", bag: "check", text: "足量惯用卫生棉条 / 卫生巾 + 暖宝宝数片", note: "遇生理期撞水上项目应急，暖宝宝给冷机舱与广深" },
+          { id: "p37", bag: "carry", text: "日抛隐形眼镜（多备 6 副）+ 人工泪液 + 备用框架眼镜", note: "下水只戴日抛；去情人崖摘眼镜收进拉链包防猴子抢" },
+          { id: "p38", bag: "check", text: "护发素 / 发油 + 芦荟晒后修复 + 便携洗衣液", note: "天天泡海水极易头发打结；别墅也可叫便宜公斤洗衣" }
+        ]
+      }
+    ];
+
+    const PREP_GROUPS = [
+      {
+        title: "P0 本周内最高优（2026-11-23 — 11-28）", dark: true,
+        items: [
+          { id: "t01", red: true, text: "私信房东 Balimmo 核定 12-18–22 4人床型（2+2）、第 4 人护照补登与加费", note: "订单 确认码见群内私发 目前仅登记 3 人；顺便约 12-12 09:30 寄包" },
+          { id: "t02", text: "核实亚楠姐妹（姐妹二人）翎亚 8B968/8B969 已出票及托运行李额，确认她俩 OW 上次下水时间与梦娇 D8 选项", note: "廉航常不含托运额须提前线上加购；12-18 07:20 接机与 12-22 15:45 送机同步定好" },
+          { id: "t03", text: "核验全员护照有效期（晚于 2027-06-12 无破损）与 AOW 证", note: "印尼边检严查护照品相" }
+        ]
+      },
+      {
+        title: "P1 保障与金融前置（12-04 前）", dark: false,
+        items: [
+          { id: "t04", red: true, text: "买单次境外运动险（覆盖 12-11 至 12-23）", note: "必含：AOW 30m 潜水 + 高压氧舱 + 冲浪/浮潜 + 室内攀岩 + 东南亚医疗转运" },
+          { id: "t05", text: "致电信用卡发卡行报备印尼出行防锁卡，复核境外刷卡额度与免货转费设置", note: "防海外刷卡被风控或自动分期" },
+          { id: "t06", text: "确认广深 8 天厚衣/重型配件是否提前从北京顺丰寄出", note: "轻装飞巴厘岛" }
+        ]
+      },
+      {
+        title: "P1 预约热门场次与必装 App（12-05 前）", dark: false,
+        items: [
+          { id: "t07", text: "下载绑卡：Grab、Gojek、WhatsApp、Reload Sanctuary App、Google Maps 离线图", note: "IG 关注 @bodyfactorybali、@flowerboy.studio、@riserunbali、@trnclub_" },
+          { id: "t08", text: "WhatsApp 预约 D8 图兰奔 4 人潜店专车团（3 人持证 Fun Dive［AOW+2×OW］+ 梦娇沉船浮潜或 1v1 DSD）", note: "备注 2 位 OW 控深 18m 内，必要时加 10min 浅水复训" },
+          { id: "t09", text: "锁定 D10 库塔中文 1v1 冲浪课（Gabe / Odysseys / 27 Surf）+ 热门晚餐（Shelter/Skool/Ji/La Brisa/Kala）与 Bodyworks/AMO Spa、Udara 声浴、厨艺课", note: "中文教练与热门海景餐位务必提前 1–2 周预约" }
+        ]
+      },
+      {
+        title: "P0 退改红线、签证与抢课（12-07 — 12-08）", dark: true,
+        items: [
+          { id: "t10", red: true, text: "12-07 15:00 前完成别墅 确认码见群内私发 免费退改窗口终审", note: "4 人入住无隐患后彻底锁单" },
+          { id: "t11", text: "12-07 在 Reload App 抢订 D3（12-14 周一 07:00）官方 HYROX 课，确认其余 5 家健身房 Day Pass", note: "Reload 提前 7 天抢位；Body Factory / Nirvana / Obsidian / RITE / Wanderlust 可现场买单日卡（前两家另+15%税服）" },
+          { id: "t12", text: "官网办 e-VOA（evisa.imigrasi.go.id）与 Love Bali 税（lovebali.baliprov.go.id）", note: "仅认 .go.id 官网，保存 PDF 与 QR 码" },
+          { id: "t13", text: "买 12 天印尼 Telkomsel eSIM，并开通国内主卡国际漫游短信", note: "关移动数据仅免费收国内网银/审批验证码" }
+        ]
+      },
+      {
+        title: "临行 72 小时收口与离家安全（12-09 — 12-11）", dark: false,
+        items: [
+          { id: "t14", red: true, text: "起飞前 72h 内免费填报 All Indonesia 入境卡（allindonesia.imigrasi.go.id）", note: "存 QR 码；收爱彼迎 48h 钥匙盒密码并约 12-12 07:35 接机" },
+          { id: "t15", text: "工作交接：完成离京前阶段性工作交付，对齐每日 16:00–18:00 同步机制", note: "海外无缝维持轻办公" },
+          { id: "t16", text: "长途出行离家前检查：清冰箱垃圾、关严门窗水电、行程同步家人", note: "长途出行安全收尾" },
+          { id: "t17", text: "12-11 晚打车去北京大兴 PKX（勿停车！），确认南航行李直挂 DPS", note: "白云 T2 转机 1h35m；12-31 ZH9111 落北京首都 T3" }
+        ]
+      }
+    ];
+
+    /* ---------- RENDER 1MAGE.AI ROW-FIRST MASONRY WATERFALL ---------- */
+    const mRoot = document.getElementById("masonryRoot");
+    let activeFilter = "all";
+    let allExpanded = false;
+
+    function getColCount(maxCols) {
+      if (window.innerWidth <= 720) return 1;
+      if (window.innerWidth <= 1024) return Math.min(2, maxCols);
+      return maxCols;
+    }
+
+    function makeColumns(container, count) {
+      container.innerHTML = "";
+      const cols = [];
+      for (let i = 0; i < count; i++) {
+        const c = document.createElement("div");
+        c.className = "masonry-col";
+        container.appendChild(c);
+        cols.push(c);
+      }
+      return cols;
+    }
+
+    function renderMasonry() {
+      const cols = makeColumns(mRoot, getColCount(3));
+      let idx = 0;
+      ITINERARY.forEach(item => {
+        if (activeFilter !== "all" && !item.cats.includes(activeFilter)) return;
+        const card = document.createElement("article");
+        card.className = `m-card ${item.invert ? "invert" : ""} ${allExpanded ? "expanded" : ""}`;
+        card.innerHTML = `
+          <div class="m-cover ${item.height}">
+            ${coverSvg(item.art, item.invert)}
+            <div class="m-cover-top">
+              <span class="m-phase-pill">${item.phase === "phase1" ? "PHASE 1 · 2人" : "PHASE 2 · 4人"}</span>
+              <span class="tabular">${item.weekday}</span>
+            </div>
+            <div class="m-cover-day">
+              <span class="m-big-num tabular">${item.day}</span>
+              <span class="m-date-sub tabular">2026.${item.date}</span>
+            </div>
+          </div>
+          <div class="m-body">
+            <h3 class="m-title">${item.title}</h3>
+            <div class="m-tags">
+              ${item.tags.map(tg => `<span class="m-tag ${tg.solid ? "solid" : ""}">${tg.t}</span>`).join("")}
+            </div>
+            <p class="m-summary">${item.summary}</p>
+            <button class="m-toggle-btn" type="button">
+              <span>${allExpanded ? "收起 4 时段详情" : "展开 4 时段与雨天 Plan B"}</span>
+              <span class="tabular">${allExpanded ? "−" : "+"}</span>
+            </button>
+            <div class="m-details">
+              ${item.slots.map(s => `
+                <div class="m-slot ${s.work ? "work" : ""}">
+                  <div class="m-slot-t tabular">${s.t}</div>
+                  <div class="m-slot-p">${s.body}</div>
+                </div>
+              `).join("")}
+              <div class="m-rain"><strong>12 月雨季秒切 Plan B：</strong>${item.planb}</div>
+            </div>
+          </div>
+        `;
+        const btn = card.querySelector(".m-toggle-btn");
+        btn.addEventListener("click", () => {
+          card.classList.toggle("expanded");
+          const open = card.classList.contains("expanded");
+          btn.innerHTML = `<span>${open ? "收起 4 时段详情" : "展开 4 时段与雨天 Plan B"}</span><span class="tabular">${open ? "−" : "+"}</span>`;
+        });
+        cols[idx % cols.length].appendChild(card);
+        idx++;
+      });
+    }
+
+    document.querySelectorAll("#filterGroup .chip-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#filterGroup .chip-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        renderMasonry();
+      });
+    });
+
+    document.getElementById("rainToggle").addEventListener("click", e => {
+      document.body.classList.toggle("rain-mode");
+      e.target.classList.toggle("active");
+      if (document.body.classList.contains("rain-mode") && !allExpanded) {
+        allExpanded = true;
+        document.getElementById("expandAllBtn").textContent = "全部收起详情";
+        document.getElementById("expandAllBtn").classList.add("active");
+        renderMasonry();
+      }
+    });
+
+    document.getElementById("expandAllBtn").addEventListener("click", e => {
+      allExpanded = !allExpanded;
+      e.target.classList.toggle("active", allExpanded);
+      e.target.textContent = allExpanded ? "全部收起详情" : "全部展开详情";
+      renderMasonry();
+    });
+
+    /* ---------- 4-PERSON AA CALCULATOR ---------- */
+    const calcIds = ["inVilla", "inExtraGuest", "inRate", "inDive", "inBoat", "inFood"];
+    const fmt = n => "¥" + Math.round(n).toLocaleString("zh-CN");
+
+    function recalcBudget() {
+      const villa = parseFloat(document.getElementById("inVilla").value) || 0;
+      const extra = parseFloat(document.getElementById("inExtraGuest").value) || 0;
+      const rate = (parseFloat(document.getElementById("inRate").value) || 45) / 10;
+      const diveCny = (parseFloat(document.getElementById("inDive").value) || 240) * rate;
+      const wuSnorkelCny = (parseFloat(document.getElementById("inBoat").value) || 100) * rate;
+      const foodDay = parseFloat(document.getElementById("inFood").value) || 230;
+      const perNight = (villa + extra) / 30;
+
+      const rows = [
+        { name: "坎古别墅住宿分摊", rule: `30 人夜均摊 (${fmt(perNight)}/晚 · 宋/吴11晚 · 姐妹4晚)`, v: [perNight * 11, perNight * 11, perNight * 4, perNight * 4] },
+        { name: "D8 图兰奔沉船 2 潜（持证 3 人）", rule: "你 (AOW) + 亚楠姐妹 (2×OW) 实付", v: [diveCny, 0, diveCny, diveCny] },
+        { name: "D8 图兰奔沉船浅滩浮潜 / DSD", rule: "梦娇无证同点体验实付", v: [0, wuSnorkelCny, 0, 0] },
+        { name: "6 大健身房 Day Pass + 攀岩 / 冲浪 / 声浴 / 厨艺", rule: "前期全刷 6 馆约 ¥1,450 + 活动；后期按参与估算", v: [2650, 2650, 1600, 1600] },
+        { name: "梯田水净化 + 康复拉伸 & Spa", rule: "前期包车 + 各自理疗按摩", v: [1100, 1100, 480, 480] },
+        { name: "餐饮、咖啡与日落俱乐部", rule: `日均 ${fmt(foodDay)} × 在岛天数 + 俱乐部`, v: [foodDay * 11 + 450, foodDay * 11 + 450, foodDay * 5 + 450, foodDay * 5 + 450] },
+        { name: "签证税费、专项险与当地包车", rule: "e-VOA + Love Bali + 运动险 + 车", v: [1080, 1080, 760, 760] }
+      ];
+
+      const totals = [0, 0, 0, 0];
+      rows.forEach(r => r.v.forEach((x, i) => totals[i] += x));
+
+      const people = [
+        { name: "Erica", days: "12.12–12.22 · 11晚", sub: "6馆健身 · D8沉船2潜", alt: false },
+        { name: "梦娇", days: "12.12–12.22 · 11晚", sub: "6馆健身 · D8浅滩浮潜/DSD", alt: false },
+        { name: "亚楠", days: "12.18–12.22 · 4晚 (8B968/969)", sub: "OW沉船潜·攀岩·冲浪·厨艺", alt: true },
+        { name: "姐姐", days: "12.18–12.22 · 4晚 (8B968/969)", sub: "OW沉船潜·攀岩·冲浪·厨艺", alt: true }
+      ];
+
+      document.getElementById("paxCards").innerHTML = people.map((p, i) => `
+        <div class="pax-pill-card ${p.alt ? "alt" : ""}">
+          <div class="pp-name">${p.name}</div>
+          <div class="pp-days">${p.days}</div>
+          <div class="pp-val">${fmt(totals[i])}</div>
+          <div class="pp-sub">${p.sub}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("budgetTbody").innerHTML = rows.map(r => `
+        <tr>
+          <td style="color:#FFFFFF;font-weight:600;border-bottom-color:rgba(255,255,255,0.1);">${r.name}</td>
+          <td style="color:#A1A1A6;border-bottom-color:rgba(255,255,255,0.1);">${r.rule}</td>
+          <td class="tabular" style="color:#F5F5F7;border-bottom-color:rgba(255,255,255,0.1);">${fmt(r.v[0])}</td>
+          <td class="tabular" style="color:#F5F5F7;border-bottom-color:rgba(255,255,255,0.1);">${fmt(r.v[1])}</td>
+          <td class="tabular" style="color:#F5F5F7;border-bottom-color:rgba(255,255,255,0.1);">${fmt(r.v[2])}</td>
+          <td class="tabular" style="color:#F5F5F7;border-bottom-color:rgba(255,255,255,0.1);">${fmt(r.v[3])}</td>
+        </tr>
+      `).join("") + `
+        <tr>
+          <td colspan="2" style="color:#FFFFFF;font-weight:700;padding-top:14px;">在岛预计总计（含别墅分摊，不含机票）</td>
+          <td class="tabular" style="color:#FFFFFF;font-weight:700;padding-top:14px;">${fmt(totals[0])}</td>
+          <td class="tabular" style="color:#FFFFFF;font-weight:700;padding-top:14px;">${fmt(totals[1])}</td>
+          <td class="tabular" style="color:#FFFFFF;font-weight:700;padding-top:14px;">${fmt(totals[2])}</td>
+          <td class="tabular" style="color:#FFFFFF;font-weight:700;padding-top:14px;">${fmt(totals[3])}</td>
+        </tr>
+      `;
+    }
+    calcIds.forEach(id => document.getElementById(id).addEventListener("input", recalcBudget));
+
+    /* ---------- PERSISTENT MASONRY PACKING & PREP HUB ---------- */
+    const STORE_KEY = "bali_2026_12_master_hub_v2";
+    let activeTab = "pack";
+    let activePackFilter = "all";
+
+    function loadState() {
+      try { return JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); }
+      catch { return {}; }
+    }
+    function saveState(st) {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(st)); } catch {}
+    }
+
+    function renderHub() {
+      const state = loadState();
+      let packTotal = 0, packDone = 0, prepTotal = 0, prepDone = 0;
+
+      const packRoot = document.getElementById("packRoot");
+      const packCols = makeColumns(packRoot, getColCount(2));
+      let pColIdx = 0;
+      PACK_GROUPS.forEach(g => {
+        let gDone = 0;
+        const visible = [];
+        g.items.forEach(it => {
+          packTotal++;
+          const isDone = !!state[it.id];
+          if (isDone) { packDone++; gDone++; }
+          if (activePackFilter === "all") visible.push(it);
+          else if (activePackFilter === "carry" && it.bag === "carry") visible.push(it);
+          else if (activePackFilter === "check" && it.bag === "check") visible.push(it);
+          else if (activePackFilter === "todo" && !isDone) visible.push(it);
+        });
+        if (!visible.length) return;
+        const card = document.createElement("div");
+        card.className = `chk-card ${g.dark ? "p0-dark" : ""}`;
+        card.innerHTML = `<div class="chk-head"><span>${g.title}</span><span class="chk-cnt tabular">${gDone} / ${g.items.length}</span></div>`;
+        visible.forEach(it => {
+          const checked = !!state[it.id];
+          const row = document.createElement("label");
+          row.className = `chk-item ${checked ? "done" : ""}`;
+          const pillText = it.red ? "海关/安检红线" : (it.bag === "carry" ? "随身登机" : "托运行李");
+          const pillCls = it.red ? "ring" : (it.bag === "carry" ? "solid" : "");
+          row.innerHTML = `
+            <input type="checkbox" ${checked ? "checked" : ""} />
+            <div class="chk-copy"><strong>${it.text}</strong><small>${it.note}</small></div>
+            <span class="mini-pill ${pillCls}">${pillText}</span>
+          `;
+          row.querySelector("input").addEventListener("change", e => {
+            const cur = loadState();
+            cur[it.id] = e.target.checked;
+            saveState(cur);
+            renderHub();
+          });
+          card.appendChild(row);
+        });
+        packCols[pColIdx % packCols.length].appendChild(card);
+        pColIdx++;
+      });
+
+      const prepRoot = document.getElementById("prepRoot");
+      const prepCols = makeColumns(prepRoot, getColCount(2));
+      let tColIdx = 0;
+      PREP_GROUPS.forEach(g => {
+        let gDone = 0;
+        g.items.forEach(it => { prepTotal++; if (state[it.id]) { prepDone++; gDone++; } });
+        const card = document.createElement("div");
+        card.className = `chk-card ${g.dark ? "p0-dark" : ""}`;
+        card.innerHTML = `<div class="chk-head"><span>${g.title}</span><span class="chk-cnt tabular">${gDone} / ${g.items.length}</span></div>`;
+        g.items.forEach(it => {
+          const checked = !!state[it.id];
+          const row = document.createElement("label");
+          row.className = `chk-item ${checked ? "done" : ""}`;
+          row.innerHTML = `
+            <input type="checkbox" ${checked ? "checked" : ""} />
+            <div class="chk-copy"><strong>${it.text}</strong><small>${it.note}</small></div>
+            ${it.red ? `<span class="mini-pill ring">P0 必办</span>` : ""}
+          `;
+          row.querySelector("input").addEventListener("change", e => {
+            const cur = loadState();
+            cur[it.id] = e.target.checked;
+            saveState(cur);
+            renderHub();
+          });
+          card.appendChild(row);
+        });
+        prepCols[tColIdx % prepCols.length].appendChild(card);
+        tColIdx++;
+      });
+
+      const packPct = packTotal ? Math.round((packDone / packTotal) * 100) : 0;
+      const prepPct = prepTotal ? Math.round((prepDone / prepTotal) * 100) : 0;
+      const allPct = Math.round(((packDone + prepDone) / (packTotal + prepTotal)) * 100);
+
+      document.getElementById("packStat").textContent = `${packDone} / ${packTotal} (${packPct}%)`;
+      document.getElementById("packBar").style.width = `${packPct}%`;
+      document.getElementById("prepStat").textContent = `${prepDone} / ${prepTotal} (${prepPct}%)`;
+      document.getElementById("prepBar").style.width = `${prepPct}%`;
+      document.getElementById("navReady").textContent = `READY ${allPct}%`;
+    }
+
+    document.querySelectorAll("#hubTabGroup .chip-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#hubTabGroup .chip-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeTab = btn.dataset.tab;
+        document.getElementById("packRoot").classList.toggle("hidden", activeTab !== "pack");
+        document.getElementById("prepRoot").classList.toggle("hidden", activeTab !== "prep");
+        document.getElementById("packFilterGroup").classList.toggle("hidden", activeTab !== "pack");
+      });
+    });
+
+    document.querySelectorAll("#packFilterGroup .chip-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#packFilterGroup .chip-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activePackFilter = btn.dataset.pfilter;
+        renderHub();
+      });
+    });
+
+    document.getElementById("resetHubBtn").addEventListener("click", () => {
+      const cur = loadState();
+      const groups = activeTab === "pack" ? PACK_GROUPS : PREP_GROUPS;
+      groups.forEach(g => g.items.forEach(it => delete cur[it.id]));
+      saveState(cur);
+      renderHub();
+    });
+
+    const DINING_PHOTOS = {"motion": {"env": "./images/motion_env.jpg", "dish": "./images/motion_dish.jpg"}, "baked": {"env": "./images/baked_env.jpg", "dish": "./images/baked_dish.jpg"}, "crate": {"env": "./images/crate_env.jpg", "dish": "./images/crate_dish.jpg"}, "santanera": {"env": "./images/santanera_env.jpg", "dish": "./images/santanera_dish.jpg"}, "reload": {"env": "./images/reload_env.jpg", "dish": "./images/reload_dish.jpg"}, "shelter": {"env": "./images/shelter_env.jpg", "dish": "./images/shelter_dish.jpg"}, "gong": {"env": "./images/gong_env.jpg", "dish": "./images/gong_dish.jpg"}, "shadyshack": {"env": "./images/shadyshack_env.jpg", "dish": "./images/shadyshack_dish.jpg"}, "luma": {"env": "./images/luma_env.jpg", "dish": "./images/luma_dish.jpg"}, "skool": {"env": "./images/skool_env.jpg", "dish": "./images/skool_dish.jpg"}, "ji": {"env": "./images/ji_env.jpg", "dish": "./images/ji_dish.jpg"}, "labrisa": {"env": "./images/labrisa_env.jpg", "dish": "./images/labrisa_dish.jpg"}, "kala": {"env": "./images/kala_env.jpg", "dish": "./images/kala_dish.jpg"}, "hippiefish": {"env": "./images/hippiefish_env.jpg", "dish": "./images/hippiefish_dish.jpg"}};
+
+    const DINING = [
+      {
+        id: "motion", day: "D01 · D06", name: "Motion Café", area: "Canggu / Batu Bolong & Pererenan",
+        invert: true, tall: true, cats: ["fitness"],
+        envCap: "坎古热带绿植壁画与明亮木质健身咖啡馆空间", dishCap: "自选高蛋白三文鱼藜麦减脂餐盘 + 鸡胸牛油果碗",
+        tags: [{ t: "健身宏量圣殿", solid: true }, { t: "控油控碳", solid: false }],
+        dishes: [
+          "<strong>Create-Your-Own Fitness Plate</strong>：自选煎鸡胸或当日鲜鱼 + 藜麦/红薯 + 西兰花绿蔬，蛋白碳水克数透明。",
+          "<strong>Sweet Potato &amp; Protein Waffle</strong>：镇店红薯高蛋白华夫，D06 Nirvana 训练后精准回补糖原不长胖。",
+          "<strong>The Burner Protein Shake</strong>：乳清/植物蛋白 + 肉桂姜黄，低糖饱腹。"
+        ],
+        tip: "坎古健身圈最稳据点，落地首日或训练/深潜后无脑直冲，零牛羊零隐形油脂。"
+      },
+      {
+        id: "baked", day: "D01 · 落地早午", name: "BAKED.", area: "Berawa / Pererenan",
+        invert: false, tall: false, cats: ["fitness"],
+        envCap: "Berawa 极简清水混凝土与暖木烘焙吧台", dishCap: "镇店招牌 The Original Best Scramble（云朵炒蛋配鳟鱼籽与酸种面包）",
+        tags: [{ t: "85Mbps 稳网", solid: true }, { t: "精品蛋白早午", solid: false }],
+        dishes: [
+          "<strong>The Original Best Scramble</strong>：嫩滑炒蛋配鱼籽与半片酸种面包（清洁脂肪+优质蛋白）。",
+          "<strong>Halloumi Harvest Salad / Yalla</strong>：烤哈罗米芝士 + 水波蛋 + 杂粮籽仁，高蛋白高纤。"
+        ],
+        tip: "减脂提醒：柜台可颂和肉桂卷极其诱人，但属高脂糖炸弹，专注蛋白早午餐即可。"
+      },
+      {
+        id: "crate", day: "D02 · 跑后早午", name: "Crate Café", area: "Pererenan (Jl. Sempol)",
+        invert: false, tall: true, cats: ["fitness"],
+        envCap: "Pererenan 标志性粗犷水泥开放式工业风大空间", dishCap: "烟熏三文鱼 + 牛油果 + 太阳蛋与芝麻菜酸种早午餐",
+        tags: [{ t: "纯蛋白减脂餐", solid: true }, { t: "超高性价比", solid: false }],
+        dishes: [
+          "<strong>The Power Ranger</strong>：专为减脂设计的纯鸡蛋白炒蛋 + 蘑菇小番茄配无麸质吐司。",
+          "<strong>Good Root Bowl</strong>：天贝 + 藜麦 + 牛油果 + 蒜香绿叶 + 鹰嘴豆泥，慢碳顶饱。"
+        ],
+        tip: "D02 跑完 Body Factory 社区晨跑后吃这一顿，蛋白和膳食纤维直接拉满。"
+      },
+      {
+        id: "santanera", day: "D02 · 晚餐", name: "Santanera", area: "Canggu 核心",
+        invert: true, tall: true, cats: ["dinner", "book"],
+        envCap: "三层挑高拱形黑钢玻璃窗与红砖木质优雅餐厅", dishCap: "招牌 Hamachi Ceviche（黄尾鱼虎奶汁低温酸橘汁腌鱼）",
+        tags: [{ t: "必提前订座", solid: true }, { t: "拉丁海鲜小盘", solid: false }],
+        dishes: [
+          "<strong>Hamachi Ceviche / Ceviche Mixto</strong>：黄尾鱼或章鱼大虾虎奶汁低温酸腌，极低脂超高蛋白。",
+          "<strong>Charapita Chicken Skewers</strong>：微辣炭烤鸡肉串，风味惊艳且不油腻。"
+        ],
+        tip: "三层建筑感空间极出片；点单跳过牛肉主菜，专攻酸橘汁腌鱼与烤鸡串。"
+      },
+      {
+        id: "reload", day: "D03 · 练后", name: "Reload Kitchen", area: "Reload Sanctuary 馆内",
+        invert: false, tall: false, cats: ["fitness"],
+        envCap: "Reload Sanctuary 极简暖木与玻璃通透恢复餐厅", dishCap: "香草炭烤鸡胸鲜蔬沙拉碗（酱汁独立分装控脂）",
+        tags: [{ t: "HYROX 无缝续能", solid: true }, { t: "酱汁分装控油", solid: false }],
+        dishes: [
+          "<strong>炭烤鸡胸 / 鲜鱼蛋白碗</strong>：练完 HYROX + 冰浴后 30 分钟黄金窗口直接补蛋白与慢碳。",
+          "<strong>定制无糖蛋白恢复奶昔</strong>：零添加糖，加速下肢肌肉恢复。"
+        ],
+        tip: "不用跨区堵车，训练—冰浴—补能三连一站闭环。"
+      },
+      {
+        id: "shelter", day: "D03 · 晚餐", name: "Shelter Pererenan", area: "Pererenan",
+        invert: true, tall: true, cats: ["dinner", "book"],
+        envCap: "热带雨林环绕的开放式传统爪哇 Joglo 灯光木屋", dishCap: "明火香煎海鲈鱼配焦香烤绿蔬（零牛羊木火招牌）",
+        tags: [{ t: "必提前订座", solid: true }, { t: "木火地中海天花板", solid: false }],
+        dishes: [
+          "<strong>Pan-Roasted Barramundi / Raw Yellowfin Tuna</strong>：香煎海鲈鱼与生黄鳍金枪鱼，干净鲜甜。",
+          "<strong>Chermoula-Crusted Chicken</strong>：摩洛哥香草明火烤鸡配焦香柠檬与芝麻酱。",
+          "<strong>Ash-Roasted Pumpkin &amp; Eggplant</strong>：炭烤南瓜与茄子，低油风味封神。"
+        ],
+        tip: "全巴厘岛最热门开放式木屋餐厅之一，务必提前 1–2 周订座！避开羊肉菜即可。"
+      },
+      {
+        id: "gong", day: "D04 · 梯田午餐", name: "Gong Jatiluwih / Nadi Farm", area: "Jatiluwih 世界遗产梯田",
+        invert: false, tall: false, cats: ["local"],
+        envCap: "无遮挡木质观景露台直面千层翠绿世界遗产梯田", dishCap: "巴厘岛无油神菜：香茅杆鱼肉沙爹 Sate Lilit + 香蕉叶蒸鱼 Pepes Ikan",
+        tags: [{ t: "本土低脂神菜", solid: true }, { t: "梯田全景", solid: false }],
+        dishes: [
+          "<strong>Pepes Ikan</strong>：香蕉叶包裹香料清蒸/炭烤鲜鱼，几乎零额外用油，巴厘岛减脂第一名菜。",
+          "<strong>Sate Lilit Ikan</strong>：香茅杆炭烤鱼肉沙爹，高蛋白低脂。",
+          "<strong>Plecing Kangkung + 本地红米</strong>：白灼空心菜配番茄辣酱，搭配低 GI 梯田红米。"
+        ],
+        tip: "避开油炸脏鸭与印尼炒饭；点单直接展示上方印尼语卡片要求清蒸或炭烤。"
+      },
+      {
+        id: "shadyshack", day: "D04 · 晚餐", name: "The Shady Shack", area: "Canggu / Tanah Barak",
+        invert: false, tall: true, cats: ["fitness", "local"],
+        envCap: "白木藤编与垂坠绿植环绕的波西米亚花园绿洲", dishCap: "高植物蛋白天贝碗（Tempeh Bowl）与海苔佛陀碗全景",
+        tags: [{ t: "稻田高口碑蔬食", solid: true }, { t: "100% 零牛羊", solid: false }],
+        dishes: [
+          "<strong>The Tempeh Bowl / Nori Buddha Bowl</strong>：高蛋白发酵天贝 + 海苔 + 杂粮绿蔬（酱汁可要求分装）。",
+          "<strong>Nourishing Wraps</strong>：全食物蔬食卷，高纤维助消化。"
+        ],
+        tip: "全素餐厅彻底零牛羊担忧，圣泉水净化后的轻盈晚餐绝配。"
+      },
+      {
+        id: "luma", day: "D05 · 晚餐", name: "Luma", area: "Canggu",
+        invert: false, tall: false, cats: ["dinner", "book"],
+        envCap: "洁白南欧拱门、暖调圆桌与大理石拼花庭院餐厅", dishCap: "木火烤大虎虾配罗梅斯科烤椒坚果酱（Wood-Fired Tiger Prawns）",
+        tags: [{ t: "必提前订座", solid: true }, { t: "南欧海鲜庭院", solid: false }],
+        dishes: [
+          "<strong>Tiger Prawns with Romesco</strong>：木火烤大虎虾配烤椒坚果酱。",
+          "<strong>Roasted Chicken &amp; Mushrooms</strong>：烤鸡配菌菇 + 地中海新鲜叶菜沙拉。"
+        ],
+        tip: "避开重奶油意面与牛羊肉；次日一早深潜，当晚清淡蓄能且严禁饮酒。"
+      },
+      {
+        id: "skool", day: "D07 · 4人欢迎宴", name: "Skool Kitchen", area: "Batu Bolong 海滩旁",
+        invert: true, tall: true, cats: ["dinner", "book"],
+        envCap: "高挑木构海景露台直望 Batu Bolong 晚霞浪线", dishCap: "木炭明火炙烤章鱼与烟熏辣椒油海鲜小盘",
+        tags: [{ t: "必提前订座", solid: true }, { t: "全木火料理", solid: false }],
+        dishes: [
+          "<strong>Hay-Smoked Kingfish Tartare</strong>：稻草烟熏青甘鱼塔塔配海藻青柠。",
+          "<strong>Argentinian Red Prawns &amp; Charred Octopus</strong>：明火红虾与炭烤章鱼。",
+          "<strong>Charred Cauliflower with Red Miso</strong>：红味噌木鱼花炭烤花菜 + 炭烤甜菜根。"
+        ],
+        tip: "4 人汇合最有仪式感的明火餐厅！菜单含牛骨髓/和牛，整桌跳过只攻海鲜与明火时蔬。"
+      },
+      {
+        id: "ji", day: "D08 · 图兰奔潜后晚餐", name: "Ji Restaurant Bali", area: "Batu Bolong 海边（Hotel Tugu 300年古庙）",
+        invert: true, tall: true, cats: ["dinner", "book"],
+        envCap: "Ji Terrace by the Sea 标志性古灯笼与 180° 印度洋露台", dishCap: "黑岩板主厨精选刺身拼盘（金枪鱼、三文鱼、鲷鱼超高蛋白极低脂）",
+        tags: [{ t: "必提前订座", solid: true }, { t: "已替闭店 Yuki 坎古", solid: false }],
+        dishes: [
+          "<strong>Assorted Sashimi Platter</strong>：主厨当日刺身拼盘（赤身金枪鱼/鲷鱼/甜虾/三文鱼），减脂期超高蛋白王牌。",
+          "<strong>Nikkei Ceviche &amp; Yellowfin Tuna Tataki</strong>：扇贝金枪鱼酸汁冷盘与炙烤金枪鱼薄片。"
+        ],
+        tip: "实查原推 Yuki 坎古店暂闭重装至 2027 年，已自动为你升级为同区海边绝美古庙露台日料 Ji，4 人出海归来吃刺身零负担！"
+      },
+      {
+        id: "labrisa", day: "D09 · 日落晚餐", name: "La Brisa Bali", area: "Echo Beach",
+        invert: false, tall: false, cats: ["dinner", "book"],
+        envCap: "旧渔船再生木与藤编座椅直面 Echo Beach 海浪棕榈", dishCap: "海边木桌炭烤海鲜、烤鱼与地中海轻食拼盘",
+        tags: [{ t: "必提前订座", solid: true }, { t: "海边落日地标", solid: false }],
+        dishes: [
+          "<strong>Char-Grilled Octopus</strong>：公认镇店招牌炭烤大章鱼，高蛋白弹牙不腻。",
+          "<strong>Catch of the Day（清烤）+ 鲜蔬沙拉</strong>：选烤制避油炸拼盘。"
+        ],
+        tip: "控脂控甘油三酯窍门：把高糖鸡尾酒换成鲜青椰、苏打水加青柠或无糖康普茶。"
+      },
+      {
+        id: "kala", day: "D10 · 乌鲁瓦图", name: "Kala Uluwatu (午接 Mana)", area: "乌鲁瓦图 / Pecatu",
+        invert: true, tall: true, cats: ["fitness", "dinner", "book"],
+        envCap: "暖石与原木交织的希腊开放式明火炭烤空间", dishCap: "希腊烤海鲜配番茄香草及地中海低脂 Meze 酱盘",
+        tags: [{ t: "必提前订座", solid: true }, { t: "希腊明火海鲜烤鸡", solid: false }],
+        dishes: [
+          "<strong>午间 Mana Uluwatu</strong>：Yellowfin Tuna 'Nikkei' + Gohu 金枪鱼 Ceviche（或 Alchemy 有机沙拉吧）。",
+          "<strong>火舞后 Kala Uluwatu</strong>：<strong>Grilled Octopus</strong>（烤章鱼）+ <strong>Trevally 鱼柳</strong> + <strong>Wood-Fired Half Chicken</strong>（明火半鸡）+ <strong>烤西兰花</strong>。"
+        ],
+        tip: "火舞后避开油腻易宰客的金巴兰滩头大排档，10 分钟到 Kala 吃希腊明火海鲜与烤半鸡，干净又高级。"
+      },
+      {
+        id: "hippiefish", day: "D11 · 厨艺与收官", name: "传统厨艺课 + Hippie Fish", area: "Pererenan 海滩正前方",
+        invert: false, tall: false, cats: ["local", "dinner", "book"],
+        envCap: "Pererenan 海滩一线海景木质露台吧台与落日用餐区", dishCap: "冰台现切黄鳍金枪鱼 Crudo 薄片配柑橘橄榄油",
+        tags: [{ t: "本土低脂收官", solid: true }, { t: "海景现烤鲜鱼", solid: false }],
+        dishes: [
+          "<strong>上午厨艺课（提前备注 No Beef/Lamb）</strong>：亲手做 <strong>Pepes Ikan</strong>（香蕉叶蒸鱼）+ <strong>Sate Lilit 鱼/鸡沙爹</strong> + <strong>Gado-Gado</strong>（酱减半）。",
+          "<strong>18:15 宋/吴 2 人收官 Hippie Fish</strong>：姐妹已赴机场赶 19:40 8B969，你与梦娇冰台现称当日鲜鱼清烤 + <strong>Yellowfin Tuna Crudo</strong>。"
+        ],
+        tip: "收官早晚餐吃清烤鲜鱼 7 分饱，防 12-23 00:55 红眼机胃胀反酸。"
+      }
+    ];
+
+    /* ---------- VILLA NANU 3 REAL PHOTO DATA & GALLERY ---------- */
+    const VILLA_PHOTOS = [{"id": "villa_pool", "label": "私人泳池中庭", "cap": "狭长蓝绿私人泳池配鸡蛋花树冠、热带绿植墙与黑钢框落地玻璃门", "src": "./images/villa_pool.jpg"}, {"id": "villa_living", "label": "下沉式微水泥客厅", "cap": "封闭空调工业风微水泥弧形下沉卡座沙发 + 拱形壁龛 + 智能电视，雨季防蚊不闷热", "src": "./images/villa_living.jpg"}, {"id": "villa_kitchen", "label": "4人餐桌与开放厨房", "cap": "整块大原木 4 人长餐桌 + 双门冰箱/炉灶/微波炉/花砖厨台，极适合 16:00–18:00 居家轻办公", "src": "./images/villa_kitchen.jpg"}, {"id": "villa_bedroom", "label": "大床套房卧室", "cap": "2 间独立空调大双人床卧室（配吊扇、黑钢落地门直通绿植院落），物理床位可舒适住 2+2 四人", "src": "./images/villa_bedroom.jpg"}, {"id": "villa_bath", "label": "天窗石墙雨淋卫浴", "cap": "天然米色石砖墙 + 顶部玻璃采光天窗 + 黑色极简雨淋大花洒，冲浪潜水回屋冲洗超舒爽", "src": "./images/villa_bath.jpg"}, {"id": "villa_gate", "label": "门头与静谧巷道", "cap": "坎古 Tibubeneng 静谧巷 No.12 独立入户静巷 独立雕花木门与平整铺砖静巷，彻底隔绝夜店噪音", "src": "./images/villa_gate.jpg"}];
+
+    function renderVillaGallery() {
+      const g = document.getElementById("villaGalleryRoot");
+      if (!g) return;
+      const leftPhotos = VILLA_PHOTOS.slice(0, 2);
+      const rightPhotos = VILLA_PHOTOS.slice(2, 6);
+      g.innerHTML = `
+        <div class="villa-col-left">
+          ${leftPhotos.map((p, idx) => `
+            <button class="v-photo" type="button" data-vidx="${idx}" title="点击放大查看：${p.label}">
+              <img src="${p.src}" alt="坎古大本营别墅 ${p.label}" />
+              <span class="v-photo-tag">${p.label}</span>
+            </button>
+          `).join("")}
+        </div>
+        <div class="villa-col-right">
+          ${rightPhotos.map((p, idx) => `
+            <button class="v-photo" type="button" data-vidx="${idx + 2}" title="点击放大查看：${p.label}">
+              <img src="${p.src}" alt="坎古大本营别墅 ${p.label}" />
+              <span class="v-photo-tag">${p.label}</span>
+            </button>
+          `).join("")}
+        </div>
+      `;
+      g.querySelectorAll(".v-photo").forEach(btn => {
+        btn.addEventListener("click", () => openVillaLightbox(parseInt(btn.dataset.vidx, 10)));
+      });
+    }
+
+
+    /* ---------- BALI 6 FAMOUS GYMS GRAND SLAM DATA & GALLERY ---------- */
+    const GYM_PHOTOS = {"bodyfactory": "./images/gym_bodyfactory.jpg", "reload": "./images/gym_reload.jpg", "nirvana": "./images/gym_nirvana.jpg", "obsidian": "./images/gym_obsidian.jpg", "rite": "./images/gym_rite.jpg", "wanderlust": "./images/gym_wanderlust.jpg"};
+    const GYMS = [
+      {
+        id: "bodyfactory", day: "D02 · 12-13 (日)", load: "负荷：中高", invert: true,
+        style: "全能社交顶流", name: "Body Factory Bali",
+        addr: "Jl. Nelayan No.27 · 距别墅 10–15 min",
+        price: "金卡含恢复 IDR 540k++ (≈¥280)",
+        cap: "Body Factory Bali 标志性原木几何吊灯力量区与深蹲架大厅（官网实拍）",
+        tags: [{ t: "周日跑团无缝接馆", solid: true }, { t: "泳池冰浴桑拿", solid: false }],
+        highlights: [
+          "<strong>当日排法</strong>：07:00 参加它家周日社区跑 → 买 Gold Day Pass 进馆练上肢/核心 + 户外功能架 + 恢复区社交。",
+          "<strong>不可替代</strong>：巴厘岛最老牌顶流颜值社群俱乐部，空调铁馆、50+ 团课与泳池冰浴桑拿一站闭环。"
+        ],
+        url: "https://bodyfactorybali.com", urlLabel: "bodyfactorybali.com ↗"
+      },
+      {
+        id: "reload", day: "D03 · 12-14 (一)", load: "负荷：高爆发", invert: false,
+        style: "HYROX 官方殿堂", name: "Reload Sanctuary",
+        addr: "Jl. Padang Linjong No.8 · 距别墅 10–15 min",
+        price: "早鸟 IDR 449k / 全日 549k–600k (≈¥260)",
+        cap: "Reload Sanctuary 标志性木格栅立面与绿松石泳池恢复区（官网实拍）",
+        tags: [{ t: "HYROX 官方认证", solid: true }, { t: "提前7天App抢位", solid: false }],
+        highlights: [
+          "<strong>当日排法</strong>：周一 07:00 官方 HYROX 团课首战 → 蒸汽房/桑拿/冰浴冷热交替 + Reload Kitchen 补蛋白。",
+          "<strong>不可替代</strong>：专业 HYROX 赛级草坪推雪橇、滑雪机与高配恢复建筑空间，12-07 准点在 App 抢位。"
+        ],
+        url: "https://reloadsanctuary.com", urlLabel: "reloadsanctuary.com ↗"
+      },
+      {
+        id: "nirvana", day: "D06 · 12-17 (四)", load: "负荷：低·全日恢复", invert: true,
+        style: "体操灵活性/生物黑客", name: "Nirvana Life",
+        addr: "Jl. Pantai Berawa No.8 · 距别墅 8–15 min",
+        price: "Life Pass IDR 725k++ (含税服≈¥375)",
+        cap: "Nirvana Life 稻田畔热带泳池与恢复俱乐部全景（官网实拍）",
+        tags: [{ t: "全日玩回门票", solid: true }, { t: "4°C/10°C 双冰浴", solid: false }],
+        highlights: [
+          "<strong>当日排法</strong>：D06 全日解放给 Phase 1 两人，09:30–13:30 刷满 2 节灵活性/体操课 + 4°C/10°C 双冰浴 + 稻田泳池晒太阳。",
+          "<strong>不可替代</strong>：全巴厘岛最贵也最硬核的动作指导与恢复圣殿，护颈腰开肩开髋，下午顺逛水明漾买手店。"
+        ],
+        url: "https://nirvanalife.com", urlLabel: "nirvanalife.com ↗"
+      },
+      {
+        id: "obsidian", day: "D07 · 12-18 (五)", load: "负荷：中·器械雕刻", invert: false,
+        style: "印尼最大暗黑巨兽", name: "Obsidian Bali",
+        addr: "Jl. Raya Canggu, Pererenan · 距别墅 12–20 min",
+        price: "全日一价全含 IDR 440k–449k (≈¥200)",
+        cap: "Obsidian Bali 纯黑线性光带大厅与 Concept2 划船机功能区（官网实拍）",
+        tags: [{ t: "意大利 Panatta 器械", solid: true }, { t: "日式温泉 Onsen", solid: false }],
+        highlights: [
+          "<strong>当日排法</strong>：D07 汇合日上午 08:30–11:30 刷意大利 Panatta 定制器械 + 泡日式 Onsen 温泉与红外桑拿，下午轻松接姐妹。",
+          "<strong>不可替代</strong>：巨无霸级暗黑铁馆配全套意大利 Panatta 器械，一价全含泳池温泉，全岛性价比最高。"
+        ],
+        url: "https://obsidian-bali.com", urlLabel: "obsidian-bali.com ↗"
+      },
+      {
+        id: "rite", day: "D09 · 12-20 (日)", load: "负荷：中·臀腿美学", invert: true,
+        style: "建筑美学（原 Wrong Gym）", name: "RITE Gym",
+        addr: "Jl. Pantai Pererenan No.158 · 距别墅 15–22 min",
+        price: "Day Pass IDR 300k–450k (≈¥135–205)",
+        cap: "RITE Gym（原 Wrong Gym）极简落地玻璃幕墙与泰诺健单车区（官网实拍）",
+        tags: [{ t: "原 Wrong Gym 更名", solid: true }, { t: "独立臀腿房", solid: false }],
+        highlights: [
+          "<strong>当日排法</strong>：07:30–09:30 打卡极简建筑大片与专属臀腿房，10:00 顺路 10min 直奔 La Brisa 周日市集与同片区攀岩。",
+          "<strong>不可替代</strong>：全球刷屏的极简暗黑建筑健身地标，含独立 Glute Room、拳击房、顶楼瑜伽与冰浴泳池。"
+        ],
+        url: "https://ritebali.com", urlLabel: "ritebali.com ↗"
+      },
+      {
+        id: "wanderlust", day: "D11 · 12-22 (二)", load: "负荷：高·告别战", invert: false,
+        style: "CrossFit / HYROX 鼻祖", name: "Wanderlust Fitness Village",
+        addr: "Jl. Raya Padonan No.6 · 距别墅 5–12 min",
+        price: "Single Day IDR 350k+ (≈¥175)",
+        cap: "Wanderlust Fitness Village 标志性开放式 CrossFit 大仓与社区氛围（官网实拍）",
+        tags: [{ t: "距别墅仅 5 分钟", solid: true }, { t: "6 馆大满贯收官", solid: false }],
+        highlights: [
+          "<strong>当日排法</strong>：收官日 06:30–07:45 刷 60min CrossFit/HYROX 早课告别战，回别墅冲澡无缝接 08:30 厨艺课与下午深度 Spa。",
+          "<strong>不可替代</strong>：巴厘岛规模最大、硬核氛围第一的开放式体能村，海量划船机/滑雪机/举重台，完美收官。"
+        ],
+        url: "https://wanderlustfitnessvillage.com", urlLabel: "wanderlustfitnessvillage.com ↗"
+      }
+    ];
+
+    function renderGyms() {
+      const gRoot = document.getElementById("gymsRoot");
+      if (!gRoot) return;
+      const cols = makeColumns(gRoot, getColCount(3));
+      GYMS.forEach((g, idx) => {
+        const card = document.createElement("article");
+        card.className = `d-card ${g.invert ? "invert" : ""}`;
+        card.innerHTML = `
+          <button class="g-hero-btn" type="button" data-gidx="${idx}" title="点击全屏查看：${g.name}">
+            <img src="${GYM_PHOTOS[g.id] || ""}" alt="${g.name} 环境实拍" loading="lazy" />
+            <span class="g-badge-tr">${g.load}</span>
+            <span class="d-photo-label">${g.style}</span>
+          </button>
+          <div class="d-body">
+            <div class="d-top">
+              <span class="tabular">${g.day}</span>
+              <span>GYM 0${idx + 1} / 06</span>
+            </div>
+            <h3 class="d-name">${g.name}</h3>
+            <div class="d-area">${g.addr}</div>
+            <div class="g-meta-row">
+              <span>${g.price}</span>
+              <a class="link-pill" href="${g.url}" target="_blank" rel="noopener" style="font-size:11px;padding:3px 9px;">${g.urlLabel}</a>
+            </div>
+            <div class="m-tags" style="margin-bottom:12px;">
+              ${g.tags.map(tg => `<span class="m-tag ${tg.solid ? "solid" : ""}">${tg.t}</span>`).join("")}
+            </div>
+            <ul class="d-dish-list">
+              ${g.highlights.map(h => `<li>${h}</li>`).join("")}
+            </ul>
+          </div>
+        `;
+        card.querySelector(".g-hero-btn").addEventListener("click", () => openGymLightbox(idx));
+        cols[idx % cols.length].appendChild(card);
+      });
+    }
+
+
+    /* ---------- 9 STRETCH, SPA & MEDITATION SANCTUARIES DATA & GALLERY ---------- */
+    const WELLNESS_PHOTOS = {"distrik": "./images/well_distrik.jpg", "physio": "./images/well_physio.jpg", "kalapa": "./images/well_kalapa.jpg", "therapy": "./images/well_therapy.jpg", "amo": "./images/well_amo.jpg", "bodyworks": "./images/well_bodyworks.jpg", "beji": "./images/well_beji.jpg", "practice": "./images/well_practice.jpg", "udara": "./images/well_udara.jpg"};
+    const WELLNESS = [
+      {
+        id: "distrik", cat: "stretch", catLabel: "运动拉伸 · 01", day: "D02 · 12-13 (日) 午后",
+        invert: false, badge: "1v1 辅助拉伸", name: "DISTRIK. Performance Recovery",
+        addr: "Jl. Raya Babakan Canggu No.4 · 距别墅 5–10 min",
+        price: "30min 起 IDR 300k / 60min 理疗 550k–650k",
+        cap: "DISTRIK. 专业运动肌筋膜深层松解与恢复工作室（官网实拍）",
+        tags: [{ t: "护颈腰推荐", solid: true }, { t: "Therabody 气压靴", solid: false }],
+        highlights: [
+          "<strong>当日衔接</strong>：D02 上午 Body Factory 晨跑+力量后，午后直接进店做 60min 运动辅助拉伸 + 气压靴排酸。",
+          "<strong>招牌亮点</strong>：专为 HYROX/跑者/耐力运动员打造，比普通泰式拉伸更懂筋膜链与关节活动度。"
+        ],
+        url: "https://distrikath.com", urlLabel: "distrikath.com ↗"
+      },
+      {
+        id: "physio", cat: "stretch", catLabel: "颈腰理疗 · 02", day: "D02 备选 / 随时加约",
+        invert: true, badge: "注册物理治疗师", name: "The Bali Physio",
+        addr: "Kerobokan / Canggu Shortcut · 距别墅 8–12 min",
+        price: "临床理疗单次 IDR 300k–700k (≈¥135–315)",
+        cap: "The Bali Physio 专业 BTL 物理治疗仪与临床康复评估（官网实拍）",
+        tags: [{ t: "颈腰椎护航", solid: true }, { t: "徒手正骨评估", solid: false }],
+        highlights: [
+          "<strong>适配场景</strong>：若红眼航班后或 HYROX 冲浪后出现颈椎发紧/腰骶酸胀，优先约这里做注册物理治疗师评估。",
+          "<strong>招牌亮点</strong>：非网红按着玩，具备 BTL 理疗仪器、干针与针对性脊柱松解，运动损伤兜底神器。"
+        ],
+        url: "https://thebaliphysio.com", urlLabel: "thebaliphysio.com ↗"
+      },
+      {
+        id: "kalapa", cat: "stretch", catLabel: "花园舒展 · 03", day: "D07 · 12-18 (五) 午后",
+        invert: false, badge: "距别墅 5 分钟", name: "Kalapa Bali Yoga Shala",
+        addr: "Jl. Raya Umalas / 紧邻别墅 · 5–8 min",
+        price: "轻柔伸展/瑜伽单课约 IDR 150k–200k",
+        cap: "Kalapa Bali 传统柚木 Joglo 瑜伽木亭自然天窗静坐空间（官网实拍）",
+        tags: [{ t: "4人汇合破冰", solid: true }, { t: "柚木古亭花园", solid: false }],
+        highlights: [
+          "<strong>当日衔接</strong>：D07 亚楠姐妹落地汇合午后，4 人一起在别墅旁柚木木亭做 60min 轻柔阴瑜伽拉伸解飞行疲劳。",
+          "<strong>招牌亮点</strong>：藏在热带花园里的静谧原木 Joglo 空间，零商业喧嚣（同区备选：Samadi Bali）。"
+        ],
+        url: "https://www.kalapabali.com", urlLabel: "kalapabali.com ↗"
+      },
+      {
+        id: "therapy", cat: "spa", catLabel: "顶流 Spa · 01", day: "D01 · 12-12 (六) 12:00",
+        invert: true, badge: "红眼落地回血", name: "Therapy Day Spa",
+        addr: "Pererenan / Echo Beach · 距别墅 12–16 min",
+        price: "芳疗按摩 IDR 400k+ / 草本头疗 300k–500k",
+        cap: "Therapy Day Spa 侘寂微水泥原木镜面与植物芳疗空间（官网实拍）",
+        tags: [{ t: "侘寂有机极简", solid: true }, { t: "轻柔消水肿", solid: false }],
+        highlights: [
+          "<strong>当日衔接</strong>：07:35 红眼落地吃完早午餐，12:00 来做 60–90min 轻柔植物精油淋巴按摩，15:00 刚好进别墅补觉。",
+          "<strong>招牌亮点</strong>：坎古审美天花板级有机 Spa，全程纯植物精油，手法柔和治愈，极适合下飞机消肿放松。"
+        ],
+        url: "https://therapy.co.id", urlLabel: "therapy.co.id ↗"
+      },
+      {
+        id: "amo", cat: "spa", catLabel: "顶流 Spa · 02", day: "D08 · 12-19 (六) 18:00",
+        invert: false, badge: "4人同约最稳", name: "AMO Spa Canggu",
+        addr: "Jl. Pantai Batu Bolong No.69 · 距别墅 10–15 min",
+        price: "90min The Baths 按摩+磨砂 IDR 900k (含浴场)",
+        cap: "AMO Spa 莫兰迪拱门泳池与户外恢复躺椅区（官网实拍）",
+        tags: [{ t: "潜后仅做温和按摩", solid: true }, { t: "4人同约最稳", solid: false }],
+        highlights: [
+          "<strong>当日衔接</strong>：D08 图兰奔沉船潜返程后 18:00 四姐妹同场做轻柔精油按摩解乏（[潜后红线] 当晚严禁进极热桑拿/冰浴），完事去 Ji 吃日料。",
+          "<strong>招牌亮点</strong>：坎古规模最大一站式多层网红 Spa，房间极多 4 人同档期极稳。"
+        ],
+        url: "https://amospa.com", urlLabel: "amospa.com ↗"
+      },
+      {
+        id: "bodyworks", cat: "spa", catLabel: "顶流 Spa · 03", day: "D11 · 12-22 (二) 12:30",
+        invert: true, badge: "顺路送姐妹赴机场", name: "Bodyworks Spa Seminyak",
+        addr: "Jl. Lb. Sari No.3, Petitenget · 距别墅 12–18 min",
+        price: "70min 传统按摩 IDR 650k++ / 花浴套组 1M++",
+        cap: "Bodyworks Spa Seminyak 标志性摩洛哥粉白地砖与万寿菊泳池巴厘岛按摩（官网实拍）",
+        tags: [{ t: "收官蓄电必去", solid: true }, { t: "务必提前1周订", solid: false }],
+        highlights: [
+          "<strong>当日衔接</strong>：D11 厨艺课后提前于 12:30 进宫殿按摩（带姐妹行李），水明漾正处去机场南向顺路，15:45 直接送姐妹赴 DPS 赶 19:40 8B969。",
+          "<strong>招牌亮点</strong>：1994 年创立的巴厘岛传奇地标，粉白摩洛哥拱门颜值封神且技师功底极深（另收 15%税+5%服）。"
+        ],
+        url: "https://bodyworksbali.com", urlLabel: "bodyworksbali.com ↗"
+      },
+      {
+        id: "beji", cat: "meditation", catLabel: "冥想① · 水净化", day: "D04 · 12-15 (二) 13:00",
+        invert: false, badge: "传统 Melukat", name: "Taman Beji Griya Waterfall",
+        addr: "Punggul, Badung · 梯田返程顺路 45 min",
+        price: "入园与圣泉净化仪式约 IDR 100k–300k",
+        cap: "Taman Beji Griya 峡谷古龙石雕瀑布与巴厘岛传统 Melukat 圣泉洗礼（官网实拍）",
+        tags: [{ t: "祭司祈祷引导", solid: true }, { t: "峡谷瀑布净心", solid: false }],
+        highlights: [
+          "<strong>当日衔接</strong>：D04 上午走完贾蒂卢维翠绿梯田，返程顺路 45min 进峡谷圣泉做巴厘岛最地道的多阶段水净化。",
+          "<strong>实操提示</strong>：自带深色过膝湿衣与干衣换洗；洞穴冥想 + 瀑布呐喊释放压力，能量感拉满。"
+        ],
+        url: "https://www.tamanbejigriyawaterfall.com", urlLabel: "tamanbejigriya ↗"
+      },
+      {
+        id: "practice", cat: "meditation", catLabel: "冥想② · 竹屋静坐", day: "D05 · 12-16 (三) 13:30",
+        invert: true, badge: "全开放巨型竹棚", name: "The Practice Bali",
+        addr: "Jl. Pantai Batu Bolong No.94 · 距别墅 10–14 min",
+        price: "单节呼吸/冥想/阴瑜伽 IDR 150k–200k (≈¥75)",
+        cap: "The Practice Bali 二楼全开放巨型竹构穹顶冥想大厅俯瞰稻田（建筑实拍）",
+        tags: [{ t: "三场冥想全齐", solid: true }, { t: "潜前呼吸调息", solid: false }],
+        highlights: [
+          "<strong>当日衔接</strong>：D05 清晨稻田跑完午休后，13:30 从容归位标志性竹构圣殿上传统呼吸法与静坐冥想②，零赶场。",
+          "<strong>不可替代</strong>：巴厘岛公认最硬核、最具灵性深度的传统哈他与冥想道场，自然稻田穿堂风，提前 20min 到场占位。"
+        ],
+        url: "https://www.thepracticebali.com", urlLabel: "thepracticebali.com ↗"
+      },
+      {
+        id: "udara", cat: "meditation", catLabel: "冥想③ · 声浴穹顶", day: "D09 · 12-20 (日) 15:30",
+        invert: false, badge: "海景量子声浴", name: "Udara Bali Sound Dome",
+        addr: "Seseh Beach · Rock Island 攀岩后顺路 15 min",
+        price: "单课 IDR 170k+ / 全日声浴疗愈套票 1.95M",
+        cap: "Udara Bali 标志性巨型藤编海景冥想穹顶与印度洋声浴空间（官网实拍）",
+        tags: [{ t: "100% 抗暴雨", solid: true }, { t: "必提前官网订位", solid: false }],
+        highlights: [
+          "<strong>当日衔接</strong>：D09 午后攀岩结束 15 分钟直抵 Seseh 海边，在巨型声学穹顶里躺进颂钵与铜锣声波场深度放空。",
+          "<strong>招牌亮点</strong>：面对印度洋涛声的建筑级声音疗愈圣殿，结束后直接赴 18:00 La Brisa 日落晚餐，收尾封神。"
+        ],
+        url: "https://udara-bali.com", urlLabel: "udara-bali.com ↗"
+      }
+    ];
+
+    let activeWellnessFilter = "all";
+    let visibleWellness = WELLNESS;
+
+    function renderWellness() {
+      const wRoot = document.getElementById("wellnessRoot");
+      if (!wRoot) return;
+      visibleWellness = WELLNESS.filter(w => activeWellnessFilter === "all" || w.cat === activeWellnessFilter);
+      const cols = makeColumns(wRoot, getColCount(3));
+      visibleWellness.forEach((w, idx) => {
+        const realIdx = WELLNESS.findIndex(x => x.id === w.id);
+        const card = document.createElement("article");
+        card.className = `d-card ${w.invert ? "invert" : ""}`;
+        card.innerHTML = `
+          <button class="g-hero-btn" type="button" data-widx="${realIdx}" title="点击全屏查看：${w.name}">
+            <img src="${WELLNESS_PHOTOS[w.id] || ""}" alt="${w.name} 环境实拍" loading="lazy" />
+            <span class="g-badge-tr">${w.badge}</span>
+            <span class="d-photo-label">${w.catLabel}</span>
+          </button>
+          <div class="d-body">
+            <div class="d-top">
+              <span class="tabular">${w.day}</span>
+              <span>${w.cat.toUpperCase()}</span>
+            </div>
+            <h3 class="d-name">${w.name}</h3>
+            <div class="d-area">${w.addr}</div>
+            <div class="g-meta-row">
+              <span>${w.price}</span>
+              <a class="link-pill" href="${w.url}" target="_blank" rel="noopener" style="font-size:11px;padding:3px 9px;">${w.urlLabel}</a>
+            </div>
+            <div class="m-tags" style="margin-bottom:12px;">
+              ${w.tags.map(tg => `<span class="m-tag ${tg.solid ? "solid" : ""}">${tg.t}</span>`).join("")}
+            </div>
+            <ul class="d-dish-list">
+              ${w.highlights.map(h => `<li>${h}</li>`).join("")}
+            </ul>
+          </div>
+        `;
+        card.querySelector(".g-hero-btn").addEventListener("click", () => openWellnessLightbox(realIdx));
+        cols[idx % cols.length].appendChild(card);
+      });
+    }
+
+    document.querySelectorAll("#wellnessFilterGroup .chip-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#wellnessFilterGroup .chip-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeWellnessFilter = btn.dataset.wfilter;
+        renderWellness();
+      });
+    });
+
+
+    /* ---------- D08 TULAMBEN DIVING REAL PHOTO STRIP ---------- */
+    const DIVE_PHOTOS = [
+      { id: "liberty", label: "USAT Liberty 二战沉船 · 5–30m", cap: "图兰奔 120 米长二战沉船核心区（6–18m 完美适配 OW 证与 5m 浅滩浮潜）", src: "./images/dive_liberty.jpg" },
+      { id: "anemone", label: "船体巨海葵与红海扇生态", cap: "USAT Liberty 船体附生荧光绿巨海葵、小丑鱼与软珊瑚群落（实拍）", src: "./images/dive_anemone.jpg" },
+      { id: "turtle", label: "礁石绿海龟与清透暖水", cap: "12 月水温 27–29°C 暖流海域常见海龟、隆头鹦哥鱼群与世界级黑沙微距", src: "./images/dive_turtle.jpg" }
+    ];
+    function renderDivePhotos() {
+      const root = document.getElementById("divePhotoStrip");
+      if (!root) return;
+      root.innerHTML = DIVE_PHOTOS.map((p, idx) => `
+        <button class="dive-photo-tile" type="button" data-diveidx="${idx}" title="点击放大查看：${p.label}">
+          <img src="${p.src}" alt="${p.label}" loading="lazy" />
+          <span class="d-photo-label">${p.label}</span>
+        </button>
+      `).join("");
+      root.querySelectorAll(".dive-photo-tile").forEach(btn => {
+        btn.addEventListener("click", () => openDiveLightbox(parseInt(btn.dataset.diveidx, 10)));
+      });
+    }
+
+    /* ---------- APPLE UNIFIED LIGHTBOX LOGIC (RESTAURANT + VILLA + GYM + WELLNESS + DIVE) ---------- */
+    const lb = document.getElementById("photoLightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbTitle = document.getElementById("lbTitle");
+    const lbSub = document.getElementById("lbSub");
+    const lbBtnEnv = document.getElementById("lbBtnEnv");
+    const lbBtnDish = document.getElementById("lbBtnDish");
+    let lbContext = "dining"; // "dining" | "villa" | "gym" | "wellness" | "dive"
+    let lbCurrent = null;
+    let lbMode = "env";
+    let lbVillaIdx = 0;
+    let lbGymIdx = 0;
+    let lbWellIdx = 0;
+    let lbDiveIdx = 0;
+
+    function updateLightbox() {
+      if (lbContext === "villa") {
+        const p = VILLA_PHOTOS[lbVillaIdx];
+        lbImg.src = p.src;
+        lbTitle.textContent = `坎古 2卧私人泳池别墅 · ${p.label} (${lbVillaIdx + 1}/${VILLA_PHOTOS.length})`;
+        lbSub.textContent = p.cap;
+        lbBtnEnv.textContent = "上一张 ←";
+        lbBtnDish.textContent = "下一张 →";
+        lbBtnEnv.classList.remove("active");
+        lbBtnDish.classList.remove("active");
+      } else if (lbContext === "gym") {
+        const g = GYMS[lbGymIdx];
+        lbImg.src = GYM_PHOTOS[g.id] || "";
+        lbTitle.textContent = `${g.name} · ${g.day} (${lbGymIdx + 1}/${GYMS.length})`;
+        lbSub.textContent = `${g.cap} · ${g.price}`;
+        lbBtnEnv.textContent = "上一家 ←";
+        lbBtnDish.textContent = "下一家 →";
+        lbBtnEnv.classList.remove("active");
+        lbBtnDish.classList.remove("active");
+      } else if (lbContext === "wellness") {
+        const w = WELLNESS[lbWellIdx];
+        lbImg.src = WELLNESS_PHOTOS[w.id] || "";
+        lbTitle.textContent = `${w.name} · ${w.day} (${lbWellIdx + 1}/${WELLNESS.length})`;
+        lbSub.textContent = `${w.cap} · ${w.price}`;
+        lbBtnEnv.textContent = "上一家 ←";
+        lbBtnDish.textContent = "下一家 →";
+        lbBtnEnv.classList.remove("active");
+        lbBtnDish.classList.remove("active");
+      } else if (lbContext === "dive") {
+        const dp = DIVE_PHOTOS[lbDiveIdx];
+        lbImg.src = dp.src;
+        lbTitle.textContent = `D08 图兰奔潜水 · ${dp.label} (${lbDiveIdx + 1}/${DIVE_PHOTOS.length})`;
+        lbSub.textContent = dp.cap;
+        lbBtnEnv.textContent = "上一张 ←";
+        lbBtnDish.textContent = "下一张 →";
+        lbBtnEnv.classList.remove("active");
+        lbBtnDish.classList.remove("active");
+      } else if (lbCurrent) {
+        const photos = DINING_PHOTOS[lbCurrent.id] || {};
+        lbImg.src = photos[lbMode] || "";
+        lbTitle.textContent = `${lbCurrent.name} · ${lbCurrent.day}`;
+        lbSub.textContent = lbMode === "env" ? `环境实拍：${lbCurrent.envCap}` : `招牌菜实拍：${lbCurrent.dishCap}`;
+        lbBtnEnv.textContent = "环境 SPACE";
+        lbBtnDish.textContent = "招牌 DISH";
+        lbBtnEnv.classList.toggle("active", lbMode === "env");
+        lbBtnDish.classList.toggle("active", lbMode === "dish");
+      }
+    }
+
+    function openLightbox(item, mode) {
+      lbContext = "dining";
+      lbCurrent = item;
+      lbMode = mode;
+      updateLightbox();
+      lb.classList.remove("hidden");
+    }
+
+    function openVillaLightbox(idx) {
+      lbContext = "villa";
+      lbVillaIdx = ((idx % VILLA_PHOTOS.length) + VILLA_PHOTOS.length) % VILLA_PHOTOS.length;
+      updateLightbox();
+      lb.classList.remove("hidden");
+    }
+
+    function openGymLightbox(idx) {
+      lbContext = "gym";
+      lbGymIdx = ((idx % GYMS.length) + GYMS.length) % GYMS.length;
+      updateLightbox();
+      lb.classList.remove("hidden");
+    }
+
+    function openWellnessLightbox(idx) {
+      lbContext = "wellness";
+      lbWellIdx = ((idx % WELLNESS.length) + WELLNESS.length) % WELLNESS.length;
+      updateLightbox();
+      lb.classList.remove("hidden");
+    }
+
+    function openDiveLightbox(idx) {
+      lbContext = "dive";
+      lbDiveIdx = ((idx % DIVE_PHOTOS.length) + DIVE_PHOTOS.length) % DIVE_PHOTOS.length;
+      updateLightbox();
+      lb.classList.remove("hidden");
+    }
+
+    function closeLightbox() { lb.classList.add("hidden"); }
+    lbBtnEnv.addEventListener("click", () => {
+      if (lbContext === "villa") openVillaLightbox(lbVillaIdx - 1);
+      else if (lbContext === "gym") openGymLightbox(lbGymIdx - 1);
+      else if (lbContext === "wellness") openWellnessLightbox(lbWellIdx - 1);
+      else if (lbContext === "dive") openDiveLightbox(lbDiveIdx - 1);
+      else { lbMode = "env"; updateLightbox(); }
+    });
+    lbBtnDish.addEventListener("click", () => {
+      if (lbContext === "villa") openVillaLightbox(lbVillaIdx + 1);
+      else if (lbContext === "gym") openGymLightbox(lbGymIdx + 1);
+      else if (lbContext === "wellness") openWellnessLightbox(lbWellIdx + 1);
+      else if (lbContext === "dive") openDiveLightbox(lbDiveIdx + 1);
+      else { lbMode = "dish"; updateLightbox(); }
+    });
+    document.getElementById("lbClose").addEventListener("click", closeLightbox);
+    document.getElementById("openVillaTourBtn").addEventListener("click", () => openVillaLightbox(0));
+    lb.addEventListener("click", e => { if (e.target === lb) closeLightbox(); });
+    document.addEventListener("keydown", e => {
+      if (lb.classList.contains("hidden")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") {
+        if (lbContext === "villa") openVillaLightbox(lbVillaIdx - 1);
+        else if (lbContext === "gym") openGymLightbox(lbGymIdx - 1);
+        else if (lbContext === "wellness") openWellnessLightbox(lbWellIdx - 1);
+        else if (lbContext === "dive") openDiveLightbox(lbDiveIdx - 1);
+        else { lbMode = "env"; updateLightbox(); }
+      }
+      if (e.key === "ArrowRight") {
+        if (lbContext === "villa") openVillaLightbox(lbVillaIdx + 1);
+        else if (lbContext === "gym") openGymLightbox(lbGymIdx + 1);
+        else if (lbContext === "wellness") openWellnessLightbox(lbWellIdx + 1);
+        else if (lbContext === "dive") openDiveLightbox(lbDiveIdx + 1);
+        else { lbMode = "dish"; updateLightbox(); }
+      }
+    });
+
+    /* ---------- RENDER DINING PHOTO MASONRY ---------- */
+    const dRoot = document.getElementById("diningRoot");
+    let activeDiningFilter = "all";
+
+    function renderDining() {
+      const cols = makeColumns(dRoot, getColCount(3));
+      let idx = 0;
+      DINING.forEach(item => {
+        if (activeDiningFilter !== "all" && !item.cats.includes(activeDiningFilter)) return;
+        const photos = DINING_PHOTOS[item.id] || {};
+        const card = document.createElement("article");
+        card.className = `d-card ${item.invert ? "invert" : ""}`;
+        card.innerHTML = `
+          <div class="d-gallery ${item.tall ? "tall" : ""}">
+            <button class="d-photo-btn" type="button" data-kind="env" title="点击放大查看环境实拍">
+              <img src="${photos.env || ""}" alt="${item.name} 环境实拍" loading="lazy" />
+              <span class="d-photo-label">环境 SPACE</span>
+            </button>
+            <button class="d-photo-btn" type="button" data-kind="dish" title="点击放大查看招牌菜实拍">
+              <img src="${photos.dish || ""}" alt="${item.name} 招牌菜实拍" loading="lazy" />
+              <span class="d-photo-label">招牌 DISH</span>
+            </button>
+          </div>
+          <div class="d-body">
+            <div class="d-top">
+              <span class="tabular">${item.day}</span>
+              <span>NO BEEF · NO LAMB</span>
+            </div>
+            <h3 class="d-name">${item.name}</h3>
+            <div class="d-area">${item.area}</div>
+            <div class="m-tags" style="margin-bottom:12px;">
+              ${item.tags.map(tg => `<span class="m-tag ${tg.solid ? "solid" : ""}">${tg.t}</span>`).join("")}
+            </div>
+            <ul class="d-dish-list">
+              ${item.dishes.map(d => `<li>${d}</li>`).join("")}
+            </ul>
+            <div class="d-tip">${item.tip}</div>
+          </div>
+        `;
+        card.querySelectorAll(".d-photo-btn").forEach(btn => {
+          btn.addEventListener("click", () => openLightbox(item, btn.dataset.kind));
+        });
+        cols[idx % cols.length].appendChild(card);
+        idx++;
+      });
+    }
+
+    document.querySelectorAll("#diningFilterGroup .chip-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#diningFilterGroup .chip-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeDiningFilter = btn.dataset.dfilter;
+        renderDining();
+      });
+    });
+
+    /* Init & Responsive Resize Re-pack */
+    let lastCols = getColCount(3);
+    window.addEventListener("resize", () => {
+      const c = getColCount(3);
+      if (c !== lastCols) {
+        lastCols = c;
+        renderMasonry();
+        renderGyms();
+        renderWellness();
+        renderDining();
+        renderHub();
+      }
+    });
+    renderVillaGallery();
+    renderDivePhotos();
+    renderMasonry();
+    renderGyms();
+    renderWellness();
+    renderDining();
+    recalcBudget();
+    renderHub();
+  </script>
+</body>
+</html>
