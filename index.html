@@ -63,7 +63,8 @@
     }
     .nav-pill {
       pointer-events: auto;
-      max-width: 960px;
+      max-width: 1080px;
+      width: 100%;
       margin: 0 auto;
       height: 52px;
       padding: 0 10px 0 20px;
@@ -75,7 +76,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
     }
     .nav-logo {
       display: flex;
@@ -86,6 +87,7 @@
       letter-spacing: -0.01em;
       color: var(--ink-black);
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .logo-mark {
       width: 20px;
@@ -103,16 +105,17 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
+      min-width: 0;
       overflow-x: auto;
       scrollbar-width: none;
     }
     .nav-links::-webkit-scrollbar { display: none; }
     .nav-links a {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 500;
       color: var(--ink-muted);
-      padding: 6px 12px;
+      padding: 6px 10px;
       border-radius: var(--r-pill);
       white-space: nowrap;
       transition: background 0.18s ease, color 0.18s ease;
@@ -601,6 +604,108 @@
       color: var(--bg-black);
     }
 
+    .m-laowu {
+      margin-top: 10px;
+      padding: 11px 13px;
+      border-radius: var(--r-inner);
+      border: 1px dashed var(--line-light);
+      background: #FFFFFF;
+      font-size: 12.5px;
+      color: var(--ink-dark);
+      line-height: 1.55;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .m-card.invert .m-laowu {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.26);
+      color: #F2F2F7;
+    }
+    body.laowu-mode .m-laowu {
+      background: var(--bg-black);
+      border-style: solid;
+      border-color: var(--bg-black);
+      color: #FFFFFF;
+    }
+    body.laowu-mode .m-laowu strong { color: #FFFFFF; }
+    body.laowu-mode .m-card.invert .m-laowu {
+      background: #FFFFFF;
+      border-style: solid;
+      border-color: #FFFFFF;
+      color: var(--bg-black);
+    }
+    body.laowu-mode .m-card.invert .m-laowu strong { color: var(--bg-black); }
+
+    .laowu-spotlight {
+      margin-bottom: 22px;
+      padding: 22px 24px;
+      border-radius: var(--r-card);
+      background: #FFFFFF;
+      border: 1px solid var(--line-light);
+    }
+    .laowu-spot-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line-light);
+    }
+    .laowu-spot-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 960px) {
+      .laowu-spot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .laowu-spot-grid { grid-template-columns: 1fr; }
+    }
+    .laowu-tile {
+      padding: 14px 16px;
+      border-radius: var(--r-inner);
+      background: var(--bg-soft);
+      border: 1px solid transparent;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .laowu-tile.dark {
+      background: var(--bg-black);
+      color: #FFFFFF;
+    }
+    .laowu-tile-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+    }
+    .laowu-tile.dark .laowu-tile-top { color: var(--ink-on-dark-muted); }
+    .laowu-tile-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .laowu-tile-desc {
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--ink-body);
+    }
+    .laowu-tile.dark .laowu-tile-desc { color: #D1D1D6; }
+    .laowu-tile-meta {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-dark);
+    }
+    .laowu-tile.dark .laowu-tile-meta { color: #FFFFFF; }
+
     .m-toggle-btn {
       width: 100%;
       margin-top: 4px;
@@ -680,10 +785,12 @@
       align-items: start;
       margin-top: 24px;
     }
+    .calc-grid > * { min-width: 0; }
     .calc-box {
       background: var(--bg-black-elev);
       border-radius: var(--r-card);
       padding: 22px;
+      min-width: 0;
     }
     .c-field { margin-bottom: 14px; }
     .c-field label {
@@ -709,8 +816,8 @@
     }
     .pax-row {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
       margin-bottom: 16px;
     }
     .pax-pill-card {
@@ -728,6 +835,53 @@
     .pp-days { font-family: var(--font-mono); font-size: 11px; opacity: 0.65; margin: 2px 0 10px; }
     .pp-val { font-family: var(--font-mono); font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
     .pp-sub { font-size: 11.5px; opacity: 0.72; margin-top: 4px; }
+    .group-sum-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .group-sum-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 12px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .gs-label { font-size: 12px; font-weight: 700; color: #FFFFFF; }
+    .gs-sub { font-family: var(--font-mono); font-size: 10.5px; color: #A1A1A6; margin-top: 2px; }
+    .gs-val { font-family: var(--font-mono); font-size: 17px; font-weight: 700; color: #FFFFFF; white-space: nowrap; }
+    .split-toggle {
+      display: inline-flex;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 4px;
+      border-radius: var(--r-pill);
+      margin-bottom: 14px;
+    }
+    .split-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #A1A1A6;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: var(--r-pill);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .split-btn.active {
+      background: #FFFFFF;
+      color: #0D0D0F;
+    }
+    @media (max-width: 860px) {
+      .group-sum-bar { grid-template-columns: 1fr; }
+    }
 
     /* Dual Progress Pills & Masonry Checklists (iOS Reminders Monochrome) */
     .prog-row {
@@ -1235,7 +1389,102 @@
       margin-top: 10px;
     }
 
-    /* 坎古大本营别墅 Showcase (Pure Monochrome Apple × 1mage.ai Bento Gallery) */
+    /* Dual Villa Stage Header & Divider (Pure Monochrome Apple × 1mage.ai) */
+    .villa-stage-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin: 8px 0 18px;
+      padding: 18px 22px;
+      border-radius: var(--r-card);
+      background: var(--bg-white);
+    }
+    .villa-stage-head.dark {
+      background: var(--bg-black);
+      color: #FFFFFF;
+    }
+    .villa-stage-left {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .villa-stage-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      padding: 4px 12px;
+      border-radius: var(--r-pill);
+      background: var(--bg-black);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .villa-stage-head.dark .villa-stage-pill {
+      background: #FFFFFF;
+      color: var(--bg-black);
+    }
+    .villa-stage-title {
+      font-size: clamp(20px, 2.3vw, 26px);
+      font-weight: 700;
+      letter-spacing: -0.024em;
+      line-height: 1.18;
+      margin: 0;
+      color: var(--ink-black);
+    }
+    .villa-stage-head.dark .villa-stage-title {
+      color: #FFFFFF;
+    }
+    .villa-stage-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+      text-align: right;
+    }
+    .villa-stage-head.dark .villa-stage-meta {
+      color: var(--ink-on-dark-muted);
+    }
+    .villa-stage-meta strong {
+      color: var(--ink-black);
+      font-weight: 700;
+    }
+    .villa-stage-head.dark .villa-stage-meta strong {
+      color: #FFFFFF;
+    }
+    .villa-handover-bar {
+      margin: 40px 0 28px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .villa-handover-line {
+      flex: 1;
+      height: 1px;
+      background: var(--line-light);
+    }
+    .villa-handover-pill {
+      padding: 6px 16px;
+      border-radius: var(--r-pill);
+      background: var(--bg-white);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-dark);
+      white-space: nowrap;
+    }
+    @media (max-width: 720px) {
+      .villa-stage-meta { text-align: left; }
+      .villa-stage-pill { white-space: normal; line-height: 1.4; }
+      .villa-handover-pill { white-space: normal; text-align: center; }
+    }
+
+    /* Villa Nanu 3 Showcase (Pure Monochrome Apple × 1mage.ai Bento Gallery) */
     .villa-gallery {
       display: grid;
       grid-template-columns: 1.35fr 1fr;
@@ -1395,8 +1644,9 @@
         <a href="#overview">总览</a>
         <a href="#villa">住所</a>
         <a href="#waterfall">11天行程</a>
-        <a href="#gyms">6大健身房</a>
-        <a href="#wellness">拉伸·Spa·冥想</a>
+        <a href="#landmarks">四大景区</a>
+        <a href="#gyms">运动·岩浪</a>
+        <a href="#wellness">拉伸·Spa</a>
         <a href="#dining">减脂餐</a>
         <a href="#radar">跑团·潜浪</a>
         <a href="#budget">AA分账</a>
@@ -1409,10 +1659,10 @@
   <main class="container">
     <!-- APPLE MINIMALIST MONOCHROME HERO -->
     <section class="hero" id="overview">
-      <div class="hero-kicker tabular">2026.12.11 PKX → 12.12–12.22 BALI → 12.23–12.31 CAN/SZX → PEK T3</div>
+      <div class="hero-kicker tabular">2026.12.12 — 12.22 BALI · CANGGU &amp; 4 CLASSIC REGIONS</div>
       <h1>巴厘岛 11 天<br />全要素旅居手册</h1>
       <p class="hero-sub">
-        零牺牲大项，无缝集齐巴厘岛 6 大流派顶流地标健身房与 9 大拉伸/Spa/冥想圣地；前期 2 人清晨社交跑、梯田水净化与 Nirvana 全日恢复，12 月 18 日汇合亚楠姐妹组成 4 人小队，升级 D08 图兰奔沉船全岸潜（完美适配 2 位 OW 姐妹 + 梦娇浅水浮潜/DSD）、千平空调攀岩、量子声浴与库塔中文冲浪 + 乌鲁瓦图火舞，每日锁定 16:00–18:00 轻办公窗。
+        5 人双别墅无缝接力版（2026-12-02 实票定稿）：前期 12.12–12.18 住 <strong>Villa Nanu 3</strong>（6 晚｜D1–D2 Erica+老吴 2 人 → D3 接Y同学共 3 人），12 月 18 日换住 Echo Beach <strong>Dimora 三卧室泳池别墅</strong>（4 晚 <code>确认码见群内私发</code>｜汇合同行姐妹共 5 人满编，全程升 7 座专车），告别传统枯燥铁馆 · 集齐 <strong>6 大不重样清晨跑团</strong> × <strong>9 大特色功能体验（含 BYND 全竹穹顶 / Bali Beach 沙滩木架 / Bambu 乌鲁瓦图竹棚 / Reload &amp; Wanderlust HYROX × 舞蹈 × 攀岩 × 冲浪）</strong> × 5 场专业拉伸课 × D08 图兰奔 2×AOW/2×OW 沉船潜 × 3 馆顶流 Spa 与三大冥想圣地。
       </p>
       <div class="hero-cta-row">
         <a class="pill-btn solid" href="#waterfall">探索 11 天瀑布流</a>
@@ -1425,15 +1675,15 @@
           <div class="b-eyebrow">01 / Total Span</div>
           <div>
             <div class="b-metric">20 Days</div>
-            <div class="b-desc">北京 0°C → 巴厘岛 30°C (11晚) → 广深 18°C (8天) 跨三季行程</div>
+            <div class="b-desc">冬日出发 → 巴厘岛 30°C (10晚双别墅) → 温暖跨城返程</div>
           </div>
         </div>
 
         <div class="bento span-3">
-          <div class="b-eyebrow">02 / Canggu Villa</div>
+          <div class="b-eyebrow">02 / Dual Villas Locked</div>
           <div>
-            <div class="b-metric">¥6,325</div>
-            <div class="b-desc">坎古 2卧私人泳池独栋别墅 · 确认码见群内私发 · 免费退改至 12-07 15:00</div>
+            <div class="b-metric">6+4 晚</div>
+            <div class="b-desc">Nanu 3 (12.12–18 · 确认码见群内私发) → Echo Beach Dimora 3卧 (12.18–22 · 确认码见群内私发)</div>
           </div>
         </div>
 
@@ -1441,23 +1691,23 @@
           <div class="b-eyebrow">03 / Dive Margin</div>
           <div>
             <div class="b-metric">77h–82h+</div>
-            <div class="b-desc">D4 先徒步 → D8 携 OW 姐妹沉船 2 潜 → 姐妹 12-22 19:40 / 你 12-23 00:55 飞</div>
+            <div class="b-desc">D4 先徒步 → D8 沉船 2 潜 14:00 出水 → 姐妹 19:40 / Y同学 23:10 / 你 00:55 飞</div>
           </div>
         </div>
 
         <div class="bento span-3">
           <div class="b-eyebrow">04 / Team Roster</div>
           <div>
-            <div class="b-metric">2 → 4 Pax</div>
-            <div class="b-desc">D1–D6 Erica+梦娇 (11晚)；D7–D11 汇合亚楠姐妹 (4晚·30人夜分账)</div>
+            <div class="b-metric">2→3→5人</div>
+            <div class="b-desc">D1–D2 2人 → D3–D6 加Y同学3人 (16人夜) → D7–D11 汇合姐妹5人住 Dimora (20人夜)</div>
           </div>
         </div>
 
-        <!-- 5-SEGMENT FLIGHT BENTO + SISTERS 2-SEGMENT -->
+        <!-- 5-SEGMENT FLIGHT BENTO + YUAN MIN & SISTERS -->
         <div class="bento dark span-12">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-            <div class="b-eyebrow" style="margin:0;">05 / Ticketed Flight Telemetry · Erica 5 段（大兴走·首都T3回）× 亚楠姐妹 2 段（广州直飞）</div>
-            <div style="font-family:var(--font-mono);font-size:11px;color:var(--ink-on-dark-muted);">UTC+8 零时差</div>
+            <div class="b-eyebrow" style="margin:0;">05 / Ticketed Flight Telemetry · Erica 5 段 × Y同学 4 段（南航去·川航成都转回首都T2）× 同行姐妹 2 段</div>
+            <div style="font-family:var(--font-mono);font-size:11px;color:var(--ink-on-dark-muted);">UTC+8 零时差 · 12-22 两波错峰离岛</div>
           </div>
           <div class="flight-strip">
             <div class="f-step">
@@ -1468,17 +1718,17 @@
             <div class="f-step">
               <div class="f-code">02 · CZ8481</div>
               <div class="f-time">12-12 (六) 02:20 CAN T2 → 07:35 DPS</div>
-              <div class="f-note">白云 T2 中转仅 1h35m；早到寄包后 15:00 入住</div>
+              <div class="f-note">白云 T2 中转仅 1h35m；早到 Villa Nanu 3 寄包</div>
             </div>
             <div class="f-step">
               <div class="f-code">03 · MU5030</div>
               <div class="f-time">12-23 (三) 00:55 DPS I → 07:10 PVG T1</div>
-              <div class="f-note">12-22 21:30 离别墅；12-22 全天严禁任何水肺潜水</div>
+              <div class="f-note">12-22 11:00 退 Dimora → 日间房休整至 21:15 赴机场；12-22 绝对禁潜</div>
             </div>
             <div class="f-step">
               <div class="f-code">04 · FM9305</div>
               <div class="f-time">12-23 (三) 09:00 PVG T1 → 11:35 CAN T3</div>
-              <div class="f-note">浦东入境急转 1h50m；衔接 12-25–30 广深 6 天交付</div>
+              <div class="f-note">浦东入境急转 1h50m；衔接返程后国内差旅</div>
             </div>
             <div class="f-step">
               <div class="f-code">05 · ZH9111</div>
@@ -1486,38 +1736,48 @@
               <div class="f-note">落首都 T3 非大兴！严禁将羽绒服寄存大兴机场</div>
             </div>
           </div>
-          <div style="margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.1);display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;">
+          <div style="margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.1);display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;">
+            <div class="f-step">
+              <div class="f-code">Y同学去程 · 南航中转去程（Y同学）</div>
+              <div class="f-time">12-13 (日) 21:30 PKX → 12-14 (一) 07:35 DPS</div>
+              <div class="f-note">白云 T2 急转 1h35m（确认大兴直挂）；落地专车 09:30 抵 Villa Nanu 3 汇合</div>
+            </div>
+            <div class="f-step">
+              <div class="f-code">Y同学返程 · 川航 3U3986 + 3U6875（12-22 晚同车赴机场）</div>
+              <div class="f-time">12-22 (二) 23:10 DPS → 05:40+1 天府T1 → 08:00 T2 → 10:25 首都T2</div>
+              <div class="f-note">距 D8 出水 81h10m！天府仅 2h20m 须跨 T1→T2；去大兴回首都T2勿停大兴</div>
+            </div>
             <div class="f-step">
               <div class="f-code">姐妹去程 · 翎亚航空 8B968（姐妹二人）</div>
               <div class="f-time">12-18 (五) 02:05 CAN T2 → 07:20 DPS（飞 5h15m）</div>
-              <div class="f-note">通宵红眼抵岛约 09:30 直入别墅补觉；廉航请核对是否含托运行李额</div>
+              <div class="f-note">抵岛约 09:30 汇合随队迁入 Echo Beach Dimora 3卧；核查廉航托运额</div>
             </div>
             <div class="f-step">
-              <div class="f-code">姐妹返程 · 翎亚航空 8B969（两人往返 ¥4,740）</div>
+              <div class="f-code">姐妹返程 · 翎亚航空 8B969（第 2 波离岛 · ¥4,740）</div>
               <div class="f-time">12-22 (二) 19:40 DPS → 01:05+1 CAN T2（飞 5h25m）</div>
-              <div class="f-note">[红线] 12-22 15:45–16:00 须发车赴机场！已将 D11 Spa 提前至 12:30 顺路送机</div>
+              <div class="f-note">[红线] 12-22 15:45–16:00 从水明漾 Bodyworks Spa 顺路直赴机场</div>
             </div>
           </div>
         </div>
 
         <!-- VILLA & 2026 DIGITAL BORDER BENTO -->
         <div class="bento span-6">
-          <div class="b-eyebrow">06 / Basecamp &amp; Compliance</div>
-          <div style="font-size:18px;font-weight:700;margin-bottom:12px;">坎古别墅坐标、插座与交通铁律</div>
+          <div class="b-eyebrow">06 / Dual Basecamp &amp; Compliance</div>
+          <div style="font-size:18px;font-weight:700;margin-bottom:12px;">双别墅坐标、前期双摩托与后期 7 座车</div>
           <div class="table-scroll">
             <table class="ref-table">
               <tbody>
                 <tr>
-                  <td style="width:78px;color:var(--ink-light);">别墅地址</td>
-                  <td><strong>坎古 Tibubeneng / Kerobokan Kaja 静谧独栋片区（详细门牌见群）</strong><br />房东 <code>Balimmo</code> · 距 Reload Sanctuary 10–20min<br /><a class="link-pill" style="margin-top:6px;" href="#villa" >查看别墅区位雷达 ↓</a></td>
+                  <td style="width:78px;color:var(--ink-light);">前 6 晚</td>
+                  <td><strong>Villa Nanu 3 · Tibubeneng 静巷（精确门牌见群内私发） (12.12–18)</strong><br /><code>确认码见群内私发</code> · 房东 <code>Balimmo</code> · 3人零超载 · <a class="link-pill" style="margin-top:4px;" href="https://www.google.com/maps/search/?api=1&query=Tibubeneng+Canggu+Bali" target="_blank" rel="noopener">Google Maps ↗</a></td>
                 </tr>
                 <tr>
-                  <td style="color:var(--ink-light);">电源电压</td>
-                  <td><strong>欧标两圆孔 Type C / F（230V / 50Hz）</strong>，必带 2 个欧标转换插头</td>
+                  <td style="color:var(--ink-light);">后 4 晚</td>
+                  <td><strong>Dimora 3卧室泳池别墅 · Jl. Pantai Batu Mejan (12.18–22)</strong><br /><code>确认码见群内私发</code> · 房东 <code>Dimora Bali</code> · 实登 <strong>5人</strong> · 距 Echo Beach / La Brisa 仅 3min</td>
                 </tr>
                 <tr>
-                  <td style="color:var(--ink-light);">交通合规</td>
-                  <td>印尼<strong>不认中国驾照</strong>与淘宝翻译件；短途用 <strong>Grab / Gojek</strong>，跨区包车配司机</td>
+                  <td style="color:var(--ink-light);">分段交通</td>
+                  <td><strong>摩托按 3 组自理</strong>：Erica+Y同学（Couple 1 辆）、老吴（单人 1 辆）、12-18 起同行姐妹（1 辆）共 3 辆（⚠️ 印尼不认中国驾照，无合法摩托 IDP 摔车保险拒赔，绝不押护照原件）；携箱接机、换房及 D8/D10/D11 长途走 <strong>7 座 Innova</strong>；欧标两圆孔 230V</td>
                 </tr>
               </tbody>
             </table>
@@ -1553,52 +1813,64 @@
 
         <!-- P0 ALERTS BENTO -->
         <div class="bento span-12">
-          <div class="b-eyebrow">08 / P0 Non-Negotiable Pre-Trip Checks</div>
+          <div class="b-eyebrow">08 / P0 Non-Negotiable Pre-Trip Checks (12-02 Updated)</div>
           <div class="p0-row">
             <div class="p0-tile">
-              <span class="p0-tag">P0 · 12-07 15:00 前</span>
-              <strong>别墅 4 人入住补登核查</strong>
-              订单 <code>确认码见群内私发</code> 当前仅登记 3 人，须本周私信房东 <code>Balimmo</code> 确认 12-18–22 期间 2+2 床型、第 4 人护照补登与加人费，并约 12-12 09:30 寄包。
+              <span class="p0-tag">P0 · 双别墅已锁 · 衔接收口</span>
+              <strong>12-18 换房 &amp; 12-22 退房后回血</strong>
+              前 6 晚 <code>确认码见群内私发</code> (3人) 已完美对齐，后 4 晚已锁 Echo Beach <code>确认码见群内私发</code> (5人)；须约 12-12 早寄包，并为 12-22 11:00 退房后的Erica/老吴红眼机补订水明漾日间回血房。
             </div>
             <div class="p0-tile">
-              <span class="p0-tag">P0 · 保险与海关禁药</span>
-              <strong>补齐 AOW 运动险 &amp; 严守禁药线</strong>
-              既有保单全免责潜水/冲浪/攀岩，必单买含 30m 潜水+高压氧舱+东南亚医疗转运险；印尼严禁可待因止咳药、CBD 与违禁安眠镇静药。
+              <span class="p0-tag">P0 · 5人运动险与 7座车</span>
+              <strong>全员补齐潜水险 &amp; 升 7 座专车</strong>
+              既有保单全免责潜水/冲浪/攀岩，全员 5 人必单买含 30m 潜水+高压氧舱险；12-18 起普通 4 座车坐不下，须改订 7 座专车；严守印尼海关零可待因/CBD禁药线。
             </div>
             <div class="p0-tile">
               <span class="p0-tag">P0 · 跨城通讯与减负</span>
-              <strong>国内主卡不断线 &amp; 广深寄衣</strong>
-              主号开国际漫游（关数据仅收网银审批验证码）+ 叠 Telkomsel eSIM；广深 8 天厚衣/配件建议直接从北京顺丰寄往广深合作点。
+              <strong>国内主卡不断线 &amp; 备齐流量卡</strong>
+              主号开国际漫游（关数据仅收网银验证码）+ 叠 Telkomsel eSIM（含帮老吴与Y同学备卡）；后续差旅厚衣建议提前快递直寄下一站落脚点。
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 01.5: VILLA NANU 3 FULL SHOWCASE (PHOTOS + AMBIANCE + LOCATION RADAR) -->
+    <!-- SECTION 01.5: DUAL VILLA BASECAMP SHOWCASE -->
     <section class="sec" id="villa">
       <div class="sec-head">
         <div>
-          <div class="sec-eyebrow">01 / Our Canggu Basecamp · Verified Real Photos &amp; Location</div>
-          <h2>住所全景 · 坎古 2卧私人泳池别墅</h2>
+          <div class="sec-eyebrow">01 / Dual Canggu Basecamp · Verified Real Photos &amp; Location Radar</div>
+          <h2>两套苍古别墅 · 独立实景与区位雷达</h2>
         </div>
-        <div class="sec-caption">坎古 Tibubeneng 静谧巷 No.12（独立入户静巷）· 12-12 15:00 至 12-23 11:00（11晚全款已付 ¥6,325.35）· 点击任意实拍图可全屏放大切换</div>
+        <div class="sec-caption">按人数变化分段入住：前 6 晚住 Tibubeneng 静音腹地 2 卧（2→3人），后 4 晚搬进 Echo Beach 核心 3 卧泳池独栋（5人满编）。</div>
       </div>
 
-      <!-- 6-PHOTO APPLE BENTO GALLERY -->
+      <!-- ==================== VILLA 01: VILLA NANU 3 (NIGHTS 1-6) ==================== -->
+      <div class="villa-stage-head" id="villaStage1">
+        <div class="villa-stage-left">
+          <span class="villa-stage-pill">VILLA 01 · 前 6 晚 · 12.12 15:00 → 12.18 11:00 · 2→3 人</span>
+          <h3 class="villa-stage-title">Villa Nanu 3 by Balimmo（Tibubeneng 静音两卧）</h3>
+        </div>
+        <div class="villa-stage-meta">
+          确认码 <strong>确认码见群内私发</strong> · 2 卧 2 卫 · 实登 3 人<br>
+          Tibubeneng 静巷, C3 · 免费退改至 12-07 15:00
+        </div>
+      </div>
+
+      <!-- VILLA 01: 6-PHOTO APPLE BENTO GALLERY -->
       <div class="villa-gallery" id="villaGalleryRoot"></div>
 
-      <!-- AMBIANCE & LOCATION BENTO CARDS -->
+      <!-- VILLA 01: AMBIANCE & LOCATION BENTO CARDS -->
       <div class="bento-grid">
         <div class="bento span-6">
           <div>
             <div class="b-eyebrow">Space &amp; Interior · 工业微水泥 × 热带庭院</div>
-            <div style="font-size:21px;font-weight:700;letter-spacing:-0.02em;margin-bottom:6px;">为什么这栋别墅极度契合你们 11 天行程？</div>
+            <div style="font-size:21px;font-weight:700;letter-spacing:-0.02em;margin-bottom:6px;">前 6 晚为什么锁定 Villa Nanu 3？</div>
             <div class="villa-spec-pills">
               <span class="v-pill">2 间独立大床套房</span>
+              <span class="v-pill">实登 3 人零超载</span>
               <span class="v-pill">全封闭空调下沉客厅</span>
-              <span class="v-pill">4人原木长桌可轻办公</span>
-              <span class="v-pill">私人泳池中庭</span>
+              <span class="v-pill">4人原木长桌轻办公</span>
               <span class="v-pill">天窗石墙雨淋卫浴</span>
               <span class="v-pill">静谧铺砖巷无夜店吵</span>
             </div>
@@ -1606,27 +1878,27 @@
               <table class="ref-table">
                 <tbody>
                   <tr>
-                    <td style="width:98px;white-space:nowrap;color:var(--ink-light);">房型实核</td>
-                    <td><strong>2 间空调大双人床卧室（各带独立石墙雨淋卫浴）</strong>，配黑钢落地玻璃门直通庭院；物理床位可舒适住下 <strong>2+2 共 4 人</strong>（仍须 12-07 15:00 前私信 Balimmo 补登第 4 人护照与确认加费）。</td>
+                    <td style="width:92px;white-space:nowrap;color:var(--ink-light);">入住时段</td>
+                    <td><strong>2026-12-12 15:00 → 12-18 11:00（6 晚 · 确认码见群内私发）</strong>：2 间独立大床套房恰好 <strong>Erica+Y同学（Couple 1 间）+ 老吴（单人 1 间）</strong>，与实登 3 人 100% 匹配零超载。</td>
                   </tr>
                   <tr>
-                    <td style="white-space:nowrap;color:var(--ink-light);">抗雨季设计</td>
-                    <td><strong>全封闭空调微水泥下沉客厅 + 开放式厨房</strong>（含双门冰箱、炉灶、微波炉、全套锅具餐具），12 月午后下暴雨也能清爽关门吹空调，彻底免受露天客厅蚊虫与闷热困扰。</td>
+                    <td style="white-space:nowrap;color:var(--ink-light);">居家办公</td>
+                    <td><strong>全封闭空调下沉客厅 + 整块 4 人原木长桌</strong>：玻璃门一关即隔绝雨季湿热与蚊虫，极适合 D2–D6 傍晚 16:00–18:00 远程处理工作。</td>
                   </tr>
                   <tr>
-                    <td style="white-space:nowrap;color:var(--ink-light);">居家轻办公</td>
-                    <td>客厅配整块<strong>大原木 4 人长餐桌 + 高速 Wi-Fi</strong>，落地钢窗直望泳池，你和梦娇每天 16:00–18:00 居家评审/开会效率拉满。</td>
+                    <td style="white-space:nowrap;color:var(--ink-light);">前半区位</td>
+                    <td><strong>Tibubeneng / Padonan 黄金静音带</strong>：5–8 min 直达 Reload Sanctuary (HYROX)、Pepito 超市与 Kalapa Yoga，远离夜店低音炮干扰。</td>
                   </tr>
                   <tr>
-                    <td style="white-space:nowrap;color:var(--ink-light);">入离与门头</td>
-                    <td>认准铺砖静巷石砌拱门 <strong>独立入户静巷</strong>，钥匙盒自助入住（前 48h 开放密码）；<strong>退房在 12-23 11:00</strong>，等于 12-22 晚 21:30 去机场前可优雅洗澡收拾。</td>
+                    <td style="white-space:nowrap;color:var(--ink-light);">退房迁居</td>
+                    <td><strong>D7 (12-18) 11:00 退房交接</strong>：与后半段 Dimora 仅相距 3.6 km（车程 10–15 min），中午在 Kalapa 练瑜伽 + 早午餐，15:00 丝滑入住新别墅。</td>
                   </tr>
                 </tbody>
               </table>
             </div>
           </div>
           <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
-            <a class="pill-btn solid" style="padding:9px 18px;font-size:13px;" href="#villa">打开 Google Maps 导航 ↗</a>
+            <a class="pill-btn solid" style="padding:9px 18px;font-size:13px;" href="https://www.google.com/maps/search/?api=1&query=Tibubeneng+Canggu+Bali" target="_blank" rel="noopener">打开 Google Maps 导航 ↗</a>
             <button class="pill-btn outline" style="padding:9px 18px;font-size:13px;" id="openVillaTourBtn" type="button">全屏浏览 6 张别墅实拍</button>
           </div>
         </div>
@@ -1635,13 +1907,13 @@
           <div>
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
               <div class="b-eyebrow" style="margin:0;">Location Radar · 精准区位与周边车程</div>
-              <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-on-dark-muted);">坎古核心静谧片区</span>
+              <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-on-dark-muted);">Tibubeneng · Canggu</span>
             </div>
             <div style="font-size:20px;font-weight:700;letter-spacing:-0.02em;margin-bottom:12px;">Tibubeneng / Padonan 黄金静音腹地</div>
 
-            <!-- Minimalist Monochrome Proximity Schematic SVG -->
+            <!-- Minimalist Monochrome Proximity Schematic SVG (Villa 1) -->
             <div class="radar-svg-wrap">
-              <svg viewBox="0 0 520 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="坎古大本营别墅 周边方位与车程示意图">
+              <svg viewBox="0 0 520 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Villa Nanu 3 周边方位与车程示意图">
                 <g stroke="rgba(255,255,255,0.14)" stroke-width="1" fill="none">
                   <circle cx="260" cy="95" r="42" stroke-dasharray="3 3"/>
                   <circle cx="260" cy="95" r="82" stroke-dasharray="3 3"/>
@@ -1651,7 +1923,7 @@
                 <!-- Center Pin -->
                 <circle cx="260" cy="95" r="7" fill="#FFFFFF"/>
                 <circle cx="260" cy="95" r="13" fill="none" stroke="#FFFFFF" stroke-width="1.2"/>
-                <text x="276" y="99" fill="#FFFFFF" font-size="11.5" font-weight="700" font-family="SFMono-Regular, Menlo, monospace">VILLA NANU 3 (C3)</text>
+                <text x="276" y="99" fill="#FFFFFF" font-size="11.5" font-weight="700" font-family="SFMono-Regular, Menlo, monospace">VILLA NANU 3</text>
 
                 <!-- Key Landmarks -->
                 <circle cx="218" cy="62" r="4" fill="#D1D1D6"/>
@@ -1659,8 +1931,8 @@
                 <text x="16" y="56" fill="#A1A1A6" font-size="9.5" font-family="SFMono-Regular, Menlo, monospace">Rock Island · Shelter · 15-25m</text>
 
                 <circle cx="232" cy="118" r="4" fill="#FFFFFF"/>
-                <text x="16" y="136" fill="#F5F5F7" font-size="11" font-weight="600">Reload HYROX &amp; Batu Bolong</text>
-                <text x="16" y="150" fill="#A1A1A6" font-size="9.5" font-family="SFMono-Regular, Menlo, monospace">Reload 5-8m · La Brisa / Ji 15-25m</text>
+                <text x="16" y="136" fill="#F5F5F7" font-size="11" font-weight="600">Reload HYROX &amp; Echo Beach</text>
+                <text x="16" y="150" fill="#A1A1A6" font-size="9.5" font-family="SFMono-Regular, Menlo, monospace">Reload 5-8m · Dimora 10-15m</text>
 
                 <circle cx="312" cy="54" r="4" fill="#D1D1D6"/>
                 <text x="324" y="46" fill="#F5F5F7" font-size="11" font-weight="600">Kalapa Yoga &amp; 北线梯田</text>
@@ -1690,12 +1962,148 @@
                 <span class="dist-time">10–20 min</span>
               </div>
               <div class="dist-item">
-                <div><div class="dist-name">Batu Bolong / Pererenan 海滩</div><div class="dist-sub">La Brisa / Skool / Ji / Rock Island · 4–7km</div></div>
-                <span class="dist-time">15–25 min</span>
+                <div><div class="dist-name">Dimora 别墅 / Echo Beach</div><div class="dist-sub">D7 12-18 迁居直连 · 3.6–4.5km</div></div>
+                <span class="dist-time">10–15 min</span>
               </div>
               <div class="dist-item">
                 <div><div class="dist-name">DPS 国际机场 / Sanur 码头</div><div class="dist-sub">16–19km · 16:00–19:00 高峰需加 25min</div></div>
                 <span class="dist-time">45–60 min</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HANDOVER CONNECTOR BETWEEN VILLA 01 AND VILLA 02 -->
+      <div class="villa-handover-bar" aria-label="两套别墅交接动线">
+        <div class="villa-handover-line"></div>
+        <div class="villa-handover-pill">D7 (12-18 周五) 11:00 退房 → 3.6 km (10–15 min) 迁居海滩核心 → 15:00 入住后 4 晚三卧独栋</div>
+        <div class="villa-handover-line"></div>
+      </div>
+
+      <!-- ==================== VILLA 02: DIMORA 3BR ECHO BEACH (NIGHTS 7-10) ==================== -->
+      <div class="villa-stage-head dark" id="villaStage2">
+        <div class="villa-stage-left">
+          <span class="villa-stage-pill">VILLA 02 · 后 4 晚 · 12.18 15:00 → 12.22 11:00 · 5 人满编</span>
+          <h3 class="villa-stage-title">Dimora 三卧室泳池别墅（Echo Beach · 3 分钟海滩圈）</h3>
+        </div>
+        <div class="villa-stage-meta">
+          确认码 <strong>确认码见群内私发</strong> · 房东 Dimora Bali · 3 卧 4 卫 · 实登 5 人<br>
+          Jl. Pantai Batu Mejan, Kuta Utara · 24h 内免费取消，之后不可退
+        </div>
+      </div>
+
+      <!-- VILLA 02: 6-PHOTO APPLE BENTO GALLERY -->
+      <div class="villa-gallery" id="villa2GalleryRoot"></div>
+
+      <!-- VILLA 02: AMBIANCE & LOCATION BENTO CARDS -->
+      <div class="bento-grid">
+        <div class="bento span-6">
+          <div>
+            <div class="b-eyebrow">Space &amp; Interior · 地中海拱门 × 3 卧泳池独栋</div>
+            <div style="font-size:21px;font-weight:700;letter-spacing:-0.02em;margin-bottom:6px;">后 4 晚为什么升级 Dimora 三卧别墅？</div>
+            <div class="villa-spec-pills">
+              <span class="v-pill">3 卧 4 卫全独立套房</span>
+              <span class="v-pill">实登 5 人合法满编</span>
+              <span class="v-pill">弧窗全封闭空调客厅</span>
+              <span class="v-pill">6人原木长桌厨房</span>
+              <span class="v-pill">二层茅草日落露台</span>
+              <span class="v-pill">距回声海滩 3 分钟</span>
+            </div>
+            <div class="table-scroll">
+              <table class="ref-table">
+                <tbody>
+                  <tr>
+                    <td style="width:92px;white-space:nowrap;color:var(--ink-light);">入住时段</td>
+                    <td><strong>2026-12-18 15:00 → 12-22 11:00（4 晚 · 确认码见群内私发）</strong>：房东 <code>Dimora Bali</code>，上限 6 人、实登 <strong>5 位客人</strong>；3 间独立卫浴套房正好 <strong>Erica+Y Couple 1 间 / 老吴 1 间 / 同行姐妹 1 间</strong>（24h 内免费取消）。</td>
+                  </tr>
+                  <tr>
+                    <td style="white-space:nowrap;color:var(--ink-light);">空间美学</td>
+                    <td><strong>地中海奶白拱门 × 黑钢池畔落地玻璃门</strong>：一楼卧室推门即弧形私人泳池，配 6 人实木长桌开放厨房与二楼 Alang-Alang 茅草双人日落晒背露台。</td>
+                  </tr>
+                  <tr>
+                    <td style="white-space:nowrap;color:var(--ink-light);">海滩核心</td>
+                    <td><strong>Jl. Pantai Batu Mejan 黄金坐标</strong>：距 Echo Beach &amp; La Brisa 仅 0.8 km（3 min），D8–D10 的 AMO Spa、Rock Island 攀岩、Bend Bali 拉伸与 Udara 音疗全在 5–15 min 圈内。</td>
+                  </tr>
+                  <tr>
+                    <td style="white-space:nowrap;color:var(--ink-light);">离岛衔接</td>
+                    <td><strong>D11 (12-22) 11:00 退房收官</strong>：5 人携箱乘 7 座车赴水明漾 Bodyworks Spa → 15:45 送姐妹赴机场 → Erica/老吴/Y 3 人日间房冲澡休整，20:15 同车赴 DPS（Y 23:10 / Erica/老吴 00:55）。</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+            <a class="pill-btn solid" style="padding:9px 18px;font-size:13px;" href="https://www.google.com/maps/search/?api=1&query=Echo+Beach+Batu+Mejan+Canggu+Bali" target="_blank" rel="noopener">打开 Google Maps 导航 ↗</a>
+            <button class="pill-btn outline" style="padding:9px 18px;font-size:13px;" id="openVilla2TourBtn" type="button">全屏浏览 6 张别墅实拍</button>
+          </div>
+        </div>
+
+        <div class="bento dark span-6">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+              <div class="b-eyebrow" style="margin:0;">Location Radar · 精准区位与周边车程</div>
+              <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-on-dark-muted);">Echo Beach · Batu Mejan</span>
+            </div>
+            <div style="font-size:20px;font-weight:700;letter-spacing:-0.02em;margin-bottom:12px;">Kuta Utara / Echo Beach 3 分钟核心圈</div>
+
+            <!-- Minimalist Monochrome Proximity Schematic SVG (Villa 2) -->
+            <div class="radar-svg-wrap">
+              <svg viewBox="0 0 520 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dimora 三卧室泳池别墅周边方位与车程示意图">
+                <g stroke="rgba(255,255,255,0.14)" stroke-width="1" fill="none">
+                  <circle cx="260" cy="95" r="42" stroke-dasharray="3 3"/>
+                  <circle cx="260" cy="95" r="82" stroke-dasharray="3 3"/>
+                  <line x1="30" y1="95" x2="490" y2="95"/>
+                  <line x1="260" y1="12" x2="260" y2="178"/>
+                </g>
+                <!-- Center Pin -->
+                <circle cx="260" cy="95" r="7" fill="#FFFFFF"/>
+                <circle cx="260" cy="95" r="13" fill="none" stroke="#FFFFFF" stroke-width="1.2"/>
+                <text x="276" y="99" fill="#FFFFFF" font-size="11.5" font-weight="700" font-family="SFMono-Regular, Menlo, monospace">DIMORA (BATU MEJAN)</text>
+
+                <!-- Key Landmarks -->
+                <circle cx="222" cy="60" r="4" fill="#D1D1D6"/>
+                <text x="16" y="42" fill="#F5F5F7" font-size="11" font-weight="600">Pererenan &amp; Seseh</text>
+                <text x="16" y="56" fill="#A1A1A6" font-size="9.5" font-family="SFMono-Regular, Menlo, monospace">Rock/Bend 5-10m · Udara 12m</text>
+
+                <circle cx="234" cy="116" r="4" fill="#FFFFFF"/>
+                <text x="16" y="136" fill="#F5F5F7" font-size="11" font-weight="600">Echo Beach &amp; La Brisa</text>
+                <text x="16" y="150" fill="#A1A1A6" font-size="9.5" font-family="SFMono-Regular, Menlo, monospace">0.8 km · 3 min 车程直达海滩落日</text>
+
+                <circle cx="316" cy="52" r="4" fill="#D1D1D6"/>
+                <text x="328" y="46" fill="#F5F5F7" font-size="11" font-weight="600">Villa Nanu 3 · Tibubeneng</text>
+                <text x="328" y="60" fill="#A1A1A6" font-size="9.5" font-family="SFMono-Regular, Menlo, monospace">D7 换房 10-15m · 3.6 km 直连</text>
+
+                <circle cx="298" cy="136" r="4" fill="#D1D1D6"/>
+                <text x="312" y="136" fill="#F5F5F7" font-size="11" font-weight="600">Batu Bolong · 水明漾 · 机场</text>
+                <text x="312" y="150" fill="#A1A1A6" font-size="9.5" font-family="SFMono-Regular, Menlo, monospace">AMO 3-6m · Bodyworks 25m · DPS 55m</text>
+              </svg>
+            </div>
+
+            <div class="dist-grid tabular">
+              <div class="dist-item">
+                <div><div class="dist-name">Echo Beach / La Brisa</div><div class="dist-sub">落日沙滩俱乐部与冲浪点 · 0.8km</div></div>
+                <span class="dist-time">3 min</span>
+              </div>
+              <div class="dist-item">
+                <div><div class="dist-name">AMO Spa / The Practice</div><div class="dist-sub">Batu Bolong 护肤与流瑜伽 · 0.7km</div></div>
+                <span class="dist-time">3–6 min</span>
+              </div>
+              <div class="dist-item">
+                <div><div class="dist-name">Rock Island 攀岩 / Bend Bali</div><div class="dist-sub">Jl. Sempol 同街抱石 + 1v1 拉伸 · 1–1.3km</div></div>
+                <span class="dist-time">5–10 min</span>
+              </div>
+              <div class="dist-item">
+                <div><div class="dist-name">Udara Bali 音疗 / Seseh</div><div class="dist-sub">D9 晚悬空音疗与黑沙滩 · 2.3km</div></div>
+                <span class="dist-time">10–15 min</span>
+              </div>
+              <div class="dist-item">
+                <div><div class="dist-name">Villa Nanu 3（D7 换房）</div><div class="dist-sub">12-18 退房迁居无缝衔接 · 3.6km</div></div>
+                <span class="dist-time">10–15 min</span>
+              </div>
+              <div class="dist-item">
+                <div><div class="dist-name">Bodyworks 水明漾 / DPS</div><div class="dist-sub">4.5km / 11.7km · 高峰需加 25min</div></div>
+                <span class="dist-time">25 / 55 min</span>
               </div>
             </div>
           </div>
@@ -1716,43 +2124,115 @@
       <div class="pill-bar">
         <div class="pill-group" id="filterGroup">
           <button class="chip-btn active" data-filter="all">全部 11 天</button>
-          <button class="chip-btn" data-filter="phase1">Phase 1 · 2人 (D1–D6)</button>
-          <button class="chip-btn" data-filter="phase2">Phase 2 · 4人 (D7–D11)</button>
-          <button class="chip-btn" data-filter="run">6大健身房 &amp; 跑团</button>
+          <button class="chip-btn" data-filter="phase1">Phase 1 · Nanu 3 (2→3人)</button>
+          <button class="chip-btn" data-filter="phase2">Phase 2 · Dimora (5人满编)</button>
+          <button class="chip-btn" data-filter="run">6大跑团 · HYROX · 舞岩</button>
           <button class="chip-btn" data-filter="recovery">拉伸 · Spa · 冥想</button>
           <button class="chip-btn" data-filter="water">潜水 · 出海 · 冲浪</button>
         </div>
         <div class="pill-group">
+          <button class="chip-btn" id="laowuToggle">老吴四大景区专线 (11点后出发)</button>
           <button class="chip-btn" id="rainToggle">雨季 Plan B 反色高亮</button>
           <button class="chip-btn" id="expandAllBtn">全部展开详情</button>
+        </div>
+      </div>
+
+      <div class="laowu-spotlight" id="laowuSpotlight">
+        <div class="laowu-spot-head">
+          <div>
+            <div class="b-eyebrow" style="margin-bottom:4px;">02B / LAOWU LATE-RISER 4-REGION GRAND SLAM (NO DEPARTURE BEFORE 11:00 AM)</div>
+            <div style="font-size:18px;font-weight:700;letter-spacing:-0.01em;">老吴睡懒觉版 · 四大景区全收集专线（11:00 后出发 · 零运动）</div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-muted);max-width:490px;">严守<strong>「上午 11:00 前绝不出发」</strong>铁律：通过<strong>午班船登岛 + 佩尼达东岸 Sampalan 直返 + 乌布午后错峰</strong>，彻底消灭赶早痛苦！唯一例外仅罗威纳野生海豚自然窗口（已配“回笼觉睡到 11:30”与“放弃海豚 11:00 出发”双方案）<a href="#landmarks" class="link-pill" style="margin-left:8px;vertical-align:middle;">查看 21 大景区实景图与玩法 ↓</a></div>
+        </div>
+        <div class="laowu-spot-grid tabular">
+          <div class="laowu-tile dark">
+            <div class="laowu-tile-top"><span>区域 ① · D05 (12-16 周三)</span><span>11:00 出发 · 午后不暴晒</span></div>
+            <div class="laowu-tile-name">乌布旅游圈全景点大满贯</div>
+            <div class="laowu-tile-desc"><strong>11:00</strong> 睡饱上专车 → 12:15 先吃<strong>脏鸭餐/猪肋排</strong> → <strong>乌布皇宫 + 莲花水神庙 + 艺术市场</strong> → <strong>圣猴森林</strong>（树荫凉爽）→ <strong>德格拉朗梯田 + Alas Harum / Cretya 秋千</strong> → 17:00 <strong>圣泉寺</strong>（零团客）→ 17:45 北上 20:00 抵罗威纳。</div>
+            <div class="laowu-tile-meta">全程 11:00 起步零早起 · 大箱留 Nanu 3 只背过夜小包</div>
+          </div>
+          <div class="laowu-tile">
+            <div class="laowu-tile-top"><span>区域 ② · D06 (12-17 周四)</span><span>野生海豚 2 选 1 + 11:30 南下</span></div>
+            <div class="laowu-tile-name">罗威纳海豚 (回笼觉) + 北部全线</div>
+            <div class="laowu-tile-desc">⚠️ 海豚 11:00 后入深海 0% 可见。<strong>A 推荐</strong>：住海滩零车程，<strong>06:00 素颜上船 07:45 立刻回房补回笼觉至 11:30</strong>（或 08:00 错峰二班私船），<strong>11:30</strong> 退房一路收齐<strong>班加温泉/小婆罗浮屠 → Gitgit 瀑布 + 双子湖 → 汉达拉善恶门 → 百度库水神庙</strong> → 18:30 返苍古吃 Skool！</div>
+            <div class="laowu-tile-meta">B 死不早起版：放弃海豚 0 外宿，D06 11:00 苍古出发刷北部陆地</div>
+          </div>
+          <div class="laowu-tile dark">
+            <div class="laowu-tile-top"><span>区域 ③ · D08–D09 (12-19/20)</span><span>两天全部 11:00 出发！</span></div>
+            <div class="laowu-tile-name">佩尼达午班船登岛 · 东+西 8 景全收</div>
+            <div class="laowu-tile-desc"><strong>D08 11:00 出发</strong>坐 13:00 午班稳艇登岛 → 下午金光横扫<strong>西线 4 景（破碎海滩 + 天神浴池 + 精灵坠崖 + 水晶湾）</strong>→ <strong>夜宿东北部酒店</strong>；<strong>D09 继续 11:00 出发</strong>，40 min 直达扫完<strong>东线 4 景（钻石 + 阿图 + 树屋 + 千岛）</strong>→ 东岸 <strong>Sampalan 码头</strong> 15:45/16:30 船直返，<strong>18:15 汇合 La Brisa</strong>！</div>
+            <div class="laowu-tile-meta">⚠️ 玻璃电梯已停工未开放 · 崖顶拍大片绝不下陡梯</div>
+          </div>
+          <div class="laowu-tile">
+            <div class="laowu-tile-top"><span>区域 ④ · D10 (12-21 周一)</span><span>11:00 后发先至 · 晚间同返</span></div>
+            <div class="laowu-tile-name">情人崖南部半岛全景点收官</div>
+            <div class="laowu-tile-desc">Erica+Y 07:30 出门练 Bambu 不打扰老吴！老吴 <strong>11:00 睡饱约小车南下</strong>，沿途顺扫 <strong>神鹰广场 GWK + Melasti 悬崖海滩公路 / 潘达瓦海滩 + Padang Padang / Single Fin</strong> → 14:00 进悬崖无边泳池汇合 5 人 → 16:15 <strong>情人崖 + 18:00 卡恰火舞 + Kala</strong> 同车回房。</div>
+            <div class="laowu-tile-meta">南部高光全在下午至日落 · 最适合晚起星人的区域</div>
+          </div>
+          <div class="laowu-tile dark">
+            <div class="laowu-tile-top"><span>D02–D04 &amp; D07/D11</span><span>跳过全部早起大项</span></div>
+            <div class="laowu-tile-name">零早起留白：苍古 × 水明漾 × 晚起收官</div>
+            <div class="laowu-tile-desc">D02 <strong>11:00 起</strong>吃 Crate + Goldust 24K 护理/海神庙日落；D03 <strong>11:00</strong> 三人 Brunch + 银戒/COMO；<strong>D04 跳过 07:00 梯田</strong>，11:00 慢逛水明漾 Oberoi + Potato Head；D07 11:00 准点换房；<strong>D11 跳过 08:00 厨艺课</strong>，11:00 退房汇合做 Bodyworks Spa！</div>
+            <div class="laowu-tile-meta">除 D01 航班与 D06 野生海豚外，全 11 天 11:00 前 0 行程</div>
+          </div>
+          <div class="laowu-tile">
+            <div class="laowu-tile-top"><span>运筹红利 &amp; 避坑备忘</span><span>免租 10 天摩托 · 省钱稳妥</span></div>
+            <div class="laowu-tile-name">交通改「专车+Grab」× 潜店 4 人精简</div>
+            <div class="laowu-tile-desc">① 四大景区全坐空调专车，老吴<strong>免租 10 天摩托</strong>（立省 ~¥540 且 0 无证骑行拒赔风险），苍古短途按需打 Grab；② D08 图兰奔潜店改 <strong>4 位持证潜水员专团</strong>更省更宽敞；③ 佩尼达距 12-22 航班留足 3 天缓冲，只订大型稳艇备晕船药。</div>
+            <div class="laowu-tile-meta">D09 走东岸 Sampalan 码头直返，距钻石海滩仅 40–45 min</div>
+          </div>
         </div>
       </div>
 
       <div class="masonry-3" id="masonryRoot"></div>
     </section>
 
-    <!-- SECTION 03: BALI 6 FAMOUS GYMS GRAND SLAM GALLERY -->
+    <!-- SECTION 02C: LAOWU 4-REGION 21 CLASSIC LANDMARKS PHOTO GALLERY -->
+    <section class="sec" id="landmarks">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow">02C / Laowu 4-Region 21 Classic Landmarks · Full Visual Guide (No Departure Before 11:00)</div>
+          <h2>老吴四大景区全景点实景画廊（21 大王牌打卡地）</h2>
+        </div>
+        <div class="sec-caption">覆盖乌布旅游圈 × 罗威纳北线 × 佩尼达东西线 × 情人崖南部 + 海神庙彩蛋 · 全部实拍大图点击可全屏连翻，附「好玩在哪 + 机位 + 11点后懒人避坑贴士」</div>
+      </div>
+
+      <div class="pill-bar">
+        <div class="pill-group" id="landmarkFilterGroup">
+          <button class="chip-btn active" data-lfilter="all">全部 21 大经典景点</button>
+          <button class="chip-btn" data-lfilter="ubud">区域① 乌布旅游圈 (5)</button>
+          <button class="chip-btn" data-lfilter="lovina">区域② 罗威纳北线 (5)</button>
+          <button class="chip-btn" data-lfilter="penida">区域③ 佩尼达东西线 (6)</button>
+          <button class="chip-btn" data-lfilter="uluwatu">区域④ 情人崖南部 + 海神庙 (5)</button>
+        </div>
+      </div>
+
+      <div class="masonry-3" id="landmarksRoot"></div>
+    </section>
+
+    <!-- SECTION 03: BALI FUNCTIONAL MOVEMENT, DANCE, CLIMBING & SURF GALLERY -->
     <section class="sec" id="gyms">
       <div class="sec-head">
         <div>
-          <div class="sec-eyebrow">03 / Bali Famous Gyms Grand Slam · 6 Distinct Styles</div>
-          <h2>巴厘岛 6 大顶流地标健身房巡礼</h2>
+          <div class="sec-eyebrow">03 / Bamboo Open-Air HYROX &amp; CrossFit · Dance · Bouldering · Surfing (9-Spot 3×3)</div>
+          <h2>巴厘岛 9 大竹棚功能体能 · HYROX / CrossFit · 舞蹈 · 攀岩 · 冲浪</h2>
         </div>
-        <div class="sec-caption">坎古大本营别墅 正处全球健身圣地圆心（全员 5–22 分钟摩的可达）· 高强度与深度恢复科学交替，点击实拍图可全屏巡礼</div>
+        <div class="sec-caption">彻底告别封闭铁馆 · 集齐苍古家门口 BYND 竹编穹顶 &amp; Bali Beach 沙滩原始架 + D10 乌鲁瓦图顺路 Bambu 竹棚 HYROX 正课，搭配舞蹈、抱石与冲浪</div>
       </div>
 
       <div class="indo-card" style="margin-bottom:20px;">
         <div>
-          <div class="b-eyebrow" style="color:var(--ink-on-dark-muted);margin-bottom:6px;">6 馆大满贯节奏与预算提示</div>
-          <div style="font-size:17px;font-weight:700;">零牺牲旅行大项 · 单次 Day Pass 合计约 IDR 3.1M–3.3M（¥1,400–1,500）</div>
+          <div class="b-eyebrow" style="color:var(--ink-on-dark-muted);margin-bottom:6px;">全员松弛兼容 × 高频拉伸护航逻辑</div>
+          <div style="font-size:17px;font-weight:700;">玩得痛快绝不特种兵 · 全程配齐 5 场专业拉伸课与冰浴桑拿</div>
           <div style="font-size:12.5px;color:#D1D1D6;margin-top:8px;line-height:1.6;">
-            <strong>实测更名避坑：</strong>网红顶流 <strong>Wrong Gym</strong> 已正式更名升级为 <strong>RITE Gym</strong>（原址 Pererenan No.158）。Body Factory 与 Nirvana Life 标价另加 <strong>15% 税服（++）</strong>。
+            <strong>为什么不做传统健身房？</strong>都飞来巴厘岛了，与其在室内推枯燥器械，不如把精力留给苍古独有的 <strong>HYROX 赛级大仓、国际舞者 Drop-in 舞蹈课、稻田景观空调抱石与热带冲浪</strong>，再穿插隔天一场的空中/辅助拉伸课，松弛与过瘾兼得。
           </div>
         </div>
         <div style="font-size:12.5px;color:var(--ink-on-dark-muted);line-height:1.65;">
-          <strong style="color:#FFFFFF;display:block;margin-bottom:6px;">负荷错峰与安全铁律</strong>
-          1. <strong>高低交替护颈腰</strong>：D2/D3/D11 爆发训练 × D6 Nirvana 全日恢复 × D7/D9 器械雕刻 + 温泉桑拿。<br />
-          2. <strong>潜水绝对红线</strong>：D8 携 OW 姐妹图兰奔沉船深潜当日及当晚严禁撸铁与高温桑拿，隔日 D9 满 17h+ 再赴 RITE。
+          <strong style="color:#FFFFFF;display:block;margin-bottom:6px;">高低错峰与潜后安全律</strong>
+          1. <strong>距离实况与零折返动线</strong>：<strong>BYND</strong>（距 Nanu 3 8min / 距 Dimora 3–5min）排 D05；<strong>Bali Beach Gym</strong>（距两别墅 10–14min）排 D07；<strong>Bambu Fitness</strong> 在南端乌鲁瓦图，正好顺路卡位 <strong>D10 周一 09:30 官方 HYROX 正课</strong>，全程零额外奔波！<br />
+          2. <strong>潜水绝对红线</strong>：D8 沉船潜当日及当晚严禁高强度爆发训练与高温桑拿，D9 睡到自然醒逛市集、午后轻松抱石。
         </div>
       </div>
 
@@ -1760,19 +2240,19 @@
 
       <div class="gym-bonus-strip">
         <div class="gym-bonus-item">
-          <strong>彩蛋① · Bali Social Club</strong>
-          <span>Kayutulang · 10–15 min · IDR 350k–550k</span>
-          <p>巴厘岛最火高端社群俱乐部：顶级 Padel 网球 + Lagree 普拉提 + 2°C 极寒冰浴，极适合 Phase 2 带姐妹临时加玩一场。</p>
+          <strong>舞蹈备选 · Drip Studio / SOL Dance</strong>
+          <span>Canggu 核心 · 8–12 min · Rezerv / Momence 预约</span>
+          <p>Drip 主打 Heels / 商业编舞 / 地板动作，SOL 主打抒情现代舞 Contemporary &amp; Street Floorwork；D5/D7 可按当日课表自由挑一节。</p>
         </div>
         <div class="gym-bonus-item">
-          <strong>彩蛋② · SOMA Fight Club</strong>
-          <span>Tibubeneng 别墅同片区 · 5–8 min</span>
-          <p>亚洲顶流现代格斗馆（泰拳/拳击/巴柔），同时配备堪比奢华铁馆的高端力量区，想加练一节泰拳随时可约。</p>
+          <strong>拉伸彩蛋 · Gravity Stretching &amp; Essence</strong>
+          <span>Canggu / Jl. Bumbak · 8–12 min</span>
+          <p>Gravity 特色无负重藤蔓悬吊脊柱减压拉伸（75–90 min 极解乏）；Essence 由注册物理治疗师 1v1 深度手动拉伸矫正体态。</p>
         </div>
         <div class="gym-bonus-item">
-          <strong>彩蛋③ · Bambu Fitness</strong>
-          <span>Bingin, Uluwatu · D10 顺路 10 min</span>
-          <p>全竹构建筑美学神殿 + Burgener 举重台 + 4°C 冰浴 + 空调共享办公；若 D10 对悬崖躺平无感可秒切进馆刷第 7 馆。</p>
+          <strong>运动彩蛋 · Bali Social Club / SOMA</strong>
+          <span>Kayutulang / Tibubeneng · 5–12 min</span>
+          <p>想临时加玩一局 Padel 网球 + Lagree 普拉提去 Bali Social Club；想体验亚洲顶流泰拳私教/团课骑车 5 分钟直达 SOMA。</p>
         </div>
       </div>
     </section>
@@ -1782,15 +2262,15 @@
       <div class="sec-head">
         <div>
           <div class="sec-eyebrow">04 / Stretch Rehab · Top Spas · 3 Meditation Sanctuaries</div>
-          <h2>拉伸康复 × 顶流 Spa × 三大冥想圣地</h2>
+          <h2>专业拉伸课程 × 顶流 Spa × 三大冥想圣地</h2>
         </div>
-        <div class="sec-caption">3 大运动拉伸与护颈腰理疗 × 3 大口碑顶流按摩 Spa × 3 场巴厘岛核心冥想（水净化① + 竹屋冥想② + 量子声浴③），全部官网实拍可点击放大</div>
+        <div class="sec-caption">高频拉伸刚需满配：空中吊床脊柱减压 + 1v1 辅助拉伸 + 攀岩同街 PNF &amp; 木亭阴瑜伽 × 3 大口碑 Spa × 3 场核心冥想，全部官网实拍可点击放大</div>
       </div>
 
       <div class="pill-bar">
         <div class="pill-group" id="wellnessFilterGroup">
           <button class="chip-btn active" data-wfilter="all">全部 9 大疗愈地标</button>
-          <button class="chip-btn" data-wfilter="stretch">运动拉伸 &amp; 颈腰理疗 (3)</button>
+          <button class="chip-btn" data-wfilter="stretch">专业拉伸课 &amp; 理疗 (3)</button>
           <button class="chip-btn" data-wfilter="spa">顶流按摩 &amp; 深度 Spa (3)</button>
           <button class="chip-btn" data-wfilter="meditation">巴厘岛三大冥想圣地 (3)</button>
         </div>
@@ -1847,33 +2327,44 @@
 
       <div class="bento-grid">
         <div class="bento dark span-6">
-          <div class="b-eyebrow">Morning Social Run Clubs · Free &amp; Just Show Up</div>
-          <div style="font-size:20px;font-weight:700;margin-bottom:14px;">方案 A 精选 4 大巴厘岛跑团</div>
+          <div class="b-eyebrow">Canggu 6-Run-Club Grand Slam · 100% Free &amp; Just Show Up</div>
+          <div style="font-size:20px;font-weight:700;margin-bottom:10px;">全周 6 大不重样苍古清晨跑团打卡表</div>
+          <div style="font-size:12px;color:var(--ink-on-dark-muted);margin-bottom:12px;line-height:1.5;">全部免费免报名，早起爱跑者 06:00–07:00 出门打卡、想睡懒觉的在别墅自然醒汇合；<strong>前一天傍晚看 IG Story 核对当周集合咖啡馆</strong>，跑完顺手留店喝杯冰美式！</div>
           <div class="table-scroll">
             <table class="ref-table">
               <thead>
-                <tr><th>排入日</th><th>跑团 &amp; IG</th><th>时间与路线特色</th></tr>
+                <tr><th style="white-space:nowrap;">排入日</th><th style="white-space:nowrap;">跑团 &amp; IG</th><th>起跑时间 · 集合点 · 路线与氛围</th></tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>D02 (日)</strong></td>
-                  <td><strong>Body Factory Bali</strong><br /><code>@bodyfactorybali</code></td>
-                  <td>周日 <code>07:00</code> · 坎古海岸与街区；跑完直接进冰浴+桑拿恢复社交</td>
+                  <td style="white-space:nowrap;"><strong>D02 (日)</strong></td>
+                  <td style="white-space:nowrap;"><strong>① Body Factory</strong><br /><code>@bodyfactorybali</code></td>
+                  <td>周日 <code>07:00</code>（风雨无阻 · 集合点每周 IG 轮换）· 苍古海岸与街区；跑完直接去 Topstretching 空中拉伸</td>
                 </tr>
                 <tr>
-                  <td><strong>D05 (三)</strong></td>
-                  <td><strong>Flowerboy Studio</strong><br /><code>@flowerboy.studio</code></td>
-                  <td>周三/六 <code>06:00</code> · Seseh 绝美稻田 5km/10km，避尾气；跑后回咖啡馆</td>
+                  <td style="white-space:nowrap;"><strong>D05 (三)</strong></td>
+                  <td style="white-space:nowrap;"><strong>② Flowerboy</strong><br /><code>@flowerboy.studio</code></td>
+                  <td>周三 <code>06:00</code> · Seseh 咖啡窗出发，绝美热带稻田 5k / 10k 混合地形，避尾气；跑后原地咖啡社交</td>
                 </tr>
                 <tr>
-                  <td><strong>D07 (五)</strong></td>
-                  <td><strong>Nomads / TRNC</strong><br /><code>@trnclub_</code></td>
-                  <td>周五 <code>07:00</code> · 2.5k/5k 轻快配速，适合潜后隔日轻松排酸</td>
+                  <td style="white-space:nowrap;"><strong>D06 (四)</strong></td>
+                  <td style="white-space:nowrap;"><strong>③ Rise &amp; Run</strong><br /><code>@riserunbali</code></td>
+                  <td>周四 <code>06:00</code> · <strong>The Dog House</strong>（Batu Mejan）· 苍古灵魂跑团，「不戴耳机边跑边聊」+ 集体早餐（备选 Elite Fit）</td>
                 </tr>
                 <tr>
-                  <td><strong>D09 (日)</strong></td>
-                  <td><strong>Rise Run Bali</strong><br /><code>@riserunbali</code></td>
-                  <td>周日/周中 <code>06:00</code> · 强社交破冰、对新手姐妹极友好（周一备选 <code>@keencafe_</code>）</td>
+                  <td style="white-space:nowrap;"><strong>D07 (五)</strong></td>
+                  <td style="white-space:nowrap;"><strong>④ Nomads / TRNC</strong><br /><code>@trnclub_</code></td>
+                  <td>周五 <code>07:00</code> <strong>Nomads @ Kynd Community</strong>（时尚社交）或 <code>TRNC</code> 2.5k/5k 轻快排酸（备选 Rise @ Goatfather 06:00）</td>
+                </tr>
+                <tr>
+                  <td style="white-space:nowrap;"><strong>D09 (日)</strong></td>
+                  <td style="white-space:nowrap;"><strong>⑤ TRNC / Rise 周日</strong><br /><code>@trnclub_</code></td>
+                  <td>周日 <code>06:30</code> · 周日长距离跑 / 社区慈善跑（距 Dimora 仅 5 min），跑完带咖啡回房逛 La Brisa 市集</td>
+                </tr>
+                <tr>
+                  <td style="white-space:nowrap;"><strong>D10 (一)</strong></td>
+                  <td style="white-space:nowrap;"><strong>⑥ Keen Cafe</strong><br /><code>@keencafe_</code></td>
+                  <td>周一 <code>06:15</code> · Pererenan（距 Dimora 5 min）· 分 <strong>Cruisers 慢摇 / Chargers 竞速</strong>两组 + 顶流手冲（备选 Revs/Revolver）</td>
                 </tr>
               </tbody>
             </table>
@@ -1970,7 +2461,7 @@
                   <td style="white-space:nowrap;"><strong>Matahari / We Surf</strong></td>
                   <td style="white-space:nowrap;">坎古 Batu Bolong<br /><span style="color:var(--ink-light);font-size:11.5px;">15–25 min · D03 家门口</span></td>
                   <td>基础英文 + 直观手势（偶有简单中文口令，非专职中文）</td>
-                  <td>离 坎古大本营别墅 最近；<strong>务必选清晨中–高潮下水</strong>避底礁 · 约 <strong>IDR 350k–600k</strong></td>
+                  <td>离 Villa Nanu 3 最近；<strong>务必选清晨中–高潮下水</strong>避底礁 · 约 <strong>IDR 350k–600k</strong></td>
                   <td>Klook / 官网预约（优先 1v1 护腰起乘）</td>
                 </tr>
               </tbody>
@@ -1982,7 +2473,7 @@
         <div class="bento dark span-12" id="divingBrief">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
             <div class="b-eyebrow" style="margin:0;">D08 · 12-19 Tulamben Scuba Diving · 潜点参数 × 12月能见度 × 生物清单 × 6大潜店</div>
-            <div style="font-family:var(--font-mono);font-size:11px;color:var(--ink-on-dark-muted);">AOW + 2×OW + 梦娇同点浮潜/DSD · 14:00 出水距起飞 77h–82h+</div>
+            <div style="font-family:var(--font-mono);font-size:11px;color:var(--ink-on-dark-muted);">2×AOW（Erica+Y）+ 2×OW（姐妹）+ 老吴 1v1 浮潜/DSD · 14:00 出水距起飞 77h–82h+</div>
           </div>
           <div style="font-size:21px;font-weight:700;margin-bottom:4px;color:#FFFFFF;">东岸图兰奔（Tulamben）USAT Liberty 沉船全岸潜实况指南</div>
           <div style="font-size:13px;color:var(--ink-on-dark-muted);">东北背风岸 12 月全岛最稳 · 避开佩妮达西北季风强放流与南岸封点风险 · 火山鹅卵石入水请带涉水鞋并请当地 Porter 搬气瓶</div>
@@ -2006,9 +2497,9 @@
               <div class="dive-kpi-s">零晕船、无下降流，OW 与久未下水复训天花板</div>
             </div>
             <div class="dive-kpi">
-              <div class="dive-kpi-l">无证梦娇适配</div>
+              <div class="dive-kpi-l">无证老吴适配</div>
               <div class="dive-kpi-v">4–5m 浅滩俯瞰</div>
-              <div class="dive-kpi-s">沉船顶部极浅，浮潜或 1v1 DSD 可拍 4 人沉船合照</div>
+              <div class="dive-kpi-s">沉船顶部极浅，老吴浮潜或 1v1 DSD 可与 4 位持证潜伴拍 5 人沉船合照</div>
             </div>
           </div>
 
@@ -2027,7 +2518,7 @@
                   <td style="white-space:nowrap;"><strong>① USAT Liberty 沉船</strong><br /><span style="color:var(--ink-on-dark-muted);font-size:11px;">D08 第 1 潜必潜</span></td>
                   <td style="white-space:nowrap;"><strong>5m – 30m</strong><br /><span style="color:var(--ink-on-dark-muted);font-size:11px;">核心区 6–18m</span></td>
                   <td style="white-space:nowrap;">几乎无流 · <strong>OW/AOW+浮潜全兼容</strong></td>
-                  <td>120 米长二战运输船横卧黑沙坡，满船软珊瑚海扇；最浅处仅 4–5m，姐妹 OW 完全在 18m 内看尽精髓，梦娇上方浮潜/DSD 零割裂</td>
+                  <td>120 米长二战运输船横卧黑沙坡，满船软珊瑚海扇；最浅处仅 4–5m，Erica + Y同学（2×AOW）可稳探 18–28m 船尾深段，姐妹（2×OW）在 6–18m 主甲板零压力，老吴上方浮潜/DSD 零割裂</td>
                 </tr>
                 <tr>
                   <td style="white-space:nowrap;"><strong>② Coral Garden 珊瑚花园</strong><br /><span style="color:var(--ink-on-dark-muted);font-size:11px;">D08 第 2 潜推荐</span></td>
@@ -2038,8 +2529,8 @@
                 <tr>
                   <td style="white-space:nowrap;"><strong>③ The Drop Off 断层墙</strong><br /><span style="color:var(--ink-on-dark-muted);font-size:11px;">可选加潜 / 进阶</span></td>
                   <td style="white-space:nowrap;"><strong>3m – 60m+</strong></td>
-                  <td style="white-space:nowrap;">偶有轻流 · <strong>AOW 看大蓝水</strong></td>
-                  <td>图兰奔湾东端垂直陡壁直落深蓝，巨型海扇与桶状海绵林立，外围大蓝水偶遇白鳍/黑鳍礁鲨</td>
+                  <td style="white-space:nowrap;">偶有轻流 · <strong>2×AOW 专属进阶</strong></td>
+                  <td>图兰奔湾东端垂直陡壁直落深蓝，Erica + Y同学（2×AOW 潜伴组）第 2 潜可单开 20–30m 大蓝水看巨型海扇与白鳍/黑鳍礁鲨（姐妹 OW 组同期轻刷珊瑚花园）</td>
                 </tr>
                 <tr>
                   <td style="white-space:nowrap;"><strong>备选 · Padang Bai</strong><br /><span style="color:var(--ink-on-dark-muted);font-size:11px;">巴丹拜 · 车程仅 1.5h</span></td>
@@ -2088,13 +2579,13 @@
                   <td style="white-space:nowrap;"><strong>Dive &amp; Dwell 呆呆潜水</strong><br /><span style="color:var(--ink-on-dark-muted);font-size:11px;">PADI 注册潜店 · 图兰奔</span></td>
                   <td style="white-space:nowrap;"><strong>100% 母语中文教练</strong></td>
                   <td style="white-space:nowrap;">微信直联包车团<br /><span style="color:var(--ink-on-dark-muted);font-size:11px;">近沉船配餐食淋浴</span></td>
-                  <td>紧邻 USAT Liberty，最适合 4 人直接微信约中文 OW 浅水复训 + 梦娇中文 1v1 DSD（PADI 官网可查）</td>
+                  <td>紧邻 USAT Liberty，最适合 5 人微信直约分 3 组：2×AOW（Erica+Y）深段 Fun Dive + 2×OW（姐妹）18m 控深复训 + 老吴中文 1v1 DSD（PADI 官网可查）</td>
                 </tr>
                 <tr>
                   <td style="white-space:nowrap;"><strong>Gravity Diving School</strong><br /><span style="color:var(--ink-on-dark-muted);font-size:11px;">PADI 5 星 · 三亚分店</span></td>
                   <td style="white-space:nowrap;"><strong>全中文专业教练团</strong></td>
                   <td style="white-space:nowrap;">中文客服全包对接<br /><span style="color:var(--ink-on-dark-muted);font-size:11px;">提前约坎古接送</span></td>
-                  <td>三亚知名大店在图兰奔直营分店，沟通零障碍，极适合带 2 位 OW 姐妹与无证 DSD 同行（PADI 官网可查）</td>
+                  <td>三亚知名大店在图兰奔直营分店，沟通零障碍，完美承接 2×AOW（Erica+Y）+ 2×OW（姐妹）+ 老吴 1v1 DSD 的 5 人 7 座车专团（PADI 官网可查）</td>
                 </tr>
                 <tr>
                   <td style="white-space:nowrap;"><strong>AquaMarine Diving</strong><br /><span style="color:var(--ink-on-dark-muted);font-size:11px;">PADI 5 星 IDC · 国际顶流</span></td>
@@ -2121,47 +2612,56 @@
       </div>
     </section>
 
-    <!-- SECTION 07: APPLE BLACK STAGE 4-PERSON AA CALCULATOR -->
+    <!-- SECTION 07: APPLE BLACK STAGE 5-PERSON DUAL-VILLA AA CALCULATOR -->
     <section class="sec" id="budget">
       <div class="stage-black">
         <div class="sec-head" style="margin-bottom:12px;">
           <div>
-            <div class="sec-eyebrow" style="color:var(--ink-on-dark-muted);">07 / Dynamic 4-Person Financial Ledger</div>
-            <h2 style="color:#FFFFFF;">4 人动态 AA 分账试算器</h2>
+            <div class="sec-eyebrow" style="color:var(--ink-on-dark-muted);">07 / Dynamic 5-Person Dual-Villa Financial Ledger</div>
+            <h2 style="color:#FFFFFF;">5 人双别墅动态 AA 分账试算器</h2>
           </div>
-          <div class="sec-caption" style="color:var(--ink-on-dark-muted);">按 30 人夜精准均摊别墅房费（宋/吴各 11 晚 + 姐妹 12.18–22 各 4 晚，12-22 16:00 离岛），不含机票，修改左侧参数实时重算</div>
+          <div class="sec-caption" style="color:var(--ink-on-dark-muted);">3 辆摩托严格按组计费（Erica+Y Couple 1 辆 / 老吴 1 辆 / 同行姐妹 1 辆），支持一键切换别墅「按人夜」或「按房间」分摊</div>
         </div>
 
         <div class="calc-grid">
           <div class="calc-box">
             <div class="c-field">
-              <label><span>已付别墅总房费 (CNY)</span><span>11晚全款</span></label>
-              <input type="number" id="inVilla" value="6325.35" step="10" />
+              <label><span>前6晚 Villa Nanu 3 净付 (CNY)</span><span>16人夜均摊</span></label>
+              <input type="number" id="inVilla" value="3450" step="50" />
             </div>
             <div class="c-field">
-              <label><span>房东第 4 人补登加费 (CNY)</span><span>待确认</span></label>
-              <input type="number" id="inExtraGuest" value="0" step="100" />
+              <label><span>后4晚 Dimora 3卧实付 (CNY)</span><span>5人各4晚均摊</span></label>
+              <input type="number" id="inDimora" value="6000" step="100" />
             </div>
             <div class="c-field">
               <label><span>参考汇率 (10万 IDR 折 CNY)</span><span>估算</span></label>
               <input type="number" id="inRate" value="45" step="1" />
             </div>
             <div class="c-field">
-              <label><span>D8 图兰奔2潜/持证人 (万 IDR)</span><span>3人含租装接送</span></label>
+              <label><span>D8 图兰奔2潜/持证人 (万 IDR)</span><span>4人(2AOW+2OW)含租装7座车</span></label>
               <input type="number" id="inDive" value="240" step="10" />
             </div>
             <div class="c-field">
-              <label><span>D8 梦娇浅滩浮潜/DSD (万 IDR)</span><span>浮潜100 / DSD220</span></label>
+              <label><span>D8 老吴浅滩浮潜或DSD (万 IDR)</span><span>浮潜100 / DSD220</span></label>
               <input type="number" id="inBoat" value="100" step="20" />
             </div>
+            <div class="c-field">
+              <label><span>摩托日租含油/辆/天 (万 IDR)</span><span>Couple1辆·老吴1辆·姐妹1辆</span></label>
+              <input type="number" id="inMoto" value="12" step="1" />
+            </div>
             <div class="c-field" style="margin-bottom:0;">
-              <label><span>日均餐饮与咖啡/人 (CNY)</span><span>弹性</span></label>
+              <label><span>日均餐饮与咖啡/人 (CNY)</span><span>无牛羊弹性</span></label>
               <input type="number" id="inFood" value="230" step="10" />
             </div>
           </div>
 
           <div>
+            <div class="split-toggle" id="villaSplitToggle" role="group" aria-label="别墅房费分摊方式">
+              <button class="split-btn active" type="button" data-vmode="pax">别墅按人夜均摊（默认）</button>
+              <button class="split-btn" type="button" data-vmode="room">别墅按房间均摊（Couple 1房 · 老吴 1房 · 姐妹 1房）</button>
+            </div>
             <div class="pax-row tabular" id="paxCards"></div>
+            <div class="group-sum-bar tabular" id="groupSummaryBar"></div>
             <div class="calc-box">
               <div class="table-scroll">
                 <table class="ref-table" style="color:#FFFFFF;">
@@ -2170,8 +2670,9 @@
                       <th style="color:#A1A1A6;border-bottom-color:rgba(255,255,255,0.12);">费用类别</th>
                       <th style="color:#A1A1A6;border-bottom-color:rgba(255,255,255,0.12);">分摊逻辑</th>
                       <th style="color:#A1A1A6;border-bottom-color:rgba(255,255,255,0.12);">Erica</th>
-                      <th style="color:#A1A1A6;border-bottom-color:rgba(255,255,255,0.12);">梦娇</th>
-                      <th style="color:#A1A1A6;border-bottom-color:rgba(255,255,255,0.12);">亚楠</th>
+                      <th style="color:#A1A1A6;border-bottom-color:rgba(255,255,255,0.12);">老吴</th>
+                      <th style="color:#A1A1A6;border-bottom-color:rgba(255,255,255,0.12);">Y同学</th>
+                      <th style="color:#A1A1A6;border-bottom-color:rgba(255,255,255,0.12);">姐妹A</th>
                       <th style="color:#A1A1A6;border-bottom-color:rgba(255,255,255,0.12);">姐姐</th>
                     </tr>
                   </thead>
@@ -2251,7 +2752,7 @@
   </div>
 
   <footer>
-    BALI 2026.12 PLAN A · 6-GYM GRAND SLAM &amp; 9-WELLNESS SANCTUARIES · MONOCHROME APPLE × 1MAGE.AI MASONRY · UPDATED 2026-11-25
+    BALI 2026.12 PLAN A · 6-GYM GRAND SLAM &amp; 9-WELLNESS SANCTUARIES · MONOCHROME APPLE × 1MAGE.AI MASONRY · UPDATED 2026-12-03 · PUBLIC SANITIZED EDITION
   </footer>
 
   <script>
@@ -2279,161 +2780,172 @@
         cats: ["phase1", "recovery"],
         slots: [
           { t: "07:35–12:00 上午", body: "CZ8481 落地 DPS → 刷 e-VOA 自助闸机出关 → 专车抵坎古约 09:30；至别墅寄包（或赴 <strong>BAKED. Berawa / ZIN Cafe</strong> 早午餐）。" },
-          { t: "12:00–15:30 午后", body: "赴 Pererenan 极简口碑馆 <strong>Therapy Day Spa</strong>（约 IDR 400k+）做 60–90 分钟轻柔有机芳疗按摩舒缓红眼机僵硬 → <strong>15:00 钥匙盒入住别墅</strong>补觉 1.5h。" },
+          { t: "12:00–15:30 午后", body: "赴 Pererenan 极简口碑馆 <strong>Therapy Day Spa</strong>（约 IDR 400k+）做 60–90 分钟轻柔有机芳疗按摩舒缓红眼机僵硬 → <strong>15:00 钥匙盒入住别墅</strong>补觉 1.5h；约房东推荐车行送 <strong>2 辆摩托</strong>上门（拍 360° 视频验车、绝不押护照原件）。" },
           { t: "16:00–17:30 轻办公", body: "别墅内轻量收发急件、确认下周国内团队节点（1–1.5h 封顶）。", work: true },
-          { t: "18:30+ 晚间", body: "泳池放松 + 清爽晚餐；采买桶装水、水果、电解质与防蚊液，22:30 前早睡。" }
+          { t: "18:30+ 晚间", body: "步行或骑摩托就近晚餐并采买桶装水、水果、电解质、防蚊液与 3 件雨衣（放车座下），22:30 前早睡。" }
         ],
+        laowu: "唯一航班被动早起日：07:35 落地后直接进全空调 BAKED./ZIN 喝咖啡吃早午餐 + 12:00 Therapy Day Spa 躺平按摩补眠 → 15:00 入住 Villa Nanu 3 睡到自然醒（老吴四大景区全包空调专车，免租 10 天摩托，苍古短途打 Grab 更舒适安全）。",
         planb: "机场直打 GrabCar 至全室内 BAKED. / ZIN Cafe 与 Therapy Spa，全程零降雨暴露。"
       },
       {
         day: "D02", date: "12-13", weekday: "周日", phase: "phase1", pax: "2人",
         invert: true, height: "h-lg", art: "rings",
-        title: "健身房① Body Factory 全馆 + 拉伸① DISTRIK. 运动康复",
-        summary: "07:00 Body Factory 社区晨跑后直接买 Gold Day Pass 进馆练上肢/核心 + 泳池冰浴桑拿社交；午后 DISTRIK. / The Bali Physio 针对性拉伸松解颈腰椎。",
-        tags: [{ t: "健身房① Body Factory", solid: true }, { t: "拉伸① DISTRIK.", solid: true }, { t: "颈腰椎评估", solid: false }],
+        title: "跑团① Body Factory 周日跑 + Topstretching 空中拉伸 + DISTRIK. 1v1",
+        summary: "清晨 07:00 打卡全岛最火周日海边社交跑（只蹭免费跑团不进铁馆），跑完直奔 Topstretching 空中吊床脊柱减压拉伸 + 冰浴桑拿，午后 DISTRIK. 1v1 深度开筋！",
+        tags: [{ t: "跑团① 周日海边跑", solid: true }, { t: "拉伸① Topstretching", solid: true }, { t: "拉伸② DISTRIK. 1v1", solid: false }],
         cats: ["phase1", "run", "recovery"],
         slots: [
-          { t: "07:00–11:30 上午", body: "参加 <strong>Body Factory Bali Run Club</strong>（<code>@bodyfactorybali</code>）周日 5km 社区跑 → 买 <strong>Gold Day Pass（IDR 540k++）</strong>进馆练上肢/核心与户外功能架 + <strong>泳池/冰浴/桑拿恢复社交</strong> + 高蛋白 Brunch。" },
-          { t: "12:30–15:00 午后", body: "预约 <strong>DISTRIK. Performance Recovery</strong>（60min 运动辅助拉伸/理疗 IDR 550k–650k + Therabody 气压靴）或 <strong>The Bali Physio</strong>（临床物理治疗师颈腰椎松解）。" },
+          { t: "07:00–12:00 上午", body: "07:00 参加 <strong>Body Factory × Continuum Run Club</strong>（<code>@bodyfactorybali</code> 免费周日海岸社交跑，不进铁馆）→ 08:45 骑车直奔 Batu Bolong <strong>Topstretching Canggu</strong>（IDR 350k）刷 <strong>Aerostretching 空中吊床拉伸</strong> + 冰浴桑拿 → <strong>Crate Café</strong> 高蛋白 Brunch。" },
+          { t: "13:00–15:30 午后", body: "预约 <strong>DISTRIK. Performance Recovery</strong>（60min 1v1 运动辅助拉伸 IDR 550k–650k + Therabody 气压靴）或 <strong>The Bali Physio / Essence</strong>（物理治疗师颈腰椎松解）。" },
           { t: "16:00–18:00 轻办公", body: "Berawa <strong>Hungry Bird Coffee</strong>（极稳高速网）完成 2h 远程同步。", work: true },
-          { t: "18:30+ 晚间", body: "水明漾 / Berawa 质感晚餐，补齐物理防晒泥。" }
+          { t: "18:30+ 晚间", body: "水明漾 / Berawa 质感晚餐，补齐物理防晒泥（今晚Y同学 21:30 大兴起飞）。" }
         ],
-        planb: "若清晨大雨跑团取消，直接提前进 Body Factory 室内空调器械大厅训练 + 冰浴桑拿。"
+        laowu: "<strong>11:00 前绝不出门！</strong>睡到自然醒 11:15 打 Grab 赴 <strong>Crate Café</strong> 与Erica汇合吃早午餐 → 午后 13:30 赴 Batu Bolong <strong>Goldust Beauty Lounge</strong> 做 24K 金箔 Facial/美甲 + 逛买手街 → 15:45 弹性选：打 Grab 25 min 顺路打卡 <strong>海神庙（Tanah Lot）日落</strong>，或 DISTRIK. 躺穿气压靴按摩。",
+        planb: "Topstretching 与 DISTRIK. 全为室内空调空间，12 月阵雨零影响。"
       },
       {
-        day: "D03", date: "12-14", weekday: "周一", phase: "phase1", pax: "2人",
+        day: "D03", date: "12-14", weekday: "周一", phase: "phase1", pax: "3人",
         invert: false, height: "h-md", art: "waves",
-        title: "健身房② Reload Sanctuary HYROX 首战 + 坎古温和浪",
-        summary: "距别墅 10 分钟官方 HYROX 俱乐部 07:00 团课 + 冷热交替恢复；午后视体能且遇中高潮刷 Batu Bolong 温和白花浪，NOAH 全空调办公。",
-        tags: [{ t: "健身房② Reload HYROX", solid: true }, { t: "冲浪热身", solid: false }],
+        title: "HYROX① Reload 官方场 + Y同学落地汇合 + 午后 Batu Bolong 热身冲浪①",
+        summary: "07:35 接Y同学回别墅休整，早场先刷 Reload 官方 HYROX + 冰浴；午后骑 2 辆摩托直奔 Batu Bolong 开启首场轻松白花浪冲浪（不冲浪者岸边喝咖啡拍大片）。",
+        tags: [{ t: "HYROX① Reload", solid: true }, { t: "冲浪① Batu Bolong", solid: true }, { t: "Y同学 07:35 汇合", solid: false }],
         cats: ["phase1", "run", "water"],
         slots: [
-          { t: "07:00–11:00 上午", body: "<strong>Reload Sanctuary</strong> 周一 07:00 官方 <strong>HYROX 团课</strong>（提前 7 天 App 抢位，Sunrise Pass IDR 449k / Full Day 549k–600k），课后冰浴/桑拿/蒸汽房 + Reload Kitchen 补蛋白。" },
-          { t: "12:00–15:30 午后", body: "回别墅深度午休；如体力充沛且遇中–高潮，可在家门口 Batu Bolong 约 <strong>Matahari / We Surf Bali</strong> 1v1 温和白花浪热身（低潮避底礁）。" },
-          { t: "16:00–18:00 轻办公", body: "别墅或 <strong>NOAH Coworking Cafe</strong>（全空调静音办公室）过评审/催款。", work: true },
-          { t: "18:30+ 晚间", body: "Pererenan 宝藏餐厅晚餐，备妥次日梯田徒步鞋与圣泉干衣。" }
+          { t: "07:00–11:00 上午", body: "携大箱接机：约单次接机车/GrabCar <strong>07:35 DPS 接Y同学（南航 CZ8481）</strong>约 09:30 抵 Villa Nanu 3 冲凉补觉；07:00 骑摩托 5–8min 刷 <strong>Reload Sanctuary 官方 HYROX</strong> + 冰浴桑拿，10:30 回别墅 <strong>3 人汇合 Brunch</strong>（开启 2 辆摩托慢游）。" },
+          { t: "12:30–15:30 午后", body: "骑 2 辆摩托 15min 赴 <strong>Batu Bolong / Old Man's</strong> 温和白花浪（挑中–高潮避底礁）做首场 1.5h 冲浪热身；不想下水就在海边咖啡馆喝青椰吹海风。" },
+          { t: "16:00–18:00 轻办公", body: "别墅封闭空调客厅或 <strong>NOAH Coworking Cafe</strong> 远程项目同步。", work: true },
+          { t: "18:30+ 晚间", body: "Pererenan <strong>3 人欢迎晚餐</strong>（全程无牛羊），备妥次日梯田徒步鞋与圣泉干衣。" }
         ],
-        planb: "HYROX 与冰浴均遮雨；午后阵雨取消下水，直接延长 NOAH 全空调办公与按摩。"
+        laowu: "<strong>睡到 11:00 起床</strong>（09:30 Y同学落地由Erica/房东开门安顿不吵老吴）→ 11:15 三人别墅大 Brunch → 13:30–16:00 Erica+Y冲浪时，打车体验 <strong>Echo Silver 银饰工坊</strong>（2h 手打 925 纯银戒当场带走）或躺 <strong>COMO Beach Club</strong> 喝椰青吹海风 → 晚间 Pererenan 欢迎宴。",
+        planb: "HYROX 与冰浴全遮雨；若午后雷雨取消下水，直接切 NOAH 空调办公或加约一节 DISTRIK. 拉伸。"
       },
       {
-        day: "D04", date: "12-15", weekday: "周二", phase: "phase1", pax: "2人",
+        day: "D04", date: "12-15", weekday: "周二", phase: "phase1", pax: "3人",
         invert: true, height: "h-lg", art: "terrace",
-        title: "先山后海 · Jatiluwih 梯田徒步 + 冥想① 峡谷圣泉水净化",
-        summary: "12 月最翠绿的世界遗产梯田平缓环线，返程顺路 Taman Beji Griya 圣泉瀑布 Melukat 仪式；严守潜前先爬山安全律，兼作健身房主动恢复日。",
-        tags: [{ t: "先山后海安全锁", solid: true }, { t: "冥想① 圣泉水净化", solid: true }, { t: "梯田徒步", solid: false }],
+        title: "先山后海 · 3 人 Jatiluwih 梯田徒步 + 冥想① 圣泉水净化",
+        summary: "12 月最翠绿的世界遗产梯田平缓环线，返程顺路 Taman Beji Griya 圣泉瀑布 Melukat 仪式；严守潜前先爬山安全律，兼作主动恢复日。",
+        tags: [{ t: "先山后海安全锁", solid: true }, { t: "冥想① 圣泉水净化", solid: true }, { t: "3人梯田徒步", solid: false }],
         cats: ["phase1", "recovery"],
         slots: [
-          { t: "07:00–12:30 上午", body: "专车出发（1.5–2h）赴 <strong>Jatiluwih 世界遗产梯田</strong>（12 月翠绿巅峰），走 2–3h 平缓护腰步道并梯田午餐。" },
+          { t: "07:00–12:30 上午", body: "07:00 出发赴 <strong>Jatiluwih 世界遗产梯田</strong>（单程 45–55km 盘山路：天气晴好老手可骑 2 辆 155cc 摩托，⚠️ <strong>12 月山区午后极易暴雨起雾，强烈建议本日单约 1 辆小车，3 人均摊仅 ~¥110/人且方便装圣泉干衣</strong>），走 2–3h 护腰步道 + <strong>Gong Jatiluwih</strong> 蒸鱼红米。" },
           { t: "13:00–15:30 午后", body: "返程顺路 45min 赴 <strong>Taman Beji Griya 圣泉瀑布</strong>，祭司引导完成传统 <strong>Melukat 水净化冥想仪式①</strong>（约 IDR 100k–300k）。" },
           { t: "16:30–18:00 轻办公", body: "返别墅冲澡后处理 1.5h 国内同步。", work: true },
-          { t: "18:30+ 晚间", body: "坎古轻松晚餐。（想换巴图尔火山 Jeep 仅可替本日，严禁放 D8 潜后）。" }
+          { t: "18:30+ 晚间", body: "坎古轻松 3 人晚餐。（想换巴图尔火山 Jeep 仅可替本日，严禁放 D8 潜后）。" }
         ],
+        laowu: "<strong>跳过 07:00 早起梯田！</strong>Erica+Y清晨出门不吵老吴，老吴睡到自然醒 <strong>11:00 出发</strong>走<strong>水明漾贵妇松弛日</strong>：打 Grab 逛水明漾 <strong>Jl. Kayu Aya / Oberoi</strong> 设计师买手街 + <strong>Potato Head</strong> 泳池早午餐 → 午后 <strong>Face Therapy</strong> 淋巴提拉或草本发膜 Creambath → 傍晚与返程的Erica+Y 3 人苍古聚餐！（次日乌布自有德格拉朗梯田+圣泉寺，完全不缺）",
         planb: "随车带折叠雨衣、防滑鞋与干衣；山区强雷暴改室内瑜伽 + 传统咖啡庄园。"
       },
       {
-        day: "D05", date: "12-16", weekday: "周三", phase: "phase1", pax: "2人",
+        day: "D05", date: "12-16", weekday: "周三", phase: "phase1", pax: "3人",
         invert: false, height: "h-md", art: "rings",
-        title: "社交跑② Flowerboy 稻田跑 + 冥想② The Practice 竹屋静坐",
-        summary: "把 Nirvana 挪至 D06 后彻底告别赶场！清晨 06:00 绝美 Seseh 稻田 5km 轻跑喝咖啡，午后从容进标志大竹棚 The Practice 静坐冥想②，晚上 Luma 吃地中海烤章鱼。",
-        tags: [{ t: "社交跑② 稻田", solid: true }, { t: "冥想② 竹屋静坐", solid: true }, { t: "松弛节奏", solid: false }],
+        title: "跑团② Flowerboy + 竹棚① BYND HYROX/CrossFit + 拉伸③ 竹屋阴瑜伽",
+        summary: "06:00 刷 Seseh 绝美稻田跑，随后骑摩托 8 分钟打卡苍古稻田全竹编露天穹顶 BYND Fitness Club（上 Hyrox Sweat / BYND FIT 课 + 25m 泳池镁盐冷浴），午后 The Practice 竹屋阴瑜伽深拉！",
+        tags: [{ t: "竹棚① BYND HYROX", solid: true }, { t: "跑团② Flowerboy 稻田", solid: true }, { t: "拉伸③ 竹屋阴瑜伽", solid: false }],
         cats: ["phase1", "run", "recovery"],
         slots: [
-          { t: "06:00–10:30 上午", body: "<strong>Flowerboy Studio Run Club</strong>（<code>@flowerboy.studio</code>）周三 Seseh 稻田 5km 轻松配速跑，原地精品咖啡社交 + 午休补眠。" },
-          { t: "13:30–15:30 午后", body: "赴 Batu Bolong 标志全开放巨型竹构殿堂 <strong>The Practice Bali</strong>（单课约 IDR 150k–200k）上 <strong>Pranayama 传统呼吸法 + 静坐冥想② / 阴瑜伽</strong>，三场冥想全齐。" },
+          { t: "06:00–12:00 上午", body: "<strong>06:00 Flowerboy 稻田跑</strong>（<code>@flowerboy.studio</code> 5k/10k）→ 09:00 骑车 8min 打卡全竹编露天穹顶 <strong>BYND Fitness Club</strong>（Jl. Pipitan Sari No.18，上 <strong>Hyrox Sweat / BYND FIT</strong> 课 + 25m 泳池镁盐冷浴，单课 IDR 250k / 全日 320k–400k；同日午后/傍晚可选加 <strong>The Canggu Studio / B3 舞蹈课</strong>）。" },
+          { t: "13:30–15:30 午后", body: "3 人赴 Batu Bolong 标志巨型竹构殿堂 <strong>The Practice Bali</strong>（IDR 150k–200k）上 <strong>Yin 深度阴瑜伽拉伸③ + Pranayama 传统呼吸冥想②</strong>，彻底放松舞后下肢与脊柱。" },
           { t: "16:00–18:00 轻办公", body: "<strong>ZIN Cafe</strong> 或别墅完成 2h 远程同步。", work: true },
-          { t: "18:30+ 晚间", body: "赴 <strong>Luma Canggu</strong> 吃柴火炭烤章鱼与鲜鱼，早睡蓄力。" }
+          { t: "18:30+ 晚间", body: "3 人赴 <strong>Luma Canggu</strong> 吃柴火炭烤章鱼与鲜鱼，早睡蓄力。" }
         ],
-        planb: "清晨雷雨则改 The Practice 晨间阴瑜伽与呼吸课，全天室内零暴露。"
+        laowu: "<strong>【区域① 乌布旅游圈全景点大满贯 · 11:00 睡饱出发！】</strong>11:00 背 1 晚轻便过夜包（大箱留 Nanu 3 免搬）上空调专车，避开早高峰直达乌布：12:15 先吃<strong>脏鸭餐/Naughty Nuri's 猪肋排</strong> → 13:20 <strong>乌布皇宫 + 莲花水神庙 + 艺术市场</strong> → 14:25 <strong>圣猴森林</strong>（17:00 闭园，树荫凉爽防猴）→ 15:35 <strong>德格拉朗梯田 + Alas Harum / Cretya 秋千无边池</strong>（午后柔光极出片）→ 17:00 <strong>圣泉寺（Tirta Empul）</strong>（开至 18:00 零团客）→ 17:45 顺路北上 2.2h，20:00 入住罗威纳海滩酒店吃海鲜早睡！",
+        planb: "舞室与竹屋大殿全遮雨，12 月阵雨完全不影响节奏。"
       },
       {
-        day: "D06", date: "12-17", weekday: "周四", phase: "phase1", pax: "2人",
+        day: "D06", date: "12-17", weekday: "周四", phase: "phase1", pax: "3人",
         invert: true, height: "h-lg", art: "rings",
-        title: "健身房③ Nirvana Life 全日深度体验 + 水明漾慢逛日",
-        summary: "潜水挪至 D08 携 OW 姐妹同潜，彻底解放无证的梦娇！今日睡到自然醒，把 ¥375 的 Nirvana Life 门票彻底玩回本（2 节灵活性/体操课 + 4°C/10°C 双冰浴 + 稻田泳池），午后水明漾逛买。",
-        tags: [{ t: "健身房③ Nirvana 全日", solid: true }, { t: "4°C/10°C 双冰浴", solid: false }, { t: "水明漾逛买", solid: false }],
+        title: "跑团③ Rise & Run 无耳机社区跑 + Nirvana 拉伸④ + 攀岩① & 同街 Bend",
+        summary: "06:00 体验苍古最有灵魂的 Rise & Run 无耳机聊天跑 + 跑友早餐，随后 Nirvana 开肩开髋 Mobility + 双冰浴，午后刷全印尼最大空调岩馆 Rock Island + 出门同街 Bend 1v1 拉伸！",
+        tags: [{ t: "跑团③ Rise & Run", solid: true }, { t: "拉伸④ Nirvana + Bend", solid: true }, { t: "攀岩① Rock Island", solid: false }],
         cats: ["phase1", "run", "recovery"],
         slots: [
-          { t: "09:30–13:30 上午", body: "距别墅 8–15 min 赴 <strong>Nirvana Life</strong>（Life Pass IDR 725k++ 含最多 3 节团课）：从容刷 <strong>Mobility 开肩开髋 + 体操柔韧/呼吸课</strong> + <strong>4°C/10°C 双温冰浴 & 红外桑拿</strong> + 稻田泳池晒太阳。" },
-          { t: "13:30–16:00 午后", body: "<strong>Motion Café</strong> 补高蛋白餐盘 → 逛水明漾/坎古设计师买手店与咖啡街区（想加练也可随时去隔壁 Bali Social Club 玩 Padel/Lagree）。" },
-          { t: "16:00–18:00 轻办公", body: "返别墅封闭空调客厅完成 2h 深度同步。", work: true },
-          { t: "18:30+ 晚间", body: "赴 <strong>Skool Kitchen</strong> 吃木炭明火直烤金枪鱼与鸡排，迎接次日姐妹汇合。" }
+          { t: "06:00–12:30 上午", body: "<strong>06:00 Rise &amp; Run Bali</strong>（<code>@riserunbali</code> · Batu Mejan <strong>The Dog House</strong> 集合，不戴耳机社交跑 + 早餐；备选 Elite Fit）→ 09:30 赴 <strong>Nirvana Life</strong> 专刷 <strong>Mobility 开肩开髋柔韧课 + 4°C/10°C 双冰浴</strong> → <strong>Motion Café</strong> 午餐。" },
+          { t: "13:30–16:00 午后", body: "骑车赴 Pererenan <strong>Rock Island Climbing</strong>（Jl. Sempol No.25，IDR 275k）首刷空调抱石墙（不想爬者在馆内稻田景观咖啡区喝冰拿铁），爬完出门同街进 <strong>Bend Bali（Jl. Sempol）</strong>做 1v1 PNF 深度拉伸松前臂与肩背！" },
+          { t: "16:15–18:00 轻办公", body: "返别墅封闭空调客厅完成 2h 深度同步，顺手打包次日换房大箱。", work: true },
+          { t: "18:30+ 晚间", body: "3 人赴 <strong>Skool Kitchen</strong> 吃木炭明火直烤金枪鱼与鸡排，迎接次日姐妹汇合换大别墅。" }
         ],
-        planb: "Nirvana 全室内训练房 + 桑拿恢复区 + 买手店，全天免疫 12 月阵雨。"
+        laowu: "<strong>【区域② 罗威纳北线全收 · 唯独海豚 2 选 1 + 11:30 南下】</strong>⚠️ 野生海豚 11:00 后入深海 0% 可见。<strong>A 推荐（素颜上船+立刻补回笼觉！）</strong>：住沙滩零车程，06:00 披外套步行 1 min 登私船看海豚（¥135–180），<strong>07:45 回大床倒头补回笼觉睡到 11:30！</strong>（或选 08:00 错峰二班私船无拥挤，但概率略低）→ <strong>11:30 睡饱退房专车南下全收</strong>：<strong>班加温泉/小婆罗浮屠</strong> → <strong>Gitgit 瀑布 + 双子湖观景台</strong> → <strong>汉达拉善恶门</strong> → <strong>百度库水神庙</strong> → 18:30 精准返苍古吃 Skool！<em>B 死不早起版：放弃海豚 0 外宿，11:00 苍古出发刷北部陆地全景点。</em>",
+        planb: "Nirvana + 全空调 Rock Island 岩馆 + Bend 拉伸全室内闭环，100% 免疫暴雨。"
       },
       {
-        day: "D07", date: "12-18", weekday: "周五", phase: "phase2", pax: "4人",
+        day: "D07", date: "12-18", weekday: "周五", phase: "phase2", pax: "5人",
         invert: false, height: "h-sm", art: "grid",
-        title: "健身房④ Obsidian 温泉 + 姐妹 07:20 落地汇合 + Kalapa 拉伸②",
-        summary: "姐妹乘 8B968 07:20 红眼落地直抵别墅冲澡补觉；你与梦娇早刷 Obsidian 温泉回家 11:30 汇合 Brunch，午后 Kalapa 木亭舒展 + 4 人欢迎晚宴。",
-        tags: [{ t: "8B968 07:20 汇合", solid: true }, { t: "健身房④ Obsidian", solid: true }, { t: "舒展② Kalapa", solid: false }],
+        title: "跑团④ Nomads + 沙滩② Bali Beach CrossFit + 换住 Dimora + 拉伸⑤",
+        summary: "姐妹 07:20 落地入关空档，早鸟 07:00 刷跑团④ → 08:30 打卡 Berawa 海边原始竹木架 Bali Beach Gym 上 CrossFit 团课（备选 Drip/SOL 舞课）→ 11:00 迁入 Echo Beach Dimora 三卧大别墅！",
+        tags: [{ t: "沙滩② Bali Beach Gym", solid: true }, { t: "换住 Dimora 3卧", solid: true }, { t: "跑团④ & 拉伸⑤", solid: false }],
         cats: ["phase2", "run", "recovery"],
         slots: [
-          { t: "07:20–11:30 上午", body: "提前约专车 <strong>07:20 DPS 举牌接亚楠姐妹（翎亚 8B968）</strong>约 09:30 直入别墅冲澡补觉 2h；你与梦娇 <strong>07:30–10:15 刷 Obsidian Bali</strong>（Panatta 器械 + 日式 Onsen 温泉，IDR 440k），回别墅正好汇合。" },
-          { t: "12:00–15:30 午后", body: "4 人泳池破冰 + 高颜值 Brunch；14:00 就近赴别墅旁 5–8 min 的 <strong>Kalapa Bali 热带木亭瑜伽亭</strong>温和拉伸舒展，帮姐妹化解红眼飞行僵硬。" },
-          { t: "16:00–17:30 轻办公", body: "你与梦娇收尾周五工作（姐妹泳池/足疗）。", work: true },
-          { t: "18:30+ 晚间", body: "<strong>4 人欢迎晚宴</strong>，检查全员潜水证（AOW + 2×OW）与日抛隐形，<strong>22:00 前早睡</strong>备战次日图兰奔沉船潜。" }
+          { t: "06:45–11:30 上午", body: "专车 <strong>07:20 DPS 接同行姐妹（8B968）</strong>约 09:30 抵 Nanu 3 冲澡补觉；早鸟 <strong>07:00 Nomads @ Kynd / TRNC 跑团</strong> → 08:30 骑车 10min 打卡 Berawa <strong>Bali Beach Gym</strong>（Seashore Park 原始竹木滑轮/沙地 <strong>CrossFit 课</strong> + 冰浴桑拿；若想换舞课则切 <strong>Drip / SOL Dance</strong>）→ <strong>11:00 退房</strong>，7 座车迁入 Echo Beach <strong>Dimora 3 卧大别墅</strong>并给姐妹提第 3 辆摩托。" },
+          { t: "12:00–15:30 午后", body: "5 人 Echo Beach 破冰 Brunch；14:00 赴 <strong>Kalapa Bali</strong> 热带柚木亭做 60min <strong>5 人温和阴瑜伽拉伸⑤</strong>（帮姐妹解红眼疲劳 + 全员潜前全身开筋）→ <strong>15:00 正式入住 Dimora</strong> 分 3 间套房。" },
+          { t: "16:00–17:30 轻办公", body: "收尾周五工作（其余成员大泳池晒背或足疗）。", work: true },
+          { t: "18:30+ 晚间", body: "<strong>5 人大别墅欢迎晚宴</strong>，检查 4 张潜水证与日抛隐形，<strong>22:00 前早睡</strong>备战次日图兰奔沉船潜。" }
         ],
-        planb: "Obsidian 全室内大馆 + 温泉桑拿，全流程完全无视 12 月阵雨。"
+        laowu: "<strong>睡到 10:30 从容退房搬新家！</strong>09:30 姐妹落地由房东/Erica接待，老吴睡饱 10:30 洗漱整箱 → <strong>11:00 准点</strong>乘 7 座车 10 min 迁入 Echo Beach <strong>Dimora</strong> 三卧大别墅 → 5 人破冰 Brunch + 14:00 <strong>Kalapa</strong> 柚木亭舒展 + 5 人欢迎晚宴（备妥晕船药与次日佩尼达 1 晚轻便过夜包）。",
+        planb: "室内舞室 + 换房短途 7 座车 + 遮雨柚木亭无缝衔接，无视 12 月阵雨。"
       },
       {
-        day: "D08", date: "12-19", weekday: "周六", phase: "phase2", pax: "4人",
+        day: "D08", date: "12-19", weekday: "周六", phase: "phase2", pax: "5人",
         invert: true, height: "h-lg", art: "depth",
-        title: "4 人东岸图兰奔沉船潜水日（完美适配 2×OW 姐妹 + 吴浮潜）",
-        summary: "12 月雨季最稳全岸潜、几乎零水流！你（AOW）携亚楠姐妹（2×OW，5–18m 完美在 OW 深度内）刷 USAT Liberty 二战沉船 2 潜，梦娇在 5m 沉船正上方浮潜或 1v1 DSD 拍 4 人水下大合照；14:00 出水距起飞 82h+。",
-        tags: [{ t: "OW 黄金沉船 2 潜", solid: true }, { t: "距起飞 82h+", solid: false }, { t: "Spa② AMO 轻柔按摩", solid: true }],
+        title: "5 人东岸图兰奔沉船潜水日（7 座专车 · 出水距飞 77h–82h+）",
+        summary: "12 月雨季最稳全岸潜！全员 4 名持证潜水员分两组下水：2×AOW 潜伴组（Erica + Y同学，30m 资质可探沉船深段/断层墙）+ 2×OW 组（同行姐妹，18m 内刷沉船主甲板+珊瑚花园）；老吴 1v1 中文 DSD 或 5m 浅滩浮潜拍 5 人沉船大合照；返程 5 分钟即到 AMO Spa。",
+        tags: [{ t: "5人图兰奔沉船", solid: true }, { t: "距飞 77h–82h+", solid: false }, { t: "Spa② AMO 轻柔按摩", solid: true }],
         cats: ["phase2", "water", "recovery"],
         slots: [
-          { t: "06:15–12:30 上午", body: "潜店专车别墅接人（2.5–3h）赴东岸背风湾 <strong>Tulamben 图兰奔</strong>：<strong>你 + 亚楠姐妹 3 人刷 USAT Liberty 百米沉船 + 珊瑚花园 2 潜</strong>（全岸潜零水流、5–18m 完美适配 OW，久未下水先做 10min 浅水复训）；<strong>无证的梦娇可选 1v1 DSD 体验潜（同框拍 4 人沉船合照）或 5m 浅滩直接浮潜俯瞰整船</strong>。" },
-          { t: "12:30–17:00 午后", body: "图兰奔海边午餐，<strong>14:00 前完成最后一潜出水</strong>（距 12-23 00:55 起飞 <strong>82h+</strong>，远超禁飞红线）→ 专车返坎古约 17:00 抵。" },
+          { t: "06:15–12:30 上午", body: "潜店 <strong>7 座专车</strong>从 Dimora 接 5 人赴东岸 <strong>Tulamben 图兰奔</strong>，水下按证照科学分 3 组：<strong>AOW 潜伴组（Erica + Y同学，2×AOW）</strong>刷 USAT Liberty 沉船深段（18–28m）+ 可选 Drop-Off 断层墙（20–30m）或珊瑚花园；<strong>OW 组（同行姐妹，2×OW）</strong>严守 18m 红线刷沉船主甲板 + 珊瑚花园；<strong>老吴</strong>选 1v1 中文 DSD（≤12m）或 5m 浅滩浮潜俯瞰整船，拍 <strong>5 人沉船大合照</strong>。" },
+          { t: "12:30–17:00 午后", body: "海边午餐，<strong>14:00 前全员出水</strong>（距姐妹 <strong>77h40m</strong> / Y同学 <strong>81h10m</strong> / 你 <strong>82h55m</strong> 均绝对安全）→ 专车返 Echo Beach 约 17:00。" },
           { t: "17:15–17:45 轻办公", body: "周六压缩至 30min 手机速扫急件，无急事直接跳过。", work: true },
-          { t: "18:00+ 晚间", body: "<strong>4 人预约 AMO Spa Canggu 温和精油舒缓按摩</strong>（<strong>[潜后红线] 当晚仅做轻柔按摩，严禁蒸极热桑拿与极寒冰浴</strong>）→ 赴 <strong>Ji Restaurant Bali</strong> 古庙海景日料吃刺身拼盘。" }
+          { t: "18:00+ 晚间", body: "<strong>5 人预约 AMO Spa 温和精油按摩</strong>（距 Dimora 仅 5–8min！⚠️ 禁蒸桑拿与极寒冰浴）→ 赴 <strong>Ji Restaurant Bali</strong> 古庙海景日料吃刺身拼盘。" }
         ],
-        planb: "图兰奔 12 月抗西北季风全岛最稳（避开了 12 月佩妮达强放流与南岸封点风险）；若罕见东北涌由潜店切至巴丹拜（Padang Bai）温和湾。"
+        laowu: "<strong>【区域③ 佩尼达岛 · 11:00 睡饱出发午班船登岛，刷西线全 4 景！】</strong>4 位持证潜水员 06:15 悄悄出门去图兰奔不吵老吴！老吴睡到自然醒 <strong>11:00 从 Dimora 专车出发</strong>赴萨努尔新码头吃早午餐 → <strong>13:00 乘大型稳艇登岛</strong>（13:45 上岸，往返网订 ≈ ¥115–160）→ 下午黄金不暴晒光线刷完<strong>西线全 4 景</strong>：<strong>破碎海滩 + 天神浴池</strong> → <strong>精灵坠崖</strong>金光全景（⚠️ 玻璃电梯已停工未开放，绝不下陡梯）→ <strong>水晶湾日落</strong> → <strong>夜宿佩尼达东北/Sampalan 附近海景酒店</strong>（大箱留 Dimora）。",
+        planb: "图兰奔 12 月抗西北季风全岛最稳；若罕见东北涌由潜店切至巴丹拜（Padang Bai）温和湾。"
       },
       {
-        day: "D09", date: "12-20", weekday: "周日", phase: "phase2", pax: "4人",
+        day: "D09", date: "12-20", weekday: "周日", phase: "phase2", pax: "5人",
         invert: false, height: "h-lg", art: "arch",
-        title: "健身房⑤ RITE（原 Wrong Gym）+ 攀岩 + 冥想③ Udara 量子声浴",
-        summary: "Pererenan 动线丝滑零折返：07:30 打卡原 Wrong Gym 专属臀腿房，10:00 顺路逛 La Brisa 市集，午后空调攀岩 + Udara 海景量子声音疗愈穹顶③ + 日落。",
-        tags: [{ t: "健身房⑤ RITE Gym", solid: true }, { t: "冥想③ Udara 声浴", solid: true }, { t: "千平空调攀岩", solid: false }],
-        cats: ["phase2", "run", "recovery"],
+        title: "跑团⑤ 周日跑 + 家门口冲浪/La Brisa 市集 + 攀岩② + Udara 声浴",
+        summary: "住 Dimora 距海滩仅 3 分钟！06:30 跑团⑤ → 上午家门口 Batu Bolong 约华人 1v1 冲浪（不冲浪者 10:00 慢逛 La Brisa 市集）→ 午后 5 人 Rock Island 抱石二刷 + Udara 量子声浴 + 日落席！",
+        tags: [{ t: "跑团⑤ 周日长跑", solid: true }, { t: "攀岩② & 家门口冲浪", solid: true }, { t: "距 La Brisa 3min", solid: false }],
+        cats: ["phase2", "run", "water", "recovery"],
         slots: [
-          { t: "07:30–12:00 上午", body: "<strong>07:30–09:30 打卡 RITE Gym（原 Wrong Gym）</strong>（Pererenan No.158，IDR 300k–450k）：体验极简暗黑建筑空间、专属臀腿房（Glute Room）与冰浴泳池 → 10:00 顺路 10min 逛 <strong>La Brisa Sunday Market</strong>（仅周日开放）。" },
-          { t: "12:30–17:30 午后", body: "12:30–14:30 同片区 Pererenan 千平全空调 <strong>Rock Island Climbing</strong>（抱石+顶绳+午餐）→ 15:30–17:30 Seseh <strong>Udara Bali 量子声音疗愈穹顶（冥想③ Quantum Sound Healing）</strong>。" },
-          { t: "周日弹性轻办公", body: "利用 Rock Island 咖啡办公区或声浴前后手机 30min 速扫。", work: true },
-          { t: "18:00+ 晚间", body: "提前订好 <strong>La Brisa Bali</strong> 海边落日席 + 晚餐。" }
+          { t: "06:30–12:30 上午", body: "爱跑者 <strong>06:30 打卡 TRNC / Rise 周日跑</strong> → 08:30 可在距 Dimora 仅 5min 的 <strong>Batu Bolong 约华人私教冲浪 1.5h</strong>（其余人自然醒），10:00 全员汇合逛<strong>距别墅 3 分钟</strong>的 <strong>La Brisa Sunday Market</strong>，随时回房放战利品。" },
+          { t: "13:00–17:30 午后", body: "13:00–15:00 骑 3 辆摩托（5–8min）赴全空调 <strong>Rock Island Climbing</strong> 5 人抱石团建（不爬者在稻田咖啡区喝冰拿铁拍美照；想再拉伸可直接进同街 Bend Bali）→ 15:30–17:30 Seseh <strong>Udara Bali 量子声浴穹顶（冥想③）</strong>。" },
+          { t: "周日弹性轻办公", body: "利用 Rock Island 稻田办公区或声浴前后手机 30min 速扫。", work: true },
+          { t: "18:00+ 晚间", body: "提前订好 <strong>5 人 La Brisa Bali 海边落日席</strong> + 晚餐，喝完 3 分钟躺回 Dimora。" }
         ],
-        planb: "RITE 健身房 + 空调岩馆 + 室内声浴穹顶全天 100% 免疫暴雨；La Brisa 遇雨切有顶木屋。"
+        laowu: "<strong>【区域③ 佩尼达岛 · 继续 11:00 睡饱出发，刷东线全 4 景 + 东岸直返！】</strong>因昨晚住东北部，老吴继续睡到自然醒 <strong>11:00 出发</strong>，40 min 直达东线山脊 → 11:45–14:45 从容拍完<strong>东线全 4 景</strong>：<strong>钻石海滩</strong>（崖顶栈道拍大片不下石梯）→ <strong>阿图海滩</strong> → <strong>悬崖树屋（Rumah Pohon）</strong>→ <strong>千岛观景台（Raja Lima）</strong>→ 14:45 <strong>仅 40–45 min 直抵东岸 Sampalan 码头</strong>（不折返西码头省 1h 烂路！）→ 乘 <strong>15:45 / 16:30 直达快艇</strong>返萨努尔 → <strong>18:15–18:30 精准汇合 5 人 La Brisa 日落晚宴！</strong>",
+        planb: "全空调岩馆 + 室内声浴穹顶 100% 免疫暴雨；La Brisa 遇雨切有顶再生木屋席。"
       },
       {
-        day: "D10", date: "12-21", weekday: "周一", phase: "phase2", pax: "4人",
+        day: "D10", date: "12-21", weekday: "周一", phase: "phase2", pax: "5人",
         invert: true, height: "h-lg", art: "terrace",
-        title: "周一错峰大环线 · 库塔中文 1v1 沙底冲浪 + 乌鲁瓦图火舞",
-        summary: "一条直线南下零绕路：07:00 先到库塔纯沙底上中文 1v1 新手冲浪（避开外礁划伤），洗漱后顺路南下悬崖俱乐部（周一省 40% 低消）与卡恰火舞。",
-        tags: [{ t: "库塔中文 1v1 冲浪", solid: true }, { t: "纯沙底新手安全", solid: false }, { t: "卡恰火舞", solid: false }],
-        cats: ["phase2", "water"],
+        title: "跑团⑥ Keen + 顺路竹棚③ Bambu 周一 09:30 HYROX 正课 + 乌鲁瓦图火舞",
+        summary: "零折返完美卡点！06:15 Keen 跑团收官 → 07:30 5 人 7 座专车直奔乌鲁瓦图 Bingin 精准打卡 Bambu Fitness Bali 周一 09:30 官方 HYROX 课 + 泳池冰浴（老吴姐妹先去 10min 外悬崖俱乐部躺平占座）→ 火舞 + Kala 收官宴！",
+        tags: [{ t: "竹棚③ Bambu 09:30 HYROX", solid: true }, { t: "跑团⑥ Keen 分速跑", solid: true }, { t: "乌鲁瓦图悬崖火舞", solid: false }],
+        cats: ["phase2", "run", "water"],
         slots: [
-          { t: "07:00–10:30 上午", body: "07:00 4 人包车正南 25min 直抵 <strong>库塔海滩（纯沙底无暗礁）</strong>，预约 <strong>Gabe Surf（普通话 1v1）/ Odysseys（中文客服）/ 27 Surf（Klook 中文口令含跟拍）</strong>上 2h 初学者 1v1 冲浪课，专人推板护颈腰。" },
-          { t: "11:15–15:30 午后", body: "库塔冲浪店淋浴换衣 → 继续顺路南下 40min 进 <strong>乌鲁瓦图悬崖俱乐部</strong>（松弛选 Single Fin；高奢无边池选 Ulu Cliffhouse［周一低消 IDR 1.5M］或 El Kabron；午食选 Mana Uluwatu；<em>健身狂彩蛋：顺路 10min 可换全竹构 Bambu Fitness</em>）。" },
+          { t: "06:15–11:15 上午", body: "早鸟 <strong>06:15 骑车 5min 打卡 Keen Cafe Run Club</strong>（<code>@keencafe_</code>）→ <strong>07:30 5 人 7 座专车</strong>直奔乌鲁瓦图 Bingin（~1h20m，零折返）→ <strong>09:10 前台签到（免预约）上 09:30–10:30 Bambu Fitness Bali 周一官方 HYROX 正课</strong>（Day Pass IDR 250k ≈ ¥113 + Bambu Oasis 泳池冰浴冲澡；老吴与姐妹可在 Oasis 泳池喝果昔或先去 10min 外悬崖占座）。<em>注：如更想先去库塔冲浪，可 07:45 先库塔冲浪 2h 再于 11:15 进 Bambu Open Gym / 课。</em>" },
+          { t: "11:30–15:30 午后", body: "全员 5 人汇合 <strong>乌鲁瓦图悬崖俱乐部</strong>（Ulu Cliffhouse［周一低消省 40%］/ Single Fin / El Kabron + Mana Uluwatu 午餐）吹海风拍大片。" },
           { t: "间隙轻办公 1.5h", body: "悬崖休息区或转场间隙完成周一 1.5h 远程工作同步。", work: true },
-          { t: "16:15–20:30 晚间", body: "16:15 抵 <strong>乌鲁瓦图情人崖神庙</strong>（收好眼镜防猴子！）→ 17:15 占座 → <strong>18:00–19:00 卡恰火舞</strong> → 10min 车程至 <strong>Kala Uluwatu</strong> 吃希腊明火海鲜与烤半鸡，避峰返坎古。" }
+          { t: "16:15–20:30 晚间", body: "16:15 <strong>乌鲁瓦图情人崖神庙</strong>（收眼镜防猴子！）→ <strong>18:00 卡恰火舞</strong> → <strong>Kala Uluwatu 5 人收官大餐</strong> → 返 Dimora 休整（次日 11:00 退房，全员打包好大箱）。" }
         ],
+        laowu: "<strong>【区域④ 情人崖南部半岛全景点 · 11:00 睡饱后发先至！】</strong>绝不逼老吴 07:30 跟车！老吴在 Dimora 睡到自然醒 <strong>11:00 单独约专车/GrabCar 南下乌鲁瓦图</strong> → 12:15 沿途顺扫南部全景点：<strong>神鹰广场（GWK）→ Melasti 绝美悬崖海滩公路 / 潘达瓦海滩 → Padang Padang / Single Fin</strong> → 14:00 进<strong>乌鲁瓦图悬崖无边泳池俱乐部</strong>（Ulu Cliffhouse / El Kabron）与大家 5 人汇合 → 16:15 全员 <strong>情人崖神庙</strong> + <strong>18:00 卡恰火舞</strong> + <strong>Kala 大餐</strong> → 当晚同乘 7 座大车回 Dimora！",
         planb: "提前 24h 看雷达，如周一晚预报大雨可与 D08/D09 对调；火舞小雨发雨衣照演，暴雨改南岸室内海景餐厅。"
       },
       {
-        day: "D11", date: "12-22", weekday: "周二", phase: "phase2", pax: "4人",
+        day: "D11", date: "12-22", weekday: "周二", phase: "phase2", pax: "5→3人",
         invert: false, height: "h-md", art: "arch",
-        title: "健身房⑥ Wanderlust + 厨艺课 + Bodyworks Spa → 错峰双送机（禁潜）",
-        summary: "精准错峰两拨航班零撞车！早起 Wanderlust 收官 6 馆 → 08:00 4 人厨艺收官大餐 → 12:30 带箱赴水明漾 Bodyworks Spa → 15:45 姐妹直赴 DPS 赶 19:40 8B969 → 你与吴 21:30 赴机场。",
-        tags: [{ t: "姐妹 16:00 赴机场", solid: true }, { t: "健身房⑥ Wanderlust", solid: true }, { t: "全天绝对禁潜", solid: false }],
+        title: "5 人完整收官 · 11:00 退 Dimora → 两波错峰送机（姐妹 15:45 / Erica/老吴/Y 20:15）",
+        summary: "Y同学 23:10 3U3986 与你 00:55 仅差 1h45m！全员 5 人完整同走 Wanderlust 6 馆收官 + 厨艺大餐 + 11:00 退房行李随 7 座车 + Bodyworks Spa → 15:45 先送姐妹 → 3 人水明漾日间房冲澡晚餐后 20:15 同车赴 DPS！",
+        tags: [{ t: "两波错峰送机", solid: true }, { t: "Erica/老吴/Y 20:15 同车", solid: true }, { t: "全天绝对禁潜", solid: false }],
         cats: ["phase2", "run", "recovery"],
         slots: [
-          { t: "06:30–11:45 上午", body: "<strong>06:30–07:45 冲刺 Wanderlust Fitness Village</strong>（距别墅 5–12 min）收齐 6 馆大满贯 → 回别墅冲澡衔接 <strong>08:00–11:45 4 人巴厘岛传统厨艺课</strong>（逛早市 + 现磨香料 + 亲手做 5–6 道大餐作为 <strong>4 人收官丰盛午餐</strong>）。" },
-          { t: "12:30–16:00 午后", body: "姐妹打包好行李随车带上，<strong>4 人 12:30 提前进水明漾 Bodyworks Spa 传奇宫殿</strong>（70–90min 深度巴厘岛按摩，南向顺路机场省 30min 堵车）→ <strong>15:45–16:00 专车送姐妹直赴 DPS 赶 19:40 8B969</strong>。" },
-          { t: "16:30–18:00 轻办公", body: "你与梦娇返别墅完成离岛前最后一轮远程交接，衔接次日广州落地与 12-25–30 开发。", work: true },
-          { t: "18:15–21:30 离岛", body: "<strong>你与梦娇 2 人赴 Hippie Fish 吃清烤鲜鱼收官晚餐</strong> → 19:45 回别墅从容冲澡打包（房订到 12-23 11:00）→ <strong>21:15–21:30 专车赴 DPS</strong> 赶 <strong>12-23 00:55 MU5030</strong>。" }
+          { t: "06:30–11:00 上午", body: "<strong>06:30–07:45 闪电刷 HYROX② Wanderlust 功能大仓收官</strong>（想睡懒觉的可睡到 07:45 直接汇合）→ <strong>08:00–10:45 5 人巴厘岛传统厨艺课</strong>（收官大餐）→ <strong>11:00 准时退房 Dimora</strong>，行李装上 7 座专车随行。" },
+          { t: "12:30–16:00 午后", body: "<strong>第 1 波送机</strong>：<strong>5 人 12:30 携箱进水明漾 Bodyworks Spa</strong> 传奇宫殿洗漱放松 → <strong>15:45–16:00 专车顺路送同行姐妹直赴 DPS 赶 19:40 8B969</strong>。" },
+          { t: "16:30–18:00 轻办公", body: "Erica + 老吴 + Y同学 <strong>3 人合订水明漾/机场旁日间回血房</strong>吹空调休整并完成离岛前工作交接。", work: true },
+          { t: "18:15–20:30 离岛", body: "<strong>第 2 波送机</strong>：<strong>3 人赴 Hippie Fish / 水明漾收官鲜鱼晚餐</strong> → 回日间房冲澡整箱 → <strong>20:00–20:15 3 人同车赴 DPS</strong>（Y同学赶 <strong>23:10 3U3986</strong> 成都天府 T1→T2 转 首都T2；Erica/老吴赶 <strong>00:55 MU5030</strong>）。" }
         ],
-        planb: "顶棚大仓训练 + 全室内厨艺与 Bodyworks 宫殿 Spa 收官，零天气风险；严守全员 0 水肺潜水。"
+        laowu: "<strong>跳过 06:30 Wanderlust 与 08:00 厨艺课！</strong>老吴一觉睡到 <strong>10:30 慢悠悠收箱 → 11:00 退房准点汇合全员 5 人</strong>装车（刚好顺手试吃大家刚出炉的厨艺大餐！）→ 12:30 <strong>Bodyworks Spa</strong> 传奇粉白宫殿 90 min 收官按摩 → 15:45 顺送姐妹 → 3 人水明漾日间房冲澡 + 鲜鱼晚餐 → 20:15 同车赴机场。",
+        planb: "顶棚大仓 + 全室内厨艺 + Bodyworks Spa + 3 人水明漾日间回血房，完美化解 11:00 退房至晚班起飞空档；全员 0 水肺潜水。"
       }
     ];
 
@@ -2442,29 +2954,29 @@
         title: "01 / 证件、电子凭证与金融支付", dark: true,
         items: [
           { id: "p01", bag: "carry", text: "护照原件", note: "有效期须晚于 2027-06-12、至少 2 页空白、绝对无破损水渍" },
-          { id: "p02", bag: "carry", text: "中国居民身份证", note: "北京/浦东/广州/深圳国内段及广深酒店必需" },
-          { id: "p03", bag: "carry", text: "PADI / SSI 潜水证（你 AOW · 亚楠姐妹 OW）", note: "实体卡或 App 离线截图（D8 图兰奔 USAT Liberty 沉船 2 潜）" },
+          { id: "p02", bag: "carry", text: "中国居民身份证", note: "国内中转航段及酒店入住必需" },
+          { id: "p03", bag: "carry", text: "PADI / SSI 潜水证（Erica + Y同学 2×AOW · 同行姐妹 2×OW）", note: "4 位持证潜伴带齐实体卡或 App 离线截图（D8 图兰奔 2×AOW + 2×OW 分组 2 潜）" },
           { id: "p04", bag: "carry", text: "Visa + Mastercard + 银联免境外取现借记卡", note: "支持 Tap 闪付；落地 BCA / Mandiri 银行网点内 ATM 取印尼盾" },
           { id: "p05", bag: "carry", text: "$200–300 全新无折痕美元（或 ¥1,000 人民币）", note: "巴厘岛换汇点拒收折痕旧版美钞；严禁路边小摊换汇" },
-          { id: "p06", bag: "carry", text: "常用银行 / 远程办公安全验证工具", note: "保障海外项目回款与发薪审批不断线" },
+          { id: "p06", bag: "carry", text: "海外网银与移动支付安全验证工具", note: "保障海外期间远程业务审批不断线" },
           { id: "p07", bag: "carry", text: "纸质备份 + 离线相册（5段英文机票、别墅单、入境3码、保单）", note: "护照首页与领保 12308 抄存钱包一份" }
         ]
       },
       {
-        title: "02 / 电子设备与轻办公/广深开发外设", dark: false,
+        title: "02 / 电子设备与轻办公外设", dark: false,
         items: [
           { id: "p08", bag: "carry", text: "欧标两圆孔（Type C / F）转换插头 ×2 + 100W 多口氮化镓", note: "巴厘岛 230V/50Hz 两圆孔，中国扁插全插不进" },
           { id: "p09", bag: "carry", red: true, text: "合规充电宝（清晰 3C 标识与 ≤100Wh 能量标注）", note: "严禁托运！南航/东航对无清晰标识充电宝拦截极严" },
           { id: "p10", bag: "carry", text: "MacBook + 电源 + 防泼水电脑内胆包 + 鼠标/扩展坞", note: "12 月坎古随时阵雨，外出办公包务必防泼水" },
           { id: "p11", bag: "carry", text: "iPhone + Apple Watch 磁吸充电线 + 降噪耳机", note: "记录睡眠/HRV/社交跑/HYROX，降噪兼顾红眼机与开会" },
-          { id: "p12", bag: "carry", text: "DingTalk A1 磁吸录音卡 + 专属充电线", note: "持续个人语音遥测沉淀不断档" },
-          { id: "p13", bag: "carry", text: "运动相机（GoPro/Insta360/Action + 浮力棒）或高密封防水袋", note: "用于 D8 图兰奔 4 人沉船大合照与 D10 库塔冲浪拍摄" }
+          { id: "p12", bag: "carry", text: "便携降噪录音设备与充电线", note: "旅行灵感与会议速记备用" },
+          { id: "p13", bag: "carry", text: "运动相机（GoPro/Insta360/Action + 浮力棒）或高密封防水袋", note: "用于 D8 图兰奔 5 人沉船大合照与 D10 库塔冲浪拍摄" }
         ]
       },
       {
         title: "03 / 全要素运动与水上专项装备", dark: false,
         items: [
-          { id: "p14", bag: "check", text: "透气路跑/HYROX 训练鞋 + 防滑徒步/轻越野鞋", note: "兼顾清晨社交跑、Reload HYROX 及 D4 梯田湿滑步道" },
+          { id: "p14", bag: "check", text: "HYROX/功能训练鞋 + 干净底室内舞鞋 + 防滑徒步鞋", note: "兼顾 Reload/Wanderlust HYROX、苍古舞室课程（Afro/现代舞可光脚）与 D4 梯田" },
           { id: "p15", bag: "check", text: "速干运动服、运动内衣与防磨运动袜（4–5 套）", note: "12 月湿度 85%+ 难一日晾干，带足替换" },
           { id: "p16", bag: "check", text: "电解质粉 / 泡腾片（15–20 条）+ 便携运动水杯", note: "清晨高湿爆汗与潜后补水救命" },
           { id: "p17", bag: "check", text: "跑步腰包 + 空顶防晒帽 + 防滑运动墨镜", note: "晨跑装手机零钱，防晒不闷热" },
@@ -2479,12 +2991,12 @@
       {
         title: "04 / 跨三季衣鞋 & 红眼护颈助眠包", dark: false,
         items: [
-          { id: "p24", bag: "carry", text: "极轻可压缩羽绒服 / 冲锋衣（穿去大兴）", note: "扛北京 0°C、广深降温与 12-31 落首都 T3，绝不存大兴！" },
+          { id: "p24", bag: "carry", text: "极轻可压缩羽绒服 / 冲锋衣（穿去大兴）", note: "应对冬日出发及返程跨城降温，落地机场不同切勿寄存始发机场" },
           { id: "p25", bag: "check", text: "巴厘岛夏装 4–5 套 + 悬崖俱乐部得体度假装 1–2 套", note: "El Kabron / Ulu Cliffhouse / La Brisa 打卡穿搭" },
           { id: "p26", bag: "check", text: "轻量折叠晴雨伞 + 便携雨衣 + 防滑凉拖", note: "12 月午后阵雨与海滩别墅高频必备" },
-          { id: "p27", bag: "check", text: "广深 8 天开发期衣物（薄长袖/休闲裤/商务装）", note: "嫌重建议出发前从北京顺丰直寄广深合作点" },
+          { id: "p27", bag: "check", text: "返程后跨城差旅衣物（薄长袖/休闲裤/通勤装）", note: "嫌重建议提前快递寄往下一站落脚点" },
           { id: "p28", bag: "carry", text: "1 套轻便夏装 + 内衣放随身登机包", note: "防去程白云 T2 1h35m 急转行李晚到一班" },
-          { id: "p29", bag: "carry", text: "记忆棉强支撑 U 型护颈枕 + 遮光眼罩 + 梯度压缩长袜", note: "应对两趟通宵红眼，护颈腰椎 防久坐水肿" },
+          { id: "p29", bag: "carry", text: "记忆棉强支撑 U 型护颈枕 + 遮光眼罩 + 梯度压缩长袜", note: "应对两趟通宵红眼，护颈腰椎防久坐水肿" },
           { id: "p30", bag: "carry", text: "机舱保湿包（牙刷/润唇膏/面霜小样/折叠拖鞋）", note: "液体单瓶 ≤100ml 装透明密封袋" }
         ]
       },
@@ -2496,7 +3008,7 @@
           { id: "p33", bag: "carry", text: "常规晕车/晕船药 + 普通布洛芬 / 对乙酰氨基酚", note: "备战图兰奔/乌鲁瓦图山路车程，兼顾运动与生理期" },
           { id: "p34", bag: "check", text: "防水创可贴 + 碘伏棉签 + 莫匹罗星软膏", note: "冲浪/攀岩/礁石小划伤下水防水防发炎" },
           { id: "p35", bag: "check", text: "含 DEET / 派卡瑞丁强效防蚊液 + 止痒膏", note: "12 月雨季防登革热（也可落地买当地 Soffell / Autan）" },
-          { id: "p36", bag: "check", text: "足量惯用卫生棉条 / 卫生巾 + 暖宝宝数片", note: "遇生理期撞水上项目应急，暖宝宝给冷机舱与广深" },
+          { id: "p36", bag: "check", text: "足量惯用卫生棉条 / 卫生巾 + 暖宝宝数片", note: "遇生理期撞水上项目应急，暖宝宝给冷机舱与返程降温" },
           { id: "p37", bag: "carry", text: "日抛隐形眼镜（多备 6 副）+ 人工泪液 + 备用框架眼镜", note: "下水只戴日抛；去情人崖摘眼镜收进拉链包防猴子抢" },
           { id: "p38", bag: "check", text: "护发素 / 发油 + 芦荟晒后修复 + 便携洗衣液", note: "天天泡海水极易头发打结；别墅也可叫便宜公斤洗衣" }
         ]
@@ -2505,44 +3017,44 @@
 
     const PREP_GROUPS = [
       {
-        title: "P0 本周内最高优（2026-11-23 — 11-28）", dark: true,
+        title: "P0 双别墅衔接与全员票证收口（12-03 — 12-04）", dark: true,
         items: [
-          { id: "t01", red: true, text: "私信房东 Balimmo 核定 12-18–22 4人床型（2+2）、第 4 人护照补登与加费", note: "订单 确认码见群内私发 目前仅登记 3 人；顺便约 12-12 09:30 寄包" },
-          { id: "t02", text: "核实亚楠姐妹（姐妹二人）翎亚 8B968/8B969 已出票及托运行李额，确认她俩 OW 上次下水时间与梦娇 D8 选项", note: "廉航常不含托运额须提前线上加购；12-18 07:20 接机与 12-22 15:45 送机同步定好" },
-          { id: "t03", text: "核验全员护照有效期（晚于 2027-06-12 无破损）与 AOW 证", note: "印尼边检严查护照品相" }
+          { id: "t01", red: true, text: "私信前房东 Balimmo 约 12-12 09:30 寄包；私信后房东 Dimora Bali 约 12-18 11:30 早寄包", note: "双别墅已锁：Villa Nanu 3 (12.12–18 · 确认码见群内私发 · 3人) → Dimora 3卧 (12.18–22 · 确认码见群内私发 · 5人)" },
+          { id: "t02", text: "核实Y同学 12-14 07:35 接机与 12-22 20:15 同车送机（3U3986 成都天府 T1→T2 急转 2h20m）；核实姐妹 8B968/8B969 托运行李额", note: "12-22 为两波送机（姐妹 15:45 / Erica/老吴/Y 3 人 20:15 同车）；3 人合订水明漾/机场旁日间回血房" },
+          { id: "t03", text: "核验全员 5 人护照有效期（晚于 2027-06-14 无破损）与 4 张潜水证（Erica+Y 2×AOW · 姐妹 2×OW）", note: "4 位持证潜伴下载 PADI/SSI 电子证离线截图；确认老吴走四大景区专线（D05–06 乌布罗威纳 + D08–09 佩尼达）" }
         ]
       },
       {
-        title: "P1 保障与金融前置（12-04 前）", dark: false,
+        title: "P1 5 人运动保险与金融前置（12-05 前）", dark: false,
         items: [
-          { id: "t04", red: true, text: "买单次境外运动险（覆盖 12-11 至 12-23）", note: "必含：AOW 30m 潜水 + 高压氧舱 + 冲浪/浮潜 + 室内攀岩 + 东南亚医疗转运" },
-          { id: "t05", text: "致电信用卡发卡行报备印尼出行防锁卡，复核境外刷卡额度与免货转费设置", note: "防海外刷卡被风控或自动分期" },
-          { id: "t06", text: "确认广深 8 天厚衣/重型配件是否提前从北京顺丰寄出", note: "轻装飞巴厘岛" }
+          { id: "t04", red: true, text: "确认其余 4 人买妥单次境外险（Erica已买妥！）", note: "Y同学/姐妹须含潜水+冲浪+攀岩；老吴零高危运动买东南亚高保额基础医疗+航延档即可（¥80–150）" },
+          { id: "t05", text: "致电信用卡发卡行报备印尼出行防锁卡，核对信用卡账单日与境外消费额度", note: "防海外刷卡被风控锁卡" },
+          { id: "t06", text: "确认后续差旅厚衣与重型配件提前快递寄出", note: "轻装飞巴厘岛" }
         ]
       },
       {
-        title: "P1 预约热门场次与必装 App（12-05 前）", dark: false,
+        title: "P1 锁 5 人 7 座专车、潜店与热门席位（12-05 前）", dark: false,
         items: [
-          { id: "t07", text: "下载绑卡：Grab、Gojek、WhatsApp、Reload Sanctuary App、Google Maps 离线图", note: "IG 关注 @bodyfactorybali、@flowerboy.studio、@riserunbali、@trnclub_" },
-          { id: "t08", text: "WhatsApp 预约 D8 图兰奔 4 人潜店专车团（3 人持证 Fun Dive［AOW+2×OW］+ 梦娇沉船浮潜或 1v1 DSD）", note: "备注 2 位 OW 控深 18m 内，必要时加 10min 浅水复训" },
-          { id: "t09", text: "锁定 D10 库塔中文 1v1 冲浪课（Gabe / Odysseys / 27 Surf）+ 热门晚餐（Shelter/Skool/Ji/La Brisa/Kala）与 Bodyworks/AMO Spa、Udara 声浴、厨艺课", note: "中文教练与热门海景餐位务必提前 1–2 周预约" }
+          { id: "t07", text: "下载绑卡：Grab / Gojek（叫 Grab Bike 与 6 座 XL）、WhatsApp、Reload App；联系 Balimmo 约 D1 2 辆摩托上门", note: "前期 3 人不包日常车（骑 2 辆摩托+步行，绝不押护照原件；核实摩托驾照与险种免责）；12-18 起 5 人换房/长途用 7 座 Innova" },
+          { id: "t08", text: "预约 D8 图兰奔潜店专车团（若老吴赴佩尼达，则订 4 位持证潜水员专团！）+ 锁老吴四大景区专车/船票", note: "图兰奔 4 人专团（2×AOW Erica+Y + 2×OW 姐妹）省费用且更宽敞；老吴同步网订 D08 13:00 萨努尔午班大船 + D09 东岸 Sampalan 15:45/16:30 直返快艇、D05–06 乌布罗威纳专车/酒店、D08 佩尼达东北部酒店与 D10 11:00 南下单程车" },
+          { id: "t09", text: "锁 5 人席位：D10 库塔中文冲浪 + D9 La Brisa 5 人日落席 + AMO/Bodyworks Spa + Udara 声浴 + 厨艺课", note: "热门海景 5 人桌与 5 位 Spa 技师务必提前 1 周锁定" }
         ]
       },
       {
-        title: "P0 退改红线、签证与抢课（12-07 — 12-08）", dark: true,
+        title: "P0 退改线复核、签证与抢课（12-07 — 12-08）", dark: true,
         items: [
-          { id: "t10", red: true, text: "12-07 15:00 前完成别墅 确认码见群内私发 免费退改窗口终审", note: "4 人入住无隐患后彻底锁单" },
-          { id: "t11", text: "12-07 在 Reload App 抢订 D3（12-14 周一 07:00）官方 HYROX 课，确认其余 5 家健身房 Day Pass", note: "Reload 提前 7 天抢位；Body Factory / Nirvana / Obsidian / RITE / Wanderlust 可现场买单日卡（前两家另+15%税服）" },
-          { id: "t12", text: "官网办 e-VOA（evisa.imigrasi.go.id）与 Love Bali 税（lovebali.baliprov.go.id）", note: "仅认 .go.id 官网，保存 PDF 与 QR 码" },
-          { id: "t13", text: "买 12 天印尼 Telkomsel eSIM，并开通国内主卡国际漫游短信", note: "关移动数据仅免费收国内网银/审批验证码" }
+          { id: "t10", red: true, text: "12-07 15:00 前复核 Villa Nanu 3 (6晚 确认码见群内私发) 改短退款与最终净额", note: "填入上方 5 人 AA 试算器完成精确房费对账" },
+          { id: "t11", text: "12-07 在 Reload App 抢 D3 HYROX；提前 3 天约舞蹈课（Momence/Rezerv）与 Topstretching / Bend Bali / DISTRIK. 拉伸课", note: "IG 提前关注 6 大跑团（@bodyfactorybali / @flowerboy.studio / @riserunbali / @trnclub_ / @keencafe_）看前一日集合点；拉伸与舞蹈热门课提前锁位" },
+          { id: "t12", text: "全员 5 人官网办 e-VOA（evisa.imigrasi.go.id）与 Love Bali 税（lovebali.baliprov.go.id）", note: "仅认 .go.id 官网，保存 PDF 与 QR 码" },
+          { id: "t13", text: "备齐印尼 Telkomsel eSIM / 10 天流量卡（含帮老吴与Y同学带卡），主卡开漫游短信", note: "关移动数据仅免费收国内网银/审批验证码" }
         ]
       },
       {
         title: "临行 72 小时收口与离家安全（12-09 — 12-11）", dark: false,
         items: [
-          { id: "t14", red: true, text: "起飞前 72h 内免费填报 All Indonesia 入境卡（allindonesia.imigrasi.go.id）", note: "存 QR 码；收爱彼迎 48h 钥匙盒密码并约 12-12 07:35 接机" },
-          { id: "t15", text: "工作交接：完成离京前阶段性工作交付，对齐每日 16:00–18:00 同步机制", note: "海外无缝维持轻办公" },
-          { id: "t16", text: "长途出行离家前检查：清冰箱垃圾、关严门窗水电、行程同步家人", note: "长途出行安全收尾" },
+          { id: "t14", red: true, text: "起飞前 72h 内免费填报 All Indonesia 入境卡（allindonesia.imigrasi.go.id）", note: "Erica/老吴 12-09 填、Y同学 12-11 填、姐妹 12-15 填；收 48h 钥匙盒密码" },
+          { id: "t15", text: "节前工作交接：完成重点项目阶段交付，对齐每日 16:00–18:00 远程同步机制", note: "海外无缝维持轻办公" },
+          { id: "t16", text: "离家远行前水电门窗与电器安全自检，并同步行程给家人", note: "出发前逐项确认安全离家" },
           { id: "t17", text: "12-11 晚打车去北京大兴 PKX（勿停车！），确认南航行李直挂 DPS", note: "白云 T2 转机 1h35m；12-31 ZH9111 落北京首都 T3" }
         ]
       }
@@ -2582,7 +3094,7 @@
           <div class="m-cover ${item.height}">
             ${coverSvg(item.art, item.invert)}
             <div class="m-cover-top">
-              <span class="m-phase-pill">${item.phase === "phase1" ? "PHASE 1 · 2人" : "PHASE 2 · 4人"}</span>
+              <span class="m-phase-pill">${item.phase === "phase1" ? `PHASE 1 · ${item.pax}` : `PHASE 2 · ${item.pax}`}</span>
               <span class="tabular">${item.weekday}</span>
             </div>
             <div class="m-cover-day">
@@ -2607,6 +3119,7 @@
                   <div class="m-slot-p">${s.body}</div>
                 </div>
               `).join("")}
+              ${item.laowu ? `<div class="m-laowu"><strong>老吴四大景区专线（11点后出发 · 零运动）：</strong>${item.laowu}</div>` : ""}
               <div class="m-rain"><strong>12 月雨季秒切 Plan B：</strong>${item.planb}</div>
             </div>
           </div>
@@ -2631,7 +3144,18 @@
       });
     });
 
-    document.getElementById("rainToggle").addEventListener("click", e => {
+    document.getElementById("laowuToggle").addEventListener("click", e => {
+      document.body.classList.toggle("laowu-mode");
+      e.target.classList.toggle("active");
+      if (document.body.classList.contains("laowu-mode") && !allExpanded) {
+        allExpanded = true;
+        document.getElementById("expandAllBtn").textContent = "全部收起详情";
+        document.getElementById("expandAllBtn").classList.add("active");
+        renderMasonry();
+      }
+    });
+
+        document.getElementById("rainToggle").addEventListener("click", e => {
       document.body.classList.toggle("rain-mode");
       e.target.classList.toggle("active");
       if (document.body.classList.contains("rain-mode") && !allExpanded) {
@@ -2649,37 +3173,67 @@
       renderMasonry();
     });
 
-    /* ---------- 4-PERSON AA CALCULATOR ---------- */
-    const calcIds = ["inVilla", "inExtraGuest", "inRate", "inDive", "inBoat", "inFood"];
+    /* ---------- 5-PERSON DUAL-VILLA + 3-SCOOTER AA CALCULATOR ---------- */
+    const calcIds = ["inVilla", "inDimora", "inRate", "inDive", "inBoat", "inMoto", "inFood"];
     const fmt = n => "¥" + Math.round(n).toLocaleString("zh-CN");
+    let villaSplitMode = "pax"; // "pax" | "room"
 
     function recalcBudget() {
-      const villa = parseFloat(document.getElementById("inVilla").value) || 0;
-      const extra = parseFloat(document.getElementById("inExtraGuest").value) || 0;
+      const nanu6 = parseFloat(document.getElementById("inVilla").value) || 0;
+      const dimora4 = parseFloat(document.getElementById("inDimora").value) || 0;
       const rate = (parseFloat(document.getElementById("inRate").value) || 45) / 10;
       const diveCny = (parseFloat(document.getElementById("inDive").value) || 240) * rate;
-      const wuSnorkelCny = (parseFloat(document.getElementById("inBoat").value) || 100) * rate;
+      const snorkelCny = (parseFloat(document.getElementById("inBoat").value) || 100) * rate;
+      const motoDayCny = (parseFloat(document.getElementById("inMoto").value) || 12) * rate;
       const foodDay = parseFloat(document.getElementById("inFood").value) || 230;
-      const perNight = (villa + extra) / 30;
+
+      // 别墅分摊：支持「按人夜」与「按房间（Couple 1房 / 老吴 1房 / 姐妹 1房）」一键切换
+      let nanuVec, nanuRule, dimoraVec, dimoraRule;
+      if (villaSplitMode === "room") {
+        // Villa Nanu 3 (2间×6晚)：老吴1间(1/2)；Erica+Y Couple 合1间(1/2 → 两人平摊各1/4)
+        nanuVec = [nanu6 * 0.25, nanu6 * 0.5, nanu6 * 0.25, 0, 0];
+        nanuRule = `按2间房均摊 (${fmt(nanu6 / 2)}/间 · Erica+YCouple合1间 / 老吴1间)`;
+        // Dimora (3间×4晚)：Erica+Y1间(各1/6)、老吴1间(1/3)、姐妹1间(各1/6)
+        dimoraVec = [dimora4 / 6, dimora4 / 3, dimora4 / 6, dimora4 / 6, dimora4 / 6];
+        dimoraRule = `按3间房均摊 (${fmt(dimora4 / 3)}/间 · Couple1间 / 老吴1间 / 姐妹1间)`;
+      } else {
+        const nanuPerNight = nanu6 / 16;   // 宋6 + 吴6 + 袁4 = 16 人夜
+        const dimoraPerPax = dimora4 / 5;  // 5 人各 4 晚 = 20 人夜
+        nanuVec = [nanuPerNight * 6, nanuPerNight * 6, nanuPerNight * 4, 0, 0];
+        nanuRule = `16人夜均摊 (${fmt(nanuPerNight)}/晚 · Erica6/老吴6/Y4)`;
+        dimoraVec = [dimoraPerPax, dimoraPerPax, dimoraPerPax, dimoraPerPax, dimoraPerPax];
+        dimoraRule = `5人各住4晚均摊 (${fmt(dimoraPerPax)}/人 · 确认码见群内私发)`;
+      }
+
+      // 3 辆摩托严格按组计费：
+      // ① Erica + Y同学（Couple 1 辆 · 10天）：两人合担整 1 辆（对半分各 5 车天，Couple 合并正好 = 10 车天整辆）
+      // ② 老吴（单人 1 辆 · 10天）：老吴独担 10 车天整辆
+      // ③ 姐妹A + 姐妹B（姐妹 1 辆 · 后 4 天 12.18–22）：姐妹平摊各 2 车天（合担 4 车天整辆）
+      const motoCoupleHalf = motoDayCny * 10 / 2;
+      const motoWu = motoDayCny * 10;
+      const motoSisterHalf = motoDayCny * 4 / 2;
 
       const rows = [
-        { name: "坎古别墅住宿分摊", rule: `30 人夜均摊 (${fmt(perNight)}/晚 · 宋/吴11晚 · 姐妹4晚)`, v: [perNight * 11, perNight * 11, perNight * 4, perNight * 4] },
-        { name: "D8 图兰奔沉船 2 潜（持证 3 人）", rule: "你 (AOW) + 亚楠姐妹 (2×OW) 实付", v: [diveCny, 0, diveCny, diveCny] },
-        { name: "D8 图兰奔沉船浅滩浮潜 / DSD", rule: "梦娇无证同点体验实付", v: [0, wuSnorkelCny, 0, 0] },
-        { name: "6 大健身房 Day Pass + 攀岩 / 冲浪 / 声浴 / 厨艺", rule: "前期全刷 6 馆约 ¥1,450 + 活动；后期按参与估算", v: [2650, 2650, 1600, 1600] },
-        { name: "梯田水净化 + 康复拉伸 & Spa", rule: "前期包车 + 各自理疗按摩", v: [1100, 1100, 480, 480] },
-        { name: "餐饮、咖啡与日落俱乐部", rule: `日均 ${fmt(foodDay)} × 在岛天数 + 俱乐部`, v: [foodDay * 11 + 450, foodDay * 11 + 450, foodDay * 5 + 450, foodDay * 5 + 450] },
-        { name: "签证税费、专项险与当地包车", rule: "e-VOA + Love Bali + 运动险 + 车", v: [1080, 1080, 760, 760] }
+        { name: "前6晚 Villa Nanu 3 (12.12–18)", rule: nanuRule, v: nanuVec },
+        { name: "后4晚 Dimora 3卧 (12.18–22)", rule: dimoraRule, v: dimoraVec },
+        { name: "摩托租油 / 老吴专车切换提示", rule: `Couple 1辆×10天(${fmt(motoDayCny * 10)}) · 老吴若走四大景区专线免租10天摩托(立省${fmt(motoWu)}改包车+Grab) · 姐妹 1辆×4天(${fmt(motoDayCny * 4)})`, v: [motoCoupleHalf, motoWu, motoCoupleHalf, motoSisterHalf, motoSisterHalf] },
+        { name: "D8 图兰奔沉船 2 潜（持证 4 人）", rule: "Erica+Y (2×AOW) + 同行姐妹 (2×OW) 实付", v: [diveCny, 0, diveCny, diveCny, diveCny] },
+        { name: "D8 沉船浅滩浮潜 / 1v1 DSD（1 人）", rule: "老吴同点 1v1 体验实付", v: [0, snorkelCny, 0, 0, 0] },
+        { name: "竹棚 HYROX/CrossFit · 舞蹈 · 攀岩 · 冲浪 · 厨艺", rule: "Reload + BYND + Bali Beach + Bambu + Wanderlust + 舞蹈/攀岩/冲浪/声浴/厨艺", v: [2550, 2050, 2350, 1550, 1550] },
+        { name: "5 场专业拉伸课 & 3 馆 Spa", rule: "Topstretching 空中 / DISTRIK. / Bend / Kalapa + 3 馆 Spa", v: [1080, 1080, 820, 620, 620] },
+        { name: "餐饮、咖啡与日落俱乐部", rule: `日均 ${fmt(foodDay)} × 在岛天数 + 俱乐部`, v: [foodDay * 11 + 450, foodDay * 11 + 450, foodDay * 9 + 450, foodDay * 5 + 450, foodDay * 5 + 450] },
+        { name: "签证税费、运动险、接送机与日间房", rule: "e-VOA + Love Bali + 险 + 接机/7座车 + 12-22 3人日间房", v: [1180, 1180, 1080, 740, 740] }
       ];
 
-      const totals = [0, 0, 0, 0];
+      const totals = [0, 0, 0, 0, 0];
       rows.forEach(r => r.v.forEach((x, i) => totals[i] += x));
 
       const people = [
-        { name: "Erica", days: "12.12–12.22 · 11晚", sub: "6馆健身 · D8沉船2潜", alt: false },
-        { name: "梦娇", days: "12.12–12.22 · 11晚", sub: "6馆健身 · D8浅滩浮潜/DSD", alt: false },
-        { name: "亚楠", days: "12.18–12.22 · 4晚 (8B968/969)", sub: "OW沉船潜·攀岩·冲浪·厨艺", alt: true },
-        { name: "姐姐", days: "12.18–12.22 · 4晚 (8B968/969)", sub: "OW沉船潜·攀岩·冲浪·厨艺", alt: true }
+        { name: "Erica", days: "12.12–22 · 10晚", sub: "HYROX·舞·岩·浪·拉伸·AOW", alt: false },
+        { name: "老吴", days: "12.12–22 · 10晚", sub: "单人1摩托 · 拉伸·Spa·DSD", alt: false },
+        { name: "Y同学", days: "12.14–22 · 8晚", sub: "HYROX·舞·岩·浪·拉伸·AOW", alt: true },
+        { name: "姐妹A", days: "12.18–22 · 4晚", sub: "海滩·岩·浪·OW潜", alt: true },
+        { name: "姐妹B", days: "12.18–22 · 4晚", sub: "海滩·岩·浪·OW潜", alt: true }
       ];
 
       document.getElementById("paxCards").innerHTML = people.map((p, i) => `
@@ -2691,6 +3245,33 @@
         </div>
       `).join("");
 
+      const gCouple = totals[0] + totals[2];
+      const gWu = totals[1];
+      const gSisters = totals[3] + totals[4];
+      document.getElementById("groupSummaryBar").innerHTML = `
+        <div class="group-sum-card">
+          <div>
+            <div class="gs-label">组 1 · Erica + Y同学（Couple）</div>
+            <div class="gs-sub">合骑 1 辆摩托 (10天) · 2×AOW</div>
+          </div>
+          <div class="gs-val">${fmt(gCouple)}</div>
+        </div>
+        <div class="group-sum-card">
+          <div>
+            <div class="gs-label">组 2 · 老吴（老吴）</div>
+            <div class="gs-sub">单骑 1 辆摩托 (10天) · 独立 1 卧</div>
+          </div>
+          <div class="gs-val">${fmt(gWu)}</div>
+        </div>
+        <div class="group-sum-card">
+          <div>
+            <div class="gs-label">组 3 · 姐妹A + 姐妹B（姐妹）</div>
+            <div class="gs-sub">合骑 1 辆摩托 (后4天) · 2×OW</div>
+          </div>
+          <div class="gs-val">${fmt(gSisters)}</div>
+        </div>
+      `;
+
       document.getElementById("budgetTbody").innerHTML = rows.map(r => `
         <tr>
           <td style="color:#FFFFFF;font-weight:600;border-bottom-color:rgba(255,255,255,0.1);">${r.name}</td>
@@ -2699,18 +3280,28 @@
           <td class="tabular" style="color:#F5F5F7;border-bottom-color:rgba(255,255,255,0.1);">${fmt(r.v[1])}</td>
           <td class="tabular" style="color:#F5F5F7;border-bottom-color:rgba(255,255,255,0.1);">${fmt(r.v[2])}</td>
           <td class="tabular" style="color:#F5F5F7;border-bottom-color:rgba(255,255,255,0.1);">${fmt(r.v[3])}</td>
+          <td class="tabular" style="color:#F5F5F7;border-bottom-color:rgba(255,255,255,0.1);">${fmt(r.v[4])}</td>
         </tr>
       `).join("") + `
         <tr>
-          <td colspan="2" style="color:#FFFFFF;font-weight:700;padding-top:14px;">在岛预计总计（含别墅分摊，不含机票）</td>
+          <td colspan="2" style="color:#FFFFFF;font-weight:700;padding-top:14px;">在岛预计总计（含双别墅与 3 辆摩托分摊，不含机票）</td>
           <td class="tabular" style="color:#FFFFFF;font-weight:700;padding-top:14px;">${fmt(totals[0])}</td>
           <td class="tabular" style="color:#FFFFFF;font-weight:700;padding-top:14px;">${fmt(totals[1])}</td>
           <td class="tabular" style="color:#FFFFFF;font-weight:700;padding-top:14px;">${fmt(totals[2])}</td>
           <td class="tabular" style="color:#FFFFFF;font-weight:700;padding-top:14px;">${fmt(totals[3])}</td>
+          <td class="tabular" style="color:#FFFFFF;font-weight:700;padding-top:14px;">${fmt(totals[4])}</td>
         </tr>
       `;
     }
     calcIds.forEach(id => document.getElementById(id).addEventListener("input", recalcBudget));
+    document.querySelectorAll("#villaSplitToggle .split-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#villaSplitToggle .split-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        villaSplitMode = btn.dataset.vmode;
+        recalcBudget();
+      });
+    });
 
     /* ---------- PERSISTENT MASONRY PACKING & PREP HUB ---------- */
     const STORE_KEY = "bali_2026_12_master_hub_v2";
@@ -2840,7 +3431,7 @@
       renderHub();
     });
 
-    const DINING_PHOTOS = {"motion": {"env": "./images/motion_env.jpg", "dish": "./images/motion_dish.jpg"}, "baked": {"env": "./images/baked_env.jpg", "dish": "./images/baked_dish.jpg"}, "crate": {"env": "./images/crate_env.jpg", "dish": "./images/crate_dish.jpg"}, "santanera": {"env": "./images/santanera_env.jpg", "dish": "./images/santanera_dish.jpg"}, "reload": {"env": "./images/reload_env.jpg", "dish": "./images/reload_dish.jpg"}, "shelter": {"env": "./images/shelter_env.jpg", "dish": "./images/shelter_dish.jpg"}, "gong": {"env": "./images/gong_env.jpg", "dish": "./images/gong_dish.jpg"}, "shadyshack": {"env": "./images/shadyshack_env.jpg", "dish": "./images/shadyshack_dish.jpg"}, "luma": {"env": "./images/luma_env.jpg", "dish": "./images/luma_dish.jpg"}, "skool": {"env": "./images/skool_env.jpg", "dish": "./images/skool_dish.jpg"}, "ji": {"env": "./images/ji_env.jpg", "dish": "./images/ji_dish.jpg"}, "labrisa": {"env": "./images/labrisa_env.jpg", "dish": "./images/labrisa_dish.jpg"}, "kala": {"env": "./images/kala_env.jpg", "dish": "./images/kala_dish.jpg"}, "hippiefish": {"env": "./images/hippiefish_env.jpg", "dish": "./images/hippiefish_dish.jpg"}};
+    const DINING_PHOTOS = {"motion": {"env": "images/bali_001_df8d1a40fa09.jpg", "dish": "images/bali_002_3b428d1b901b.jpg"}, "baked": {"env": "images/bali_003_c65c91a0b256.jpg", "dish": "images/bali_004_3ebc717fe6ee.jpg"}, "crate": {"env": "images/bali_005_c529136396dd.jpg", "dish": "images/bali_006_40318dd5d552.jpg"}, "santanera": {"env": "images/bali_007_b9e8a000a9f0.jpg", "dish": "images/bali_008_99a2781feb9a.jpg"}, "reload": {"env": "images/bali_009_6908ac461b3e.jpg", "dish": "images/bali_010_b4c28d03c69d.jpg"}, "shelter": {"env": "images/bali_011_dc8a85979ad9.jpg", "dish": "images/bali_012_3edad4ba643d.jpg"}, "gong": {"env": "images/bali_013_4a89815fd0a9.jpg", "dish": "images/bali_014_c29521cd30e6.jpg"}, "shadyshack": {"env": "images/bali_015_e2313e669baa.jpg", "dish": "images/bali_016_011dbb85ed32.jpg"}, "luma": {"env": "images/bali_017_5672190044c6.jpg", "dish": "images/bali_018_9c1f2f9858b1.jpg"}, "skool": {"env": "images/bali_019_7f6e8894029b.jpg", "dish": "images/bali_020_c884db548f2f.jpg"}, "ji": {"env": "images/bali_021_3ff2ad49fb27.jpg", "dish": "images/bali_022_57a44b3885c5.jpg"}, "labrisa": {"env": "images/bali_023_438e270525f0.jpg", "dish": "images/bali_024_382ec7255e35.jpg"}, "kala": {"env": "images/bali_025_3258a9b488e2.jpg", "dish": "images/bali_026_93757fbf1540.jpg"}, "hippiefish": {"env": "images/bali_027_675293f988d4.jpg", "dish": "images/bali_028_798bfd7dabb5.jpg"}};
 
     const DINING = [
       {
@@ -2875,7 +3466,7 @@
           "<strong>The Power Ranger</strong>：专为减脂设计的纯鸡蛋白炒蛋 + 蘑菇小番茄配无麸质吐司。",
           "<strong>Good Root Bowl</strong>：天贝 + 藜麦 + 牛油果 + 蒜香绿叶 + 鹰嘴豆泥，慢碳顶饱。"
         ],
-        tip: "D02 跑完 Body Factory 社区晨跑后吃这一顿，蛋白和膳食纤维直接拉满。"
+        tip: "D02 做完 Topstretching 空中吊床拉伸与冰浴桑拿后吃这一顿，蛋白和膳食纤维直接拉满。"
       },
       {
         id: "santanera", day: "D02 · 晚餐", name: "Santanera", area: "Canggu 核心",
@@ -2997,14 +3588,14 @@
         tags: [{ t: "本土低脂收官", solid: true }, { t: "海景现烤鲜鱼", solid: false }],
         dishes: [
           "<strong>上午厨艺课（提前备注 No Beef/Lamb）</strong>：亲手做 <strong>Pepes Ikan</strong>（香蕉叶蒸鱼）+ <strong>Sate Lilit 鱼/鸡沙爹</strong> + <strong>Gado-Gado</strong>（酱减半）。",
-          "<strong>18:15 宋/吴 2 人收官 Hippie Fish</strong>：姐妹已赴机场赶 19:40 8B969，你与梦娇冰台现称当日鲜鱼清烤 + <strong>Yellowfin Tuna Crudo</strong>。"
+          "<strong>18:15 Erica/老吴 2 人收官 Hippie Fish</strong>：姐妹已赴机场赶 19:40 8B969，你与老吴冰台现称当日鲜鱼清烤 + <strong>Yellowfin Tuna Crudo</strong>。"
         ],
         tip: "收官早晚餐吃清烤鲜鱼 7 分饱，防 12-23 00:55 红眼机胃胀反酸。"
       }
     ];
 
     /* ---------- VILLA NANU 3 REAL PHOTO DATA & GALLERY ---------- */
-    const VILLA_PHOTOS = [{"id": "villa_pool", "label": "私人泳池中庭", "cap": "狭长蓝绿私人泳池配鸡蛋花树冠、热带绿植墙与黑钢框落地玻璃门", "src": "./images/villa_pool.jpg"}, {"id": "villa_living", "label": "下沉式微水泥客厅", "cap": "封闭空调工业风微水泥弧形下沉卡座沙发 + 拱形壁龛 + 智能电视，雨季防蚊不闷热", "src": "./images/villa_living.jpg"}, {"id": "villa_kitchen", "label": "4人餐桌与开放厨房", "cap": "整块大原木 4 人长餐桌 + 双门冰箱/炉灶/微波炉/花砖厨台，极适合 16:00–18:00 居家轻办公", "src": "./images/villa_kitchen.jpg"}, {"id": "villa_bedroom", "label": "大床套房卧室", "cap": "2 间独立空调大双人床卧室（配吊扇、黑钢落地门直通绿植院落），物理床位可舒适住 2+2 四人", "src": "./images/villa_bedroom.jpg"}, {"id": "villa_bath", "label": "天窗石墙雨淋卫浴", "cap": "天然米色石砖墙 + 顶部玻璃采光天窗 + 黑色极简雨淋大花洒，冲浪潜水回屋冲洗超舒爽", "src": "./images/villa_bath.jpg"}, {"id": "villa_gate", "label": "门头与静谧巷道", "cap": "坎古 Tibubeneng 静谧巷 No.12 独立入户静巷 独立雕花木门与平整铺砖静巷，彻底隔绝夜店噪音", "src": "./images/villa_gate.jpg"}];
+    const VILLA_PHOTOS = [{"id": "villa_pool", "label": "私人泳池中庭", "cap": "狭长蓝绿私人泳池配鸡蛋花树冠、热带绿植墙与黑钢框落地玻璃门", "src": "images/bali_029_08b8cacf0da1.jpg"}, {"id": "villa_living", "label": "下沉式微水泥客厅", "cap": "封闭空调工业风微水泥弧形下沉卡座沙发 + 拱形壁龛 + 智能电视，雨季防蚊不闷热", "src": "images/bali_030_2be75b08ffd7.jpg"}, {"id": "villa_kitchen", "label": "4人餐桌与开放厨房", "cap": "整块大原木 4 人长餐桌 + 双门冰箱/炉灶/微波炉/花砖厨台，极适合 16:00–18:00 居家轻办公", "src": "images/bali_031_fbbf3db09e67.jpg"}, {"id": "villa_bedroom", "label": "大床套房卧室", "cap": "2 间独立空调大双人床卧室（配吊扇、黑钢落地门直通绿植院落），物理床位可舒适住 2+2 四人", "src": "images/bali_032_99f59fc37c87.jpg"}, {"id": "villa_bath", "label": "天窗石墙雨淋卫浴", "cap": "天然米色石砖墙 + 顶部玻璃采光天窗 + 黑色极简雨淋大花洒，冲浪潜水回屋冲洗超舒爽", "src": "images/bali_033_091947ef23fc.jpg"}, {"id": "villa_gate", "label": "门头与静谧巷道", "cap": "Tibubeneng 静巷 独栋院落 独立雕花木门与平整铺砖静巷，彻底隔绝夜店噪音", "src": "images/bali_034_3ed0adfb72f7.jpg"}];
 
     function renderVillaGallery() {
       const g = document.getElementById("villaGalleryRoot");
@@ -3015,7 +3606,7 @@
         <div class="villa-col-left">
           ${leftPhotos.map((p, idx) => `
             <button class="v-photo" type="button" data-vidx="${idx}" title="点击放大查看：${p.label}">
-              <img src="${p.src}" alt="坎古大本营别墅 ${p.label}" />
+              <img src="${p.src}" alt="Villa Nanu 3 ${p.label}" />
               <span class="v-photo-tag">${p.label}</span>
             </button>
           `).join("")}
@@ -3023,7 +3614,7 @@
         <div class="villa-col-right">
           ${rightPhotos.map((p, idx) => `
             <button class="v-photo" type="button" data-vidx="${idx + 2}" title="点击放大查看：${p.label}">
-              <img src="${p.src}" alt="坎古大本营别墅 ${p.label}" />
+              <img src="${p.src}" alt="Villa Nanu 3 ${p.label}" />
               <span class="v-photo-tag">${p.label}</span>
             </button>
           `).join("")}
@@ -3034,87 +3625,157 @@
       });
     }
 
+    /* ---------- VILLA 02: DIMORA 3BR ECHO BEACH REAL PHOTO DATA & GALLERY ---------- */
+    const VILLA2_PHOTOS = [{"id": "dimora_pool", "label": "弧形私人泳池中庭", "cap": "地中海奶白弧形庭院 + 异形蓝绿私人泳池、热带仙人掌拱形壁龛、茅草檐口与雕花木门", "src": "images/bali_035_4dca93573239.jpg"}, {"id": "dimora_living", "label": "弧窗全封闭空调客厅", "cap": "通透弧形黑钢落地窗 + 嵌入式微水泥大转角沙发与原木茶几，全封闭空调隔绝雨季闷热蚊虫", "src": "images/bali_036_718b8732394e.jpg"}, {"id": "dimora_dining", "label": "6人原木长桌与开放厨房", "cap": "整块实木长餐桌配藤编吊灯、双门大冰箱与独立岛台，轻松容纳 5 人聚餐与傍晚轻办公", "src": "images/bali_037_f7eabea9b2af.jpg"}, {"id": "dimora_master", "label": "池畔拱门玻璃主卧", "cap": "标志性黑钢弧形多格玻璃门推门即泳池，配吊扇、拱形全身镜与 3 间全独立卫浴套房", "src": "images/bali_038_920645c81906.jpg"}, {"id": "dimora_terrace", "label": "二层茅草日落露台", "cap": "二楼 Alang-Alang 茅草遮阳露台配双人实木躺椅与弧形卡座，冲浪/训练归来吹风晒背绝佳", "src": "images/bali_039_4abd9bd51179.jpg"}, {"id": "dimora_night", "label": "暮色拱门泳池夜景", "cap": "入夜后仙人掌拱形壁龛与泳池水下暖灯亮起，Jl. Pantai Batu Mejan 静巷 3 分钟即达回声海滩", "src": "images/bali_040_a3a54c940f7a.jpg"}];
+
+    function renderVilla2Gallery() {
+      const g = document.getElementById("villa2GalleryRoot");
+      if (!g) return;
+      const leftPhotos = VILLA2_PHOTOS.slice(0, 2);
+      const rightPhotos = VILLA2_PHOTOS.slice(2, 6);
+      g.innerHTML = `
+        <div class="villa-col-left">
+          ${leftPhotos.map((p, idx) => `
+            <button class="v-photo" type="button" data-v2idx="${idx}" title="点击放大查看：${p.label}">
+              <img src="${p.src}" alt="Dimora 三卧室泳池别墅 ${p.label}" loading="lazy" />
+              <span class="v-photo-tag">${p.label}</span>
+            </button>
+          `).join("")}
+        </div>
+        <div class="villa-col-right">
+          ${rightPhotos.map((p, idx) => `
+            <button class="v-photo" type="button" data-v2idx="${idx + 2}" title="点击放大查看：${p.label}">
+              <img src="${p.src}" alt="Dimora 三卧室泳池别墅 ${p.label}" loading="lazy" />
+              <span class="v-photo-tag">${p.label}</span>
+            </button>
+          `).join("")}
+        </div>
+      `;
+      g.querySelectorAll(".v-photo").forEach(btn => {
+        btn.addEventListener("click", () => openVilla2Lightbox(parseInt(btn.dataset.v2idx, 10)));
+      });
+    }
+
 
     /* ---------- BALI 6 FAMOUS GYMS GRAND SLAM DATA & GALLERY ---------- */
-    const GYM_PHOTOS = {"bodyfactory": "./images/gym_bodyfactory.jpg", "reload": "./images/gym_reload.jpg", "nirvana": "./images/gym_nirvana.jpg", "obsidian": "./images/gym_obsidian.jpg", "rite": "./images/gym_rite.jpg", "wanderlust": "./images/gym_wanderlust.jpg"};
+    const GYM_PHOTOS = {"reload": "images/bali_041_f6e8460f23d9.jpg", "dance": "images/bali_042_527e0afcdaf6.jpg", "nirvana": "images/bali_043_00cb52879989.jpg", "rockisland": "images/bali_044_fd4b2e8ee33f.jpg", "surf": "images/bali_045_9c4ba0089cb4.jpg", "wanderlust": "images/bali_046_69d0e781fe51.jpg", "bynd": "images/bali_047_e5357e4d8387.jpg", "balibeach": "images/bali_048_5efb1334cc16.jpg", "bambu": "images/bali_049_587fce2bcd32.jpg"};
     const GYMS = [
       {
-        id: "bodyfactory", day: "D02 · 12-13 (日)", load: "负荷：中高", invert: true,
-        style: "全能社交顶流", name: "Body Factory Bali",
-        addr: "Jl. Nelayan No.27 · 距别墅 10–15 min",
-        price: "金卡含恢复 IDR 540k++ (≈¥280)",
-        cap: "Body Factory Bali 标志性原木几何吊灯力量区与深蹲架大厅（官网实拍）",
-        tags: [{ t: "周日跑团无缝接馆", solid: true }, { t: "泳池冰浴桑拿", solid: false }],
-        highlights: [
-          "<strong>当日排法</strong>：07:00 参加它家周日社区跑 → 买 Gold Day Pass 进馆练上肢/核心 + 户外功能架 + 恢复区社交。",
-          "<strong>不可替代</strong>：巴厘岛最老牌顶流颜值社群俱乐部，空调铁馆、50+ 团课与泳池冰浴桑拿一站闭环。"
-        ],
-        url: "https://bodyfactorybali.com", urlLabel: "bodyfactorybali.com ↗"
-      },
-      {
-        id: "reload", day: "D03 · 12-14 (一)", load: "负荷：高爆发", invert: false,
-        style: "HYROX 官方殿堂", name: "Reload Sanctuary",
-        addr: "Jl. Padang Linjong No.8 · 距别墅 10–15 min",
-        price: "早鸟 IDR 449k / 全日 549k–600k (≈¥260)",
+        id: "reload", day: "D03 · 12-14 (一) 07:00", load: "HYROX 核心 ①", invert: true,
+        style: "HYROX 官方认证殿堂", name: "Reload Sanctuary",
+        addr: "Jl. Padang Linjong No.8 · 距 Nanu 3 仅 5–8 min",
+        price: "早鸟 IDR 449k / 全日 549k–600k (≈¥250)",
         cap: "Reload Sanctuary 标志性木格栅立面与绿松石泳池恢复区（官网实拍）",
-        tags: [{ t: "HYROX 官方认证", solid: true }, { t: "提前7天App抢位", solid: false }],
+        tags: [{ t: "HYROX 官方赛级场", solid: true }, { t: "提前7天App抢位", solid: false }],
         highlights: [
-          "<strong>当日排法</strong>：周一 07:00 官方 HYROX 团课首战 → 蒸汽房/桑拿/冰浴冷热交替 + Reload Kitchen 补蛋白。",
-          "<strong>不可替代</strong>：专业 HYROX 赛级草坪推雪橇、滑雪机与高配恢复建筑空间，12-07 准点在 App 抢位。"
+          "<strong>当日排法</strong>：周一 07:00 官方 HYROX 团课开场 → 蒸汽房/桑拿/冰浴冷热交替 + Reload Kitchen 高蛋白餐。",
+          "<strong>不可替代</strong>：纯正功能体能草坪推雪橇、滑雪机与高配建筑美学恢复区。"
         ],
         url: "https://reloadsanctuary.com", urlLabel: "reloadsanctuary.com ↗"
       },
       {
-        id: "nirvana", day: "D06 · 12-17 (四)", load: "负荷：低·全日恢复", invert: true,
-        style: "体操灵活性/生物黑客", name: "Nirvana Life",
-        addr: "Jl. Pantai Berawa No.8 · 距别墅 8–15 min",
+        id: "bynd", day: "D05 · 12-16 (三) 09:00", load: "全竹穹顶 HYROX", invert: false,
+        style: "苍古稻田巨型全竹露天穹顶", name: "BYND Fitness Club",
+        addr: "Jl. Pipitan Sari No.18 · 距 Nanu 3 8min / 距 Dimora 3–5min",
+        price: "单课 IDR 250k (≈¥113) / 全日含泳池恢复 320k–400k",
+        cap: "BYND Fitness Club 稻田畔巨型全竹编露天穹顶与 CrossFit/HYROX 功能吊环架（官网实拍）",
+        tags: [{ t: "全竹露天穹顶", solid: true }, { t: "Hyrox Sweat & BYND FIT", solid: false }],
+        highlights: [
+          "<strong>距别墅超近</strong>：距前 6 晚 Villa Nanu 3 直线仅 2.66km（骑车 8min），距后 4 晚 Dimora 仅 0.97km（3–5min）！",
+          "<strong>必刷课程</strong>：直接上 <strong>Hyrox Sweat / Hyrox Strength</strong> 或 CrossFit 风格 <strong>BYND FIT</strong> 课，练完跳进 25m 稻田泳池 + 镁盐冷浴 &amp; 红外桑拿。"
+        ],
+        url: "https://byndfit.co", urlLabel: "byndfit.co ↗"
+      },
+      {
+        id: "balibeach", day: "D07 · 12-18 (五) 08:30", load: "沙滩原始 CrossFit", invert: true,
+        style: "Berawa 海边原始竹木滑轮风", name: "Bali Beach Gym",
+        addr: "Seashore Park, Jl. Pantai Berawa · 距两别墅 10–14 min",
+        price: "行前 1 周核实当月 Drop-in 单次课价（4周早鸟 Rp 1.15M）",
+        cap: "Bali Beach Gym 热带海滩原木麻绳负重架与碧海蓝天露天训练区（官网实拍）",
+        tags: [{ t: "竹木滑轮 · 沙地训练", solid: true }, { t: "CrossFit & 冲浪柔韧", solid: false }],
+        highlights: [
+          "<strong>距别墅很近</strong>：就在 Berawa 海滩 Seashore Park（距 Nanu 3 约 3.95km / 距 Dimora 仅 1.56km），骑车 10 分钟即达。",
+          "<strong>必刷亮点</strong>：原木架、麻绳沙袋、杠铃雪橇划船机 + 露天 CrossFit / Surf Mobility 团课与冰浴桑拿（行前 IG/WA 确认 12 月单次课表）。"
+        ],
+        url: "https://www.balibeachgym.com", urlLabel: "balibeachgym.com ↗"
+      },
+      {
+        id: "bambu", day: "D10 · 12-21 (一) 09:30", load: "乌鲁瓦图顺路 HYROX", invert: false,
+        style: "Bingin 露天竹棚 CrossFit × HYROX", name: "Bambu Fitness Bali",
+        addr: "Jl. Pantai Bingin No.8, Uluwatu · D10 南线顺路 10 min",
+        price: "Day Pass IDR 250k (≈¥113 · 常规课免预约提前20分签到)",
+        cap: "Bambu Fitness Bali 乌鲁瓦图露天大棚 CrossFit / HYROX 杠铃团课实拍（官网实拍）",
+        tags: [{ t: "周一 09:30 官方 HYROX", solid: true }, { t: "CrossFit 07:00 / 16:15", solid: false }],
+        highlights: [
+          "<strong>距离实话与神卡点</strong>：位于最南端乌鲁瓦图（距苍古 1h15m+ 不宜专程跑），但<strong>正好顺路卡位 D10 周一 09:30 官方 HYROX 正课</strong>，零额外折返！",
+          "<strong>全员双赢</strong>：免提前抢课，09:10 前台签到即练；同行不练者可在 <strong>Bambu Oasis 泳池</strong>喝果昔或先赴 10min 外悬崖俱乐部占座。"
+        ],
+        url: "https://bambufitnessbali.com", urlLabel: "bambufitnessbali.com ↗"
+      },
+      {
+        id: "nirvana", day: "D06 · 12-17 (四) 09:30", load: "柔韧开肩开髋", invert: true,
+        style: "Mobility & 体操恢复圣殿", name: "Nirvana Life",
+        addr: "Jl. Pantai Berawa No.8 · 骑车 8–12 min",
         price: "Life Pass IDR 725k++ (含税服≈¥375)",
         cap: "Nirvana Life 稻田畔热带泳池与恢复俱乐部全景（官网实拍）",
-        tags: [{ t: "全日玩回门票", solid: true }, { t: "4°C/10°C 双冰浴", solid: false }],
+        tags: [{ t: "功能柔韧天花板", solid: true }, { t: "4°C/10°C 双冰浴", solid: false }],
         highlights: [
-          "<strong>当日排法</strong>：D06 全日解放给 Phase 1 两人，09:30–13:30 刷满 2 节灵活性/体操课 + 4°C/10°C 双冰浴 + 稻田泳池晒太阳。",
-          "<strong>不可替代</strong>：全巴厘岛最贵也最硬核的动作指导与恢复圣殿，护颈腰开肩开髋，下午顺逛水明漾买手店。"
+          "<strong>当日排法</strong>：09:30–12:30 专刷 <strong>Mobility 关节灵活 + 体操柔韧伸展课</strong> + 双温冰浴桑拿 + 稻田泳池晒太阳。",
+          "<strong>不可替代</strong>：全巴厘岛最顶级的动作控制、倒立开肩开髋与恢复会所，完美衔接午后攀岩。"
         ],
         url: "https://nirvanalife.com", urlLabel: "nirvanalife.com ↗"
       },
       {
-        id: "obsidian", day: "D07 · 12-18 (五)", load: "负荷：中·器械雕刻", invert: false,
-        style: "印尼最大暗黑巨兽", name: "Obsidian Bali",
-        addr: "Jl. Raya Canggu, Pererenan · 距别墅 12–20 min",
-        price: "全日一价全含 IDR 440k–449k (≈¥200)",
-        cap: "Obsidian Bali 纯黑线性光带大厅与 Concept2 划船机功能区（官网实拍）",
-        tags: [{ t: "意大利 Panatta 器械", solid: true }, { t: "日式温泉 Onsen", solid: false }],
+        id: "wanderlust", day: "D11 · 12-22 (二) 06:30", load: "HYROX 收官大仓", invert: false,
+        style: "CrossFit / HYROX 开放大仓", name: "Wanderlust Fitness Village",
+        addr: "Jl. Raya Padonan No.6 · 骑车 8–12 min",
+        price: "Single Day IDR 350k+ (≈¥160)",
+        cap: "Wanderlust Fitness Village 超大热带开放式 CrossFit 与 HYROX 训练仓（官网实拍）",
+        tags: [{ t: "纯正功能体能仓", solid: true }, { t: "离岛日早课收官", solid: false }],
         highlights: [
-          "<strong>当日排法</strong>：D07 汇合日上午 08:30–11:30 刷意大利 Panatta 定制器械 + 泡日式 Onsen 温泉与红外桑拿，下午轻松接姐妹。",
-          "<strong>不可替代</strong>：巨无霸级暗黑铁馆配全套意大利 Panatta 器械，一价全含泳池温泉，全岛性价比最高。"
-        ],
-        url: "https://obsidian-bali.com", urlLabel: "obsidian-bali.com ↗"
-      },
-      {
-        id: "rite", day: "D09 · 12-20 (日)", load: "负荷：中·臀腿美学", invert: true,
-        style: "建筑美学（原 Wrong Gym）", name: "RITE Gym",
-        addr: "Jl. Pantai Pererenan No.158 · 距别墅 15–22 min",
-        price: "Day Pass IDR 300k–450k (≈¥135–205)",
-        cap: "RITE Gym（原 Wrong Gym）极简落地玻璃幕墙与泰诺健单车区（官网实拍）",
-        tags: [{ t: "原 Wrong Gym 更名", solid: true }, { t: "独立臀腿房", solid: false }],
-        highlights: [
-          "<strong>当日排法</strong>：07:30–09:30 打卡极简建筑大片与专属臀腿房，10:00 顺路 10min 直奔 La Brisa 周日市集与同片区攀岩。",
-          "<strong>不可替代</strong>：全球刷屏的极简暗黑建筑健身地标，含独立 Glute Room、拳击房、顶楼瑜伽与冰浴泳池。"
-        ],
-        url: "https://ritebali.com", urlLabel: "ritebali.com ↗"
-      },
-      {
-        id: "wanderlust", day: "D11 · 12-22 (二)", load: "负荷：高·告别战", invert: false,
-        style: "CrossFit / HYROX 鼻祖", name: "Wanderlust Fitness Village",
-        addr: "Jl. Raya Padonan No.6 · 距别墅 5–12 min",
-        price: "Single Day IDR 350k+ (≈¥175)",
-        cap: "Wanderlust Fitness Village 标志性开放式 CrossFit 大仓与社区氛围（官网实拍）",
-        tags: [{ t: "距别墅仅 5 分钟", solid: true }, { t: "6 馆大满贯收官", solid: false }],
-        highlights: [
-          "<strong>当日排法</strong>：收官日 06:30–07:45 刷 60min CrossFit/HYROX 早课告别战，回别墅冲澡无缝接 08:30 厨艺课与下午深度 Spa。",
-          "<strong>不可替代</strong>：巴厘岛规模最大、硬核氛围第一的开放式体能村，海量划船机/滑雪机/举重台，完美收官。"
+          "<strong>当日排法</strong>：离岛日清晨 06:30–07:45 刷一节 60min HYROX / CrossFit 燃脂收官课，冲澡无缝衔接 08:00 5 人厨艺课。",
+          "<strong>为什么保留</strong>：东南亚最大开放式功能体能村之一（4,000㎡），配完整雪橇与风阻单车，爱练功能体能必打卡。"
         ],
         url: "https://wanderlustfitnessvillage.com", urlLabel: "wanderlustfitnessvillage.com ↗"
+      },
+      {
+        id: "dance", day: "D05 / D07 · 苍古舞课", load: "功能舞蹈 · 高燃", invert: true,
+        style: "苍古国际舞室矩阵", name: "The Canggu Studio / B3 / Drip",
+        addr: "Canggu / Berawa 核心 · 骑车 8–12 min",
+        price: "Drop-in 单课约 IDR 150k–250k (≈¥68–115)",
+        cap: "The Canggu Studio 高能量现代编舞与 Afro / Hip-Hop 课堂实拍（官网实拍）",
+        tags: [{ t: "Afro · Hip-Hop · 现代舞", solid: true }, { t: "Momence / Rezerv 约课", solid: false }],
+        highlights: [
+          "<strong>风格速配</strong>：<strong>The Canggu Studio &amp; B3 Playground</strong> 主打 Afro Fusion、Hip-Hop 与现代编舞；<strong>Drip Studio / SOL Dance</strong> 主打 Heels、商业 MV 舞与 Floorwork。",
+          "<strong>灵活穿插</strong>：D05 午后/傍晚或 D07 上午按当周最新课表任选 1–2 节，零基础也极有感染力。"
+        ],
+        url: "https://thecanggustudio.com", urlLabel: "thecanggustudio.com ↗"
+      },
+      {
+        id: "rockisland", day: "D06 首刷 + D09 5人团建", load: "抱石 + 顶绳先锋", invert: false,
+        style: "全印尼最大空调岩馆", name: "Rock Island Climbing",
+        addr: "Jl. Sempol No.25, Pererenan · 距 Dimora 5–8 min",
+        price: "成人日票 IDR 275k (≈¥124 · 租鞋另约30k)",
+        cap: "Rock Island Climbing 1,000㎡ 空调室内抱石岩壁与多彩造型点（官网实拍）",
+        tags: [{ t: "1,000㎡ 全空调抱石", solid: true }, { t: "同街 Bend Bali 拉伸", solid: false }],
+        highlights: [
+          "<strong>双刷节奏</strong>：D06 先畅爬一波 + 出门同街进 <strong>Bend Bali</strong> 做 1v1 PNF 拉伸；D09 逛完市集再带姐妹 5 人团建二刷。",
+          "<strong>全员友好</strong>：抱石线路从 V0 萌新到高阶全覆盖，且自带超大稻田落地窗空调咖啡区。"
+        ],
+        url: "https://rockisland.id", urlLabel: "rockisland.id ↗"
+      },
+      {
+        id: "surf", day: "D03 & D09 家门口 / 库塔", load: "热带冲浪双线", invert: true,
+        style: "苍古 & 纯沙底中文 1v1 冲浪", name: "Batu Bolong × 库塔中文冲浪",
+        addr: "苍古海滩 5–15 min / 库塔 25–30 min",
+        price: "中文 1v1 私教约 IDR 450k–700k (≈¥200–315)",
+        cap: "巴厘岛热带海浪与日落冲浪板实拍（Odysseys Surf School 官网实拍）",
+        tags: [{ t: "Gabe / Odysseys / 27 Surf", solid: true }, { t: "距 Dimora 仅 5 min", solid: false }],
+        highlights: [
+          "<strong>双段排法</strong>：D03 午后 Batu Bolong 热身白花浪；D09 上午距 Dimora 仅 5 分钟约华人 1v1 私教冲浪（不冲浪者直接慢逛 La Brisa 市集）。",
+          "<strong>南线弹性</strong>：如 D10 更想先去库塔纯沙底冲浪，也可 07:45 冲完 2h 再于 11:15 进 Bambu Open Gym。"
+        ],
+        url: "https://www.odysseysurfschool.com", urlLabel: "odysseysurfschool.com ↗"
       }
     ];
 
@@ -3134,7 +3795,7 @@
           <div class="d-body">
             <div class="d-top">
               <span class="tabular">${g.day}</span>
-              <span>GYM 0${idx + 1} / 06</span>
+              <span>SPOT 0${idx + 1} / 09</span>
             </div>
             <h3 class="d-name">${g.name}</h3>
             <div class="d-area">${g.addr}</div>
@@ -3157,46 +3818,46 @@
 
 
     /* ---------- 9 STRETCH, SPA & MEDITATION SANCTUARIES DATA & GALLERY ---------- */
-    const WELLNESS_PHOTOS = {"distrik": "./images/well_distrik.jpg", "physio": "./images/well_physio.jpg", "kalapa": "./images/well_kalapa.jpg", "therapy": "./images/well_therapy.jpg", "amo": "./images/well_amo.jpg", "bodyworks": "./images/well_bodyworks.jpg", "beji": "./images/well_beji.jpg", "practice": "./images/well_practice.jpg", "udara": "./images/well_udara.jpg"};
+    const WELLNESS_PHOTOS = {"topstretch": "images/bali_050_ada9a90cb87a.jpg", "distrik": "images/bali_051_948edd8f1a92.jpg", "kalapa": "images/bali_052_827eb88a610b.jpg", "therapy": "images/bali_053_0f1870dec8b5.jpg", "amo": "images/bali_054_a5b21e271a5f.jpg", "bodyworks": "images/bali_055_3ebee4694e8f.jpg", "beji": "images/bali_056_85400c5f63d8.jpg", "practice": "images/bali_057_c5e6084d3a67.jpg", "udara": "images/bali_058_4872c6eb2ed4.jpg"};
     const WELLNESS = [
       {
-        id: "distrik", cat: "stretch", catLabel: "运动拉伸 · 01", day: "D02 · 12-13 (日) 午后",
-        invert: false, badge: "1v1 辅助拉伸", name: "DISTRIK. Performance Recovery",
-        addr: "Jl. Raya Babakan Canggu No.4 · 距别墅 5–10 min",
-        price: "30min 起 IDR 300k / 60min 理疗 550k–650k",
-        cap: "DISTRIK. 专业运动肌筋膜深层松解与恢复工作室（官网实拍）",
-        tags: [{ t: "护颈腰推荐", solid: true }, { t: "Therabody 气压靴", solid: false }],
+        id: "topstretch", cat: "stretch", catLabel: "拉伸课 · 01", day: "D02 · 12-13 (日) 上午",
+        invert: true, badge: "空中吊床脊柱减压", name: "Topstretching Canggu",
+        addr: "Jl. Pantai Batu Bolong No.12 · 骑车 10 min",
+        price: "Day Pass 含团课与桑拿冰浴约 IDR 350k (≈¥158)",
+        cap: "Topstretching Canggu 标志性空中吊床脊柱减压深度拉伸课堂（官网实拍）",
+        tags: [{ t: "Aerostretching 空中拉伸", solid: true }, { t: "开髋开肩 + 冰浴桑拿", solid: false }],
         highlights: [
-          "<strong>当日衔接</strong>：D02 上午 Body Factory 晨跑+力量后，午后直接进店做 60min 运动辅助拉伸 + 气压靴排酸。",
-          "<strong>招牌亮点</strong>：专为 HYROX/跑者/耐力运动员打造，比普通泰式拉伸更懂筋膜链与关节活动度。"
+          "<strong>核心亮点</strong>：主打 <strong>Aerostretching 空中吊床脊柱牵引减压</strong>、Back &amp; Hip Mobility 与全身拉长线条课，零门槛极出片又能深度开筋。",
+          "<strong>当日衔接</strong>：D02 睡饱先刷 1–2 节深度拉伸课 + 馆内冰浴桑拿，把长途红眼飞行后的僵硬肩颈腰背彻底松开。"
+        ],
+        url: "https://topgym.id/stretching", urlLabel: "topgym.id ↗"
+      },
+      {
+        id: "distrik", cat: "stretch", catLabel: "辅助拉伸 · 02", day: "D02 午后 / 随时加约",
+        invert: false, badge: "1v1 运动辅助拉伸", name: "DISTRIK. / The Bali Physio",
+        addr: "Jl. Raya Babakan No.4 · 骑车 5–10 min",
+        price: "30min 起 IDR 300k / 60min 拉伸理疗 550k–650k",
+        cap: "DISTRIK. 专业运动肌筋膜深层松解与 1v1 辅助拉伸工作室（官网实拍）",
+        tags: [{ t: "HYROX/舞后护颈腰", solid: true }, { t: "Therabody 气压靴", solid: false }],
+        highlights: [
+          "<strong>当日衔接</strong>：专为 HYROX / 跑者 / 冲浪与舞者打造 60min 1v1 运动辅助拉伸 + 气压靴排酸，精准松解深层筋膜链。",
+          "<strong>临床兜底</strong>：若出现颈椎或腰骶发紧，可约同片区注册物理治疗师 <strong>The Bali Physio</strong> 或 <strong>Essence Stretching</strong>（Jl. Bumbak）。"
         ],
         url: "https://distrikath.com", urlLabel: "distrikath.com ↗"
       },
       {
-        id: "physio", cat: "stretch", catLabel: "颈腰理疗 · 02", day: "D02 备选 / 随时加约",
-        invert: true, badge: "注册物理治疗师", name: "The Bali Physio",
-        addr: "Kerobokan / Canggu Shortcut · 距别墅 8–12 min",
-        price: "临床理疗单次 IDR 300k–700k (≈¥135–315)",
-        cap: "The Bali Physio 专业 BTL 物理治疗仪与临床康复评估（官网实拍）",
-        tags: [{ t: "颈腰椎护航", solid: true }, { t: "徒手正骨评估", solid: false }],
+        id: "kalapa", cat: "stretch", catLabel: "攀岩拉伸×花园舒展 · 03", day: "D06 Bend + D07 Kalapa",
+        invert: false, badge: "攀岩同街 PNF + 木亭", name: "Bend Bali × Kalapa 柚木亭",
+        addr: "Jl. Sempol (Rock Island 同街) / Umalas 5 min",
+        price: "Kalapa 单课 IDR 150k–200k / Bend 1v1 预约制",
+        cap: "Kalapa Bali 传统柚木 Joglo 瑜伽木亭自然天窗静坐拉伸空间（官网实拍）",
+        tags: [{ t: "D06 岩馆出门即拉伸", solid: true }, { t: "D07 5人木亭开筋", solid: false }],
         highlights: [
-          "<strong>适配场景</strong>：若红眼航班后或 HYROX 冲浪后出现颈椎发紧/腰骶酸胀，优先约这里做注册物理治疗师评估。",
-          "<strong>招牌亮点</strong>：非网红按着玩，具备 BTL 理疗仪器、干针与针对性脊柱松解，运动损伤兜底神器。"
+          "<strong>D06 黄金连招</strong>：<strong>Bend Bali</strong> 就在 Rock Island 攀岩馆同一条街（Jl. Sempol），爬完抱石出门走两步直接做 1v1 PNF 拉伸松前臂与背阔肌！",
+          "<strong>D07 5 人破冰</strong>：姐妹落地迁入 Dimora 午后，5 人在 <strong>Kalapa Bali</strong> 热带柚木亭做 60min 温和阴瑜伽拉伸解飞行疲劳。"
         ],
-        url: "https://thebaliphysio.com", urlLabel: "thebaliphysio.com ↗"
-      },
-      {
-        id: "kalapa", cat: "stretch", catLabel: "花园舒展 · 03", day: "D07 · 12-18 (五) 午后",
-        invert: false, badge: "距别墅 5 分钟", name: "Kalapa Bali Yoga Shala",
-        addr: "Jl. Raya Umalas / 紧邻别墅 · 5–8 min",
-        price: "轻柔伸展/瑜伽单课约 IDR 150k–200k",
-        cap: "Kalapa Bali 传统柚木 Joglo 瑜伽木亭自然天窗静坐空间（官网实拍）",
-        tags: [{ t: "4人汇合破冰", solid: true }, { t: "柚木古亭花园", solid: false }],
-        highlights: [
-          "<strong>当日衔接</strong>：D07 亚楠姐妹落地汇合午后，4 人一起在别墅旁柚木木亭做 60min 轻柔阴瑜伽拉伸解飞行疲劳。",
-          "<strong>招牌亮点</strong>：藏在热带花园里的静谧原木 Joglo 空间，零商业喧嚣（同区备选：Samadi Bali）。"
-        ],
-        url: "https://www.kalapabali.com", urlLabel: "kalapabali.com ↗"
+        url: "https://bendbali.com", urlLabel: "bendbali.com ↗"
       },
       {
         id: "therapy", cat: "spa", catLabel: "顶流 Spa · 01", day: "D01 · 12-12 (六) 12:00",
@@ -3219,7 +3880,7 @@
         cap: "AMO Spa 莫兰迪拱门泳池与户外恢复躺椅区（官网实拍）",
         tags: [{ t: "潜后仅做温和按摩", solid: true }, { t: "4人同约最稳", solid: false }],
         highlights: [
-          "<strong>当日衔接</strong>：D08 图兰奔沉船潜返程后 18:00 四姐妹同场做轻柔精油按摩解乏（[潜后红线] 当晚严禁进极热桑拿/冰浴），完事去 Ji 吃日料。",
+          "<strong>当日衔接</strong>：D08 图兰奔沉船潜返程后 18:00 全员 5 人同场做轻柔精油按摩解乏（[潜后红线] 当晚严禁进极热桑拿/冰浴），完事去 Ji 吃日料。",
           "<strong>招牌亮点</strong>：坎古规模最大一站式多层网红 Spa，房间极多 4 人同档期极稳。"
         ],
         url: "https://amospa.com", urlLabel: "amospa.com ↗"
@@ -3330,11 +3991,66 @@
     });
 
 
+    /* ---------- LAOWU 4-REGION 21 CLASSIC LANDMARKS GALLERY ---------- */
+    const LANDMARK_PHOTOS = {"lm_ubud_palace": "images/bali_059_d72e8e20e8de.jpg", "lm_monkey_forest": "images/bali_060_749b6ccf369e.jpg", "exp_cretya": "images/bali_061_8cd4b48e0df8.jpg", "exp_tirtaempul": "images/bali_062_b68cbacfe059.jpg", "exp_omma": "images/bali_063_819f3106e53e.jpg", "lm_lovina_dolphin": "images/bali_064_c25a0d3da6f1.jpg", "lm_banjar_temple": "images/bali_065_4dcedb8882fc.jpg", "lm_twin_lakes": "images/bali_066_a5ef6e27154e.jpg", "exp_handara": "images/bali_067_7861bcff9454.jpg", "exp_ulundanu": "images/bali_068_5a6d49bf9db7.jpg", "lm_broken_beach": "images/bali_069_f9ee347fae23.jpg", "exp_kelingking": "images/bali_070_00c0968311ed.jpg", "lm_crystal_bay": "images/bali_071_3982b74c5a03.jpg", "lm_diamond_beach": "images/bali_072_d63ed739dcfc.jpg", "lm_atuh_beach": "images/bali_073_72be520f480c.jpg", "lm_treehouse_penida": "images/bali_074_fd97a9c9bb0d.jpg", "lm_gwk_park": "images/bali_075_f34974af1f5d.jpg", "lm_melasti_beach": "images/bali_076_067c296e0700.jpg", "exp_uluwatu_cliff": "images/bali_077_e01dfb984678.jpg", "lm_kecak_dance": "images/bali_078_65780cd788aa.jpg", "exp_tanahlot": "images/bali_079_8591ecebf4c2.jpg"};
+    const LANDMARKS = [{"id": "ubud_palace", "region": "ubud", "regionLabel": "区域① · 乌布旅游圈", "day": "D05 · 12-16 (三) 13:20", "badge": "步行 5 分钟三景连刷", "invert": false, "imgKey": "lm_ubud_palace", "objPos": "center", "name": "乌布皇宫 · 莲花水神庙 · 艺术市场", "enName": "Ubud Palace, Saraswati Temple & Art Market", "addr": "Jl. Raya Ubud 核心十字街 · 11:00 苍古出发首站商圈", "price": "皇宫免费 / 莲花庙 IDR 60k / 脏鸭午餐 ≈ ¥85–130", "cap": "乌布中心标志性巴厘王室金雕门廊与满池粉色莲花水神庙实景", "tags": [{"t": "11:00 后睡饱出发", "solid": true}, {"t": "买手裙子 + 脏鸭餐", "solid": false}], "highlights": ["<strong>好玩在哪</strong>：睡醒 11:00 坐专车直奔乌布先炫一顿招牌<strong>脏鸭餐 / Naughty Nuri's 碳烤猪肋排</strong>，紧接着步行 5 分钟串刷三处王牌——金碧辉煌的巴厘王室红砖金门、长满粉色荷花的<strong>萨拉斯瓦蒂水神庙</strong>，以及满街手工藤编包、亚麻长裙的<strong>乌布传统艺术市场</strong>。", "<strong>机位与贴士</strong>：莲花神庙水池中轴石桥对称构图绝美；艺术市场记得微笑按开价 4–5 折友好砍价。"], "url": "https://www.google.com/maps/search/?api=1&query=Pura+Taman+Saraswati+Ubud", "urlLabel": "导航 ↗"}, {"id": "monkey_forest", "region": "ubud", "regionLabel": "区域① · 乌布旅游圈", "day": "D05 · 12-16 (三) 14:25", "badge": "热带雨林古庙秘境", "invert": true, "imgKey": "lm_monkey_forest", "objPos": "center", "name": "乌布圣猴森林公园", "enName": "Sacred Monkey Forest Sanctuary", "addr": "Jl. Monkey Forest, Ubud · 距乌布皇宫 5 分钟", "price": "门票约 IDR 100k (≈¥45) · 开放至 17:00", "cap": "苍天古榕、青苔石雕龙桥与数百只散养长尾猕猴栖息的雨林圣地", "tags": [{"t": "树荫凉爽不暴晒", "solid": true}, {"t": "收紧墨镜防猴抢", "solid": false}], "highlights": ["<strong>好玩在哪</strong>：不是普通动物园，而是一片藏着 14 世纪青苔古庙与参天榕树气根的原始雨林！上千只长尾猕猴自由穿梭在石雕龙桥之间，随手拍出《古墓丽影》同款魔幻绿野大片。", "<strong>懒人避坑</strong>：午后 14:25 进园树荫全覆盖极凉爽；<strong>严禁挂墨镜/耳环/拿塑料袋或矿泉水在手里</strong>，全部塞进拉链包，不直视猴子眼睛就能零摩擦优雅逛完。"], "url": "https://www.google.com/maps/search/?api=1&query=Sacred+Monkey+Forest+Sanctuary+Ubud", "urlLabel": "导航 ↗"}, {"id": "cretya_tegallalang", "region": "ubud", "regionLabel": "区域① · 乌布旅游圈", "day": "D05 · 12-16 (三) 15:35", "badge": "三层悬崖梯田无边池", "invert": false, "imgKey": "exp_cretya", "objPos": "center", "name": "德格拉朗梯田 · Cretya / Alas Harum 秋千", "enName": "Tegallalang Rice Terrace & Cretya Ubud", "addr": "Jl. Raya Tegallalang · 乌布向北顺路 20 分钟", "price": "入场约 IDR 50k–100k / 网红秋千约 IDR 200k–300k", "cap": "德格拉朗阶梯翠绿稻田与三层悬空无边泳池俱乐部俯瞰大片", "tags": [{"t": "巴厘头号出片秋千", "solid": true}, {"t": "15:30 柔光最出片", "solid": false}], "highlights": ["<strong>好玩在哪</strong>：巴厘岛小红书出镜率 No.1 的魔幻地标！<strong>Cretya / Alas Harum</strong> 把三层 Tiffany 蓝无边泳池直接悬建在层叠的德格拉朗椰林梯田上，还能坐上 15 米高空大秋千（现场可租亮色大拖尾长裙），躺平喝着冷饮看梯田风吹稻浪。", "<strong>懒人避坑</strong>：下午 15:30 光线最柔和绝不晒黑；坐泳池露台平层观景就能拍全貌，不必顶着太阳下到泥泞稻田底。"], "url": "https://www.google.com/maps/search/?api=1&query=Cretya+Ubud+Tegallalang", "urlLabel": "导航 ↗"}, {"id": "tirta_empul", "region": "ubud", "regionLabel": "区域① · 乌布旅游圈", "day": "D05 · 12-16 (三) 17:00", "badge": "千年皇家圣泉神庙", "invert": true, "imgKey": "exp_tirtaempul", "objPos": "center", "name": "乌布正宗圣泉寺（Tirta Empul）", "enName": "Pura Tirta Empul Holy Spring Temple", "addr": "Tampaksiring · 距德格拉朗仅 10 分钟", "price": "门票 IDR 75k (≈¥34) · 开放至 18:00", "cap": "公元 962 年建成的巴厘岛千年皇家圣泉池与传统沙龙祈福长廊", "tags": [{"t": "17:00 零旅行团错峰", "solid": true}, {"t": "完结顺路北上罗威纳", "solid": false}], "highlights": ["<strong>好玩在哪</strong>：始建于公元 962 年的巴厘岛最高规格水神庙！清澈见底的地下火山涌泉不断冒出翡翠色水泡，穿过雕刻繁复的石门，可看当地人虔诚净身（老吴不必湿身下水，穿门口免费借的沙龙在岸边与锦鲤圣池拍人文大片就超有仪式感）。", "<strong>顺路神衔接</strong>：17:00 几乎无旅游大巴清静极了；17:45 逛完直接从中部高地向北 2.2h 直抵罗威纳海滩酒店，省下 3.5h 折返车程！"], "url": "https://www.google.com/maps/search/?api=1&query=Pura+Tirta+Empul+Bali", "urlLabel": "导航 ↗"}, {"id": "omma_waterfall", "region": "ubud", "regionLabel": "区域① · 乌布旅游圈", "day": "D05 弹性彩蛋 · 瀑布零爬阶", "badge": "电梯直达瀑布泳池", "invert": false, "imgKey": "exp_omma", "objPos": "center", "name": "蒂格农干瀑布 · Omma 瀑布无边池", "enName": "Tegenungan Waterfall & Omma Dayclub", "addr": "Kemenuh, Gianyar · 苍古→乌布顺路南门户", "price": "日间俱乐部低消或门票约 IDR 100k–250k", "cap": "Omma Dayclub 白色遮阳伞卡座与无边泳池正对轰鸣热带大瀑布实景", "tags": [{"t": "不爬台阶拍大瀑布", "solid": true}, {"t": "乌布南门户弹性彩蛋", "solid": false}], "highlights": ["<strong>好玩在哪</strong>：想看震撼热带瀑布又不想爬百级湿滑石阶？<strong>Omma Dayclub</strong> 把泳池、白色沙发床与悬空玻璃观景台直接架在蒂格农干大瀑布正对面，吹着瀑布水雾喝着冰饮就能拍出热带雨林封神照！", "<strong>弹性切入</strong>：D05 若删掉圣猴森林或皇宫逛得快，11:00 出发第一站先顺路停 1 小时喝早午餐再进乌布，丝滑无缝。"], "url": "https://www.google.com/maps/search/?api=1&query=Omma+Dayclub+Bali+Tegenungan", "urlLabel": "导航 ↗"}, {"id": "lovina_dolphin", "region": "lovina", "regionLabel": "区域② · 罗威纳北线", "day": "D06 · 12-17 (四) 06:00 / 08:00", "badge": "野生海豚 × 印度洋日出", "invert": true, "imgKey": "lm_lovina_dolphin", "objPos": "center", "name": "罗威纳螃蟹船追野生海豚", "enName": "Lovina Wild Dolphin Watching", "addr": "Lovina Beach 北部黑沙滩 · 住海边步行 1 分钟登船", "price": "强烈推荐包私船 IDR 300k–400k (≈¥135–180/船)", "cap": "罗威纳北部平静海域晨曦中跃出水面的野生飞旋海豚群与传统螃蟹船", "tags": [{"t": "唯一自然窗口 · 回笼觉方案", "solid": true}, {"t": "可放弃走 11:00 陆地版", "solid": false}], "highlights": ["<strong>好玩在哪</strong>：乘坐巴厘传统白色双翼 Jukung 螃蟹船驶入如镜面般的北巴厘海，在粉紫色朝霞中看成群野生飞旋海豚贴着船头腾空翻跃，治愈度拉满。", "<strong>最懂懒人的 2 选 1</strong>：因海豚 11:00 后入深海 0% 可见，<strong>A 推荐</strong>住零距离海滩酒店，<strong>06:00 素颜披外套下海，07:45 回来立刻倒头睡回笼觉到 11:30！</strong>（或选 08:00 错峰二班私船避开大军，但概率略低）；<strong>B 死不早起版</strong>则直接放弃出海，11:00 苍古出发专刷北部陆地全景点。"], "url": "https://www.google.com/maps/search/?api=1&query=Lovina+Beach+Bali", "urlLabel": "导航 ↗"}, {"id": "banjar_temple", "region": "lovina", "regionLabel": "区域② · 罗威纳北线", "day": "D06 · 12-17 (四) 11:45", "badge": "巴厘小婆罗浮屠 + 硫磺泉", "invert": false, "imgKey": "lm_banjar_temple", "objPos": "center", "name": "小婆罗浮屠佛寺 & 班加天然温泉", "enName": "Brahmavihara Arama & Banjar Hot Springs", "addr": "Banjar, Buleleng · 距罗威纳海滩仅 15 分钟", "price": "佛寺捐款约 IDR 20k / 温泉门票 IDR 20k (≈¥10)", "cap": "依山而建的巴厘岛最大佛教寺院多层白塔群与热带花园石龙温泉池", "tags": [{"t": "11:30 睡饱退房首站", "solid": true}, {"t": "小众绝美出片地", "solid": false}], "highlights": ["<strong>好玩在哪</strong>：离罗威纳酒店仅 15 分钟！<strong>Brahmavihara Arama</strong> 是巴厘岛最大的佛教寺庙，顶层复刻了爪哇千年圣地婆罗浮屠的佛塔群，站在山坡露台能俯瞰整片北部山谷与大海；紧邻的<strong>班加温泉</strong>则是八尊青苔石龙嘴喷涌天然温热硫磺泉，拍完佛寺顺路泡脚解乏超惬意。", "<strong>懒人贴士</strong>：两处紧挨着几乎零走路，11:30 退房后先逛完刚好向南进山。"], "url": "https://www.google.com/maps/search/?api=1&query=Brahmavihara-Arama+Banjar+Bali", "urlLabel": "导航 ↗"}, {"id": "twin_lakes", "region": "lovina", "regionLabel": "区域② · 罗威纳北线", "day": "D06 · 12-17 (四) 13:00", "badge": "火山双子湖鸟巢秋千", "invert": true, "imgKey": "lm_twin_lakes", "objPos": "center", "name": "双子湖观景台 · Gitgit 轻步瀑布", "enName": "Wanagiri Hidden Hills, Twin Lakes & Gitgit", "addr": "Wanagiri / Sukasada · 罗威纳南下高原必经山脊", "price": "观景台约 IDR 50k–100k / Gitgit 门票 IDR 20k", "cap": "雾气缭绕的布扬湖与坦布林根双子火山湖全景及山脊网红鸟巢观景台", "tags": [{"t": "车停路边即拍仙境", "solid": true}, {"t": "避开 500 阶魔鬼瀑布", "solid": false}], "highlights": ["<strong>好玩在哪</strong>：盘山公路正跨在<strong>布扬湖（Buyan）与坦布林根湖（Tamblingan）</strong>两面翡翠火山湖之间的云端山脊上！沿途 <strong>Wanagiri Hidden Hills</strong> 修满了悬空鸟巢、巨型秋千与船头打卡台，不下车都能看见云雾漫过湖面；顺路 10 分钟可轻停 <strong>Gitgit 瀑布</strong>听水声吸负氧离子。", "<strong>防累铁律</strong>：坚决避开要上下爬 500+ 级陡阶的 Sekumpul 瀑布，在路边双子湖观景台穿着美裙喝热姜茶拍照才最爽！"], "url": "https://www.google.com/maps/search/?api=1&query=Wanagiri+Hidden+Hills+Twin+Lakes+Bali", "urlLabel": "导航 ↗"}, {"id": "handara_gate", "region": "lovina", "regionLabel": "区域② · 罗威纳北线", "day": "D06 · 12-17 (四) 14:30", "badge": "巴厘最经典网红善恶门", "invert": false, "imgKey": "exp_handara", "objPos": "center 40%", "name": "汉达拉云雾网红善恶门", "enName": "Bali Handara Iconic Gate", "addr": "Jl. Raya Singaraja-Denpasar, Pancasari · 距双子湖 10 分钟", "price": "拍照门票 IDR 50k (≈¥23)", "cap": "高耸对称的巴厘石雕善恶门背倚翠绿云雾山谷的标志性构图", "tags": [{"t": "平替排队 4h 天空之门", "solid": true}, {"t": "15 分钟出封神大片", "solid": false}], "highlights": ["<strong>好玩在哪</strong>：巴厘岛最优雅的标志性善恶门！高耸青苔石门背后是如瑞士般郁郁葱葱的高原云雾山谷与翠绿草坪，站在公路中轴线低机位仰拍，自带高级电影对称构图。", "<strong>超级省时秘籍</strong>：东巴厘天空之门往返要坐 5 小时车还要拿号暴晒排队 3–4 小时，<strong>汉达拉善恶门就在回程大路边，下车 15 分钟拍完立走</strong>，颜值丝毫不输！"], "url": "https://www.google.com/maps/search/?api=1&query=Handara+Gate+Bali", "urlLabel": "导航 ↗"}, {"id": "ulun_danu", "region": "lovina", "regionLabel": "区域② · 罗威纳北线", "day": "D06 · 12-17 (四) 15:00", "badge": "5 万印尼盾纸币封面", "invert": true, "imgKey": "exp_ulundanu", "objPos": "center", "name": "百度库水神庙（Ulun Danu Beratan）", "enName": "Pura Ulun Danu Beratan", "addr": "Danau Beratan, Bedugul · 距善恶门仅 5 分钟", "price": "门票 IDR 75k (≈¥34) · 16:15 启程返苍古", "cap": "漂浮在布拉坦火山湖面薄雾中的十一层黑棕榈顶水神古塔", "tags": [{"t": "全平地花园零爬坡", "solid": true}, {"t": "18:30 精准回苍古大餐", "solid": false}], "highlights": ["<strong>好玩在哪</strong>：直接印在 50,000 印尼盾钞票背面的国家名片！12 月雨季水位充盈，11 层高黑棕榈顶古塔像悬浮在烟雨朦胧的火山湖心，海拔 1,200 米常年 20–24°C 像开着天然大空调，园内全平地绣球花草坪极好逛。", "<strong>回程神卡点</strong>：15:00 逛完顺手在湖边吃顿晚午餐或喝热草莓奶昔，16:15 沿中线直下 2h，<strong>18:30 精准汇合Erica & Y同学吃 Skool Kitchen 炭火大餐！</strong>"], "url": "https://www.google.com/maps/search/?api=1&query=Ulun+Danu+Beratan+Temple+Bali", "urlLabel": "导航 ↗"}, {"id": "broken_beach", "region": "penida", "regionLabel": "区域③ · 佩尼达西线", "day": "D08 · 12-19 (六) 14:30", "badge": "天然海蚀巨型石拱门", "invert": false, "imgKey": "lm_broken_beach", "objPos": "center", "name": "破碎海滩 & 天神浴池（双绝连刷）", "enName": "Broken Beach & Angel's Billabong", "addr": "Nusa Penida 西南崖 · 11:00 出发坐 13:00 午班船首站", "price": "岛上门票停车约 IDR 10k–25k", "cap": "印度洋碧浪经天然巨型海蚀石拱门涌入圆形崖壁海湾的壮阔航拍视角", "tags": [{"t": "两景紧挨步行 5 min", "solid": true}, {"t": "午后登岛不早起不晒", "solid": false}], "highlights": ["<strong>好玩在哪</strong>：D08 睡到 11:00 出发搭 13:00 稳艇登岛后第一站！<strong>破碎海滩（Pasih Uug）</strong>是一座被印度洋百万年巨浪掏空的天然环形海蚀天坑+石拱桥，碧绿海水从拱门下呼啸涌入；紧邻步行 5 分钟就是<strong>天神浴池（Angel's Billabong）</strong>，翡翠色天然悬崖无边海潮池随手一拍就是国家地理封面。", "<strong>安全红线</strong>：天神浴池仅在崖上平坦观景台拍大片，<strong>12 月雨季涌浪凶猛绝不下水池边涉险！</strong>"], "url": "https://www.google.com/maps/search/?api=1&query=Broken+Beach+Nusa+Penida", "urlLabel": "导航 ↗"}, {"id": "kelingking", "region": "penida", "regionLabel": "区域③ · 佩尼达西线", "day": "D08 · 12-19 (六) 16:00", "badge": "苹果壁纸级恐龙悬崖", "invert": true, "imgKey": "exp_kelingking", "objPos": "center 65%", "name": "精灵坠崖（Kelingking Beach）", "enName": "Kelingking Beach Cliff Viewpoint", "addr": "Bunga Mekar, Nusa Penida · 破碎海滩车程 35 分钟", "price": "门票停车约 IDR 15k · ⚠️ 玻璃电梯未开放", "cap": "形似巨型霸王龙脊背的翠绿海崖俯瞰牛奶白沙滩与蒂芙尼蓝玻璃海", "tags": [{"t": "佩尼达全岛绝对王牌", "solid": true}, {"t": "绝不下悬崖竹梯！", "solid": false}], "highlights": ["<strong>好玩在哪</strong>：全印尼辨识度最高的神级海景！百米高的翠绿石灰岩断崖像一只趴在印度洋里的恐龙，怀抱着半月形牛奶白沙滩与渐变蒂芙尼蓝玻璃海；<strong>16:00 下午斜阳照亮海崖完全不逆光</strong>，美到失语。", "<strong>实时避坑辟谣</strong>：网传 182 米悬崖玻璃电梯<strong>已被巴厘岛省长叫停从未开放</strong>，下谷底仍需徒手爬垂直陡梯 1.5 小时——老吴只需在<strong>崖顶平缓护栏与左翼观景台</strong>拍封神全景大片，0 运动量一样赢麻！"], "url": "https://www.google.com/maps/search/?api=1&query=Kelingking+Beach+Nusa+Penida", "urlLabel": "导航 ↗"}, {"id": "crystal_bay", "region": "penida", "regionLabel": "区域③ · 佩尼达西线", "day": "D08 · 12-19 (六) 17:30", "badge": "绝美椰林大道与日落湾", "invert": false, "imgKey": "lm_crystal_bay", "objPos": "center", "name": "水晶湾椰林大道 & 落日海滩", "enName": "Crystal Bay & Palm Tree Road", "addr": "Sakti, Nusa Penida · 精灵坠崖车程 35 分钟", "price": "停车约 IDR 10k · 躺椅喝椰子 ≈ ¥30", "cap": "笔直高耸的百米椰林公路直通佩尼达西岸落日海湾与离岸奇岩", "tags": [{"t": "零爬梯平地直达海滩", "solid": true}, {"t": "晚宿东北部省次日车程", "solid": false}], "highlights": ["<strong>好玩在哪</strong>：佩尼达岛少有的<strong>零爬阶平地直达白沙滩</strong>！进湾前那条两侧种满冲天椰子树的笔直公路本身就是超级网红机位；17:30 租张沙滩豆袋椅喝着冰椰子，静看夕阳一点点沉入海湾中央的孤岛礁石后。", "<strong>次日零早起巧思</strong>：看完日落由专车送往<strong>佩尼达东北部 / Sampalan 附近海景酒店</strong>入住（约 45 min），这样明天 D09 就能继续睡到 11:00 优雅出发去东线！"], "url": "https://www.google.com/maps/search/?api=1&query=Crystal+Bay+Nusa+Penida", "urlLabel": "导航 ↗"}, {"id": "diamond_beach", "region": "penida", "regionLabel": "区域③ · 佩尼达东线", "day": "D09 · 12-20 (日) 11:45", "badge": "钻石尖礁 × 绝美悬崖栈道", "invert": true, "imgKey": "lm_diamond_beach", "objPos": "center", "name": "钻石海滩（Diamond Beach）", "enName": "Diamond Beach Nusa Penida", "addr": "Pejukutan, East Nusa Penida · 11:00 酒店出发 40 min 达", "price": "东线联票约 IDR 35k–45k (≈¥18)", "cap": "白色石灰岩峭壁环抱如钻石切割般的海中尖礁与荧光蓝白沙滩", "tags": [{"t": "D09 11:00 睡饱出发首站", "solid": true}, {"t": "崖顶护栏栈道即封神", "solid": false}], "highlights": ["<strong>好玩在哪</strong>：公认全巴厘岛颜值能和精灵坠崖平分秋色的东线头牌！海中耸立着棱角如钻石切割的白色石灰岩巨礁，搭配牛奶般细腻的白沙与荧光果冻蓝海水，11:45 阳光直射时海水最透亮！", "<strong>懒人拍照铁律</strong>：沿着崖顶开凿好的白色石阶观景平台<strong>只走最上面平缓安全的前 30 米</strong>（背后就是整条蜿蜒绝壁石梯 + 钻石巨礁全景），拍完就回头，绝对不要下到下面只剩拉绳的危险岩壁！"], "url": "https://www.google.com/maps/search/?api=1&query=Diamond+Beach+Nusa+Penida", "urlLabel": "导航 ↗"}, {"id": "atuh_beach", "region": "penida", "regionLabel": "区域③ · 佩尼达东线", "day": "D09 · 12-20 (日) 12:45", "badge": "弯月海湾与海蚀拱门", "invert": false, "imgKey": "lm_atuh_beach", "objPos": "center", "name": "阿图海滩（Atuh Beach）", "enName": "Atuh Beach Nusa Penida", "addr": "Pejukutan · 与钻石海滩仅隔一道山脊步行 3 分钟", "price": "含在钻石海滩同停车场联票内", "cap": "被双侧青翠悬崖与海上拱门岩石温柔环抱的弯月形阿图白沙滩", "tags": [{"t": "与钻石海滩一步之遥", "solid": true}, {"t": "崖顶海景咖啡馆午休", "solid": false}], "highlights": ["<strong>好玩在哪</strong>：就在钻石海滩停车场另一侧山脊！站上观景台向右是棱角分明的钻石海滩，向左瞬间切换成<strong>阿图海滩的温柔弯月海湾</strong>——海上矗立着天然石拱门，风浪比钻石海滩更静谧，像藏在群山里的私人泻湖。", "<strong>惬意节奏</strong>：就在山脊悬崖观景咖啡亭坐着吃顿海景午餐、吹着海风俯瞰双湾全景，零暴走一样收获双倍大片！"], "url": "https://www.google.com/maps/search/?api=1&query=Atuh+Beach+Nusa+Penida", "urlLabel": "导航 ↗"}, {"id": "treehouse_penida", "region": "penida", "regionLabel": "区域③ · 佩尼达东线", "day": "D09 · 12-20 (日) 13:45", "badge": "千岛悬崖木屋机位", "invert": true, "imgKey": "lm_treehouse_penida", "objPos": "center", "name": "网红悬崖树屋 & 千岛观景台", "enName": "Rumah Pohon Treehouse & Raja Lima", "addr": "Pejukutan · 距钻石/阿图车程仅 8 分钟", "price": "门票 IDR 25k + 树屋拍照约 IDR 75k (≈¥45)", "cap": "建在孤峰大树上的原木树屋俯瞰印度洋星罗棋布的绿色海上群峰", "tags": [{"t": "Ins 爆火仙境木梯", "solid": true}, {"t": "14:45 直奔 Sampalan 返航", "solid": false}], "highlights": ["<strong>好玩在哪</strong>：车开 8 分钟就到东线压轴神景！<strong>千岛观景台（Raja Lima）</strong>居高临下俯瞰数座绿意盎然的海上孤岛礁石连成画卷，紧挨着的<strong>悬崖树屋（Rumah Pohon）</strong>沿着原木台阶拍背影大片直接刷爆朋友圈。", "<strong>零折返神收尾</strong>：14:45 拍完直接向北开 <strong>40–45 min 直抵东岸 Sampalan 码头</strong>，搭 <strong>15:45 / 16:30 快艇</strong>返萨努尔，<strong>18:15 精准汇合 5 人 La Brisa 日落晚宴！</strong>"], "url": "https://www.google.com/maps/search/?api=1&query=Rumah+Pohon+Tree+House+Nusa+Penida", "urlLabel": "导航 ↗"}, {"id": "gwk_park", "region": "uluwatu", "regionLabel": "区域④ · 情人崖南部", "day": "D10 · 12-21 (一) 12:15", "badge": "世界最高神像巨构之一", "invert": false, "imgKey": "lm_gwk_park", "objPos": "center 20%", "name": "神鹰广场文化公园（GWK）", "enName": "Garuda Wisnu Kencana Cultural Park", "addr": "Ungasan, Badung · 11:00 苍古南下必经顺路首站", "price": "门票约 IDR 125k–150k (≈¥60，园区摆渡车轻松逛)", "cap": "高达 121 米的毗湿奴骑神鹰加鲁达巨型铜像屹立在石灰岩峡谷之上", "tags": [{"t": "11:00 睡饱南下首站", "solid": true}, {"t": "巨型峡谷壁极出片", "solid": false}], "highlights": ["<strong>好玩在哪</strong>：高达 121 米（比自由女神像还高近 30 米！）的毗湿奴神骑神鹰铜像矗立在巴厘岛南端制高点；园区里人工开凿出的<strong>巨型垂直白色石灰岩莲花池峡谷</strong>气势宏伟，随便站在石壁间拍照都有科幻史诗大片感。", "<strong>懒人动线</strong>：D10 Erica+Y 07:30 出门练 Bambu，老吴睡到 11:00 打车南下，顺路 35–45 分钟拍完巨像与峡谷壁就直奔海滩公路，不累脚！"], "url": "https://www.google.com/maps/search/?api=1&query=Garuda+Wisnu+Kencana+Cultural+Park+Bali", "urlLabel": "导航 ↗"}, {"id": "melasti_beach", "region": "uluwatu", "regionLabel": "区域④ · 情人崖南部", "day": "D10 · 12-21 (一) 13:10", "badge": "网红悬崖劈山公路 × 玻璃海", "invert": true, "imgKey": "lm_melasti_beach", "objPos": "center", "name": "Melasti 悬崖海滩公路 & 潘达瓦海滩", "enName": "Melasti Beach & Pandawa Cliff Road", "addr": "Ungasan, South Bali · 距神鹰广场仅 15 分钟", "price": "入场仅 IDR 15k (≈¥7) · 汽车直开到沙滩边", "cap": "人工劈开百米白色石灰岩绝壁直通印度洋翡翠色海浪的壮观悬崖公路", "tags": [{"t": "专车直抵白沙零爬梯", "solid": true}, {"t": "巴厘南岸最美公路", "solid": false}], "highlights": ["<strong>好玩在哪</strong>：巴厘岛南岸颜值最炸裂的双生悬崖海滩！汽车顺着人工从百米白色石灰岩巨壁间劈出的 S 形悬崖公路一路盘旋直下，车窗外瞬间铺开一面清澈透亮的翡翠白沙滩——<strong>完全不用爬楼梯，下车就是大海！</strong>旁边潘达瓦海滩还雕着整排印度史诗石像壁龛。", "<strong>顺路汇合</strong>：13:10 拍完公路与白沙大片后，车开 20 分钟顺看 Padang Padang / Single Fin，<strong>14:00 精准杀进乌鲁瓦图悬崖无边泳池俱乐部与Erica、Y同学、姐妹 5 人大汇合！</strong>"], "url": "https://www.google.com/maps/search/?api=1&query=Melasti+Beach+Ungasan+Bali", "urlLabel": "导航 ↗"}, {"id": "uluwatu_temple", "region": "uluwatu", "regionLabel": "区域④ · 情人崖南部", "day": "D10 · 12-21 (一) 16:15", "badge": "70 米印度洋绝壁古庙", "invert": false, "imgKey": "exp_uluwatu_cliff", "objPos": "center 20%", "name": "乌鲁瓦图情人崖神庙（Uluwatu）", "enName": "Pura Luhur Uluwatu Cliff Temple", "addr": "Pecatu, South Kuta · 5 人全员汇合核心地标", "price": "门票 IDR 50k (≈¥23 · 含免费紫色沙龙)", "cap": "屹立在 70 米垂直海蚀绝壁之巅的千年乌鲁瓦图海神古庙与印度洋白浪", "tags": [{"t": "5 人全员同框地标", "solid": true}, {"t": "摘下眼镜发夹防猴抢", "solid": false}], "highlights": ["<strong>好玩在哪</strong>：巴厘岛最负盛名的浪漫断崖！70 米高的垂直石灰岩悬崖如利斧劈入翻滚着雪白巨浪的印度洋，11 世纪古庙稳稳悬在崖尖，漫步沿着崖顶延伸的石板观景步道，360° 全是震撼人心的海崖晚霞。", "<strong>防猴最高警报</strong>：情人崖的猴子出了名精明（专抢眼镜、墨镜、手机、人字拖！），进园前把眼镜摘下塞进拉链包，手机握紧别伸向围墙外。"], "url": "https://www.google.com/maps/search/?api=1&query=Uluwatu+Temple+Bali", "urlLabel": "导航 ↗"}, {"id": "kecak_dance", "region": "uluwatu", "regionLabel": "区域④ · 情人崖南部", "day": "D10 · 12-21 (一) 18:00", "badge": "印度洋日落露天剧场", "invert": true, "imgKey": "lm_kecak_dance", "objPos": "center", "name": "情人崖日落卡恰火舞（Kecak）", "enName": "Uluwatu Sunset Kecak & Fire Dance", "addr": "Uluwatu Amphitheater · 神庙园内悬崖露天剧场", "price": "演出票 IDR 150k (≈¥68) · 建议 17:15 进场抢正中海景座", "cap": "金色余晖与熊熊火光中近百名巴厘男舞者人声齐鸣演绎的震撼卡恰火舞", "tags": [{"t": "巴厘人文体验天花板", "solid": true}, {"t": "演完同赴 Kala 海鲜宴", "solid": false}], "highlights": ["<strong>好玩在哪</strong>：全程零乐器伴奏，近百名裸露上身的舞者围坐成圈，用震天动地的 “Cak-Cak-Cak” 人声合唱演绎《罗摩衍那》史诗与白猴哈努曼踏火绝技！背景就是缓缓沉入印度洋的火烧云与晚霞，从黄昏演到星夜火光冲天，全场起鸡皮疙瘩！", "<strong>完美收官</strong>：19:00 散场后全员 5 人 10 分钟车程直奔 <strong>Kala Uluwatu</strong> 吃希腊明火海鲜大餐，晚上同乘 7 座车躺回 Dimora。"], "url": "https://www.google.com/maps/search/?api=1&query=Uluwatu+Kecak+and+Fire+Dance+Bali", "urlLabel": "导航 ↗"}, {"id": "tanah_lot", "region": "uluwatu", "regionLabel": "苍古近郊 · 必看彩蛋", "day": "D02 · 12-13 (日) 16:00 弹性", "badge": "距苍古仅 25 min 海上古庙", "invert": false, "imgKey": "exp_tanahlot", "objPos": "center", "name": "海神庙黄金日落（Tanah Lot）", "enName": "Pura Tanah Lot Sea Temple Sunset", "addr": "Tabanan 海岸 · 距别墅仅 25–30 min 零折返彩蛋", "price": "门票 IDR 75k (≈¥34)", "cap": "伫立在印度洋巨型黑色礁石之上的巴厘岛传奇海神古庙日落剪影", "tags": [{"t": "离别墅最近的国宝级地标", "solid": true}, {"t": "D02 睡饱午后随心去", "solid": false}], "highlights": ["<strong>好玩在哪</strong>：既然住苍古，绝不能错过离家仅 25 分钟的巴厘岛头号海上神庙！涨潮时整座 16 世纪古庙化为海中孤岛，惊涛拍碎在黑色礁石上；退潮时可走下礁石近距离仰望。悬崖上排满面海露台咖啡馆，点杯椰子看粉紫霞光包裹剪影美到封神。", "<strong>懒人节奏</strong>：D02 睡到 11:00 吃 Crate 早午餐 + 做完 Goldust 24K 护理，15:45 慢悠悠打 Grab 来看场黄金日落再回苍古吃晚饭，轻松又高级！"], "url": "https://www.google.com/maps/search/?api=1&query=Tanah+Lot+Temple+Bali", "urlLabel": "导航 ↗"}];
+
+    let activeLandmarkFilter = "all";
+    let visibleLandmarks = LANDMARKS;
+
+    function renderLandmarks() {
+      const lRoot = document.getElementById("landmarksRoot");
+      if (!lRoot) return;
+      visibleLandmarks = LANDMARKS.filter(l => activeLandmarkFilter === "all" || l.region === activeLandmarkFilter);
+      const cols = makeColumns(lRoot, getColCount(3));
+      visibleLandmarks.forEach((l, idx) => {
+        const realIdx = LANDMARKS.findIndex(x => x.id === l.id);
+        const card = document.createElement("article");
+        card.className = `d-card ${l.invert ? "invert" : ""}`;
+        card.innerHTML = `
+          <button class="g-hero-btn" type="button" data-lidx="${realIdx}" title="点击全屏查看：${l.name}">
+            <img src="${LANDMARK_PHOTOS[l.imgKey] || ""}" alt="${l.name} 实景照片" loading="lazy" style="object-position:${l.objPos || "center"};" />
+            <span class="g-badge-tr">${l.badge}</span>
+            <span class="d-photo-label">${l.regionLabel}</span>
+          </button>
+          <div class="d-body">
+            <div class="d-top">
+              <span class="tabular">${l.day}</span>
+              <span>${l.region.toUpperCase()}</span>
+            </div>
+            <h3 class="d-name">${l.name}</h3>
+            <div class="d-area">${l.addr}</div>
+            <div class="g-meta-row">
+              <span>${l.price}</span>
+              <a class="link-pill" href="${l.url}" target="_blank" rel="noopener" style="font-size:11px;padding:3px 9px;">${l.urlLabel}</a>
+            </div>
+            <div class="m-tags" style="margin-bottom:12px;">
+              ${l.tags.map(tg => `<span class="m-tag ${tg.solid ? "solid" : ""}">${tg.t}</span>`).join("")}
+            </div>
+            <ul class="d-dish-list">
+              ${l.highlights.map(h => `<li>${h}</li>`).join("")}
+            </ul>
+          </div>
+        `;
+        card.querySelector(".g-hero-btn").addEventListener("click", () => openLandmarkLightbox(realIdx));
+        cols[idx % cols.length].appendChild(card);
+      });
+    }
+
+    document.querySelectorAll("#landmarkFilterGroup .chip-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#landmarkFilterGroup .chip-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeLandmarkFilter = btn.dataset.lfilter;
+        renderLandmarks();
+      });
+    });
+
     /* ---------- D08 TULAMBEN DIVING REAL PHOTO STRIP ---------- */
     const DIVE_PHOTOS = [
-      { id: "liberty", label: "USAT Liberty 二战沉船 · 5–30m", cap: "图兰奔 120 米长二战沉船核心区（6–18m 完美适配 OW 证与 5m 浅滩浮潜）", src: "./images/dive_liberty.jpg" },
-      { id: "anemone", label: "船体巨海葵与红海扇生态", cap: "USAT Liberty 船体附生荧光绿巨海葵、小丑鱼与软珊瑚群落（实拍）", src: "./images/dive_anemone.jpg" },
-      { id: "turtle", label: "礁石绿海龟与清透暖水", cap: "12 月水温 27–29°C 暖流海域常见海龟、隆头鹦哥鱼群与世界级黑沙微距", src: "./images/dive_turtle.jpg" }
+      { id: "liberty", label: "USAT Liberty 二战沉船 · 5–30m", cap: "图兰奔 120 米长二战沉船核心区（6–18m 完美适配 OW 证与 5m 浅滩浮潜）", src: "images/bali_080_6986725a1008.jpg" },
+      { id: "anemone", label: "船体巨海葵与红海扇生态", cap: "USAT Liberty 船体附生荧光绿巨海葵、小丑鱼与软珊瑚群落（实拍）", src: "images/bali_081_4cc56cd83cb6.jpg" },
+      { id: "turtle", label: "礁石绿海龟与清透暖水", cap: "12 月水温 27–29°C 暖流海域常见海龟、隆头鹦哥鱼群与世界级黑沙微距", src: "images/bali_082_756e45319d19.jpg" }
     ];
     function renderDivePhotos() {
       const root = document.getElementById("divePhotoStrip");
@@ -3357,19 +4073,30 @@
     const lbSub = document.getElementById("lbSub");
     const lbBtnEnv = document.getElementById("lbBtnEnv");
     const lbBtnDish = document.getElementById("lbBtnDish");
-    let lbContext = "dining"; // "dining" | "villa" | "gym" | "wellness" | "dive"
+    let lbContext = "dining"; // "dining" | "villa" | "villa2" | "gym" | "wellness" | "dive"
     let lbCurrent = null;
     let lbMode = "env";
     let lbVillaIdx = 0;
+    let lbVilla2Idx = 0;
     let lbGymIdx = 0;
     let lbWellIdx = 0;
     let lbDiveIdx = 0;
+    let lbLandmarkIdx = 0;
 
     function updateLightbox() {
       if (lbContext === "villa") {
         const p = VILLA_PHOTOS[lbVillaIdx];
         lbImg.src = p.src;
-        lbTitle.textContent = `坎古 2卧私人泳池别墅 · ${p.label} (${lbVillaIdx + 1}/${VILLA_PHOTOS.length})`;
+        lbTitle.textContent = `Villa Nanu 3 by Balimmo · ${p.label} (${lbVillaIdx + 1}/${VILLA_PHOTOS.length})`;
+        lbSub.textContent = p.cap;
+        lbBtnEnv.textContent = "上一张 ←";
+        lbBtnDish.textContent = "下一张 →";
+        lbBtnEnv.classList.remove("active");
+        lbBtnDish.classList.remove("active");
+      } else if (lbContext === "villa2") {
+        const p = VILLA2_PHOTOS[lbVilla2Idx];
+        lbImg.src = p.src;
+        lbTitle.textContent = `Dimora 三卧室泳池别墅 (Echo Beach) · ${p.label} (${lbVilla2Idx + 1}/${VILLA2_PHOTOS.length})`;
         lbSub.textContent = p.cap;
         lbBtnEnv.textContent = "上一张 ←";
         lbBtnDish.textContent = "下一张 →";
@@ -3402,6 +4129,15 @@
         lbBtnDish.textContent = "下一张 →";
         lbBtnEnv.classList.remove("active");
         lbBtnDish.classList.remove("active");
+      } else if (lbContext === "landmark") {
+        const lm = LANDMARKS[lbLandmarkIdx];
+        lbImg.src = LANDMARK_PHOTOS[lm.imgKey] || "";
+        lbTitle.textContent = `${lm.name} · ${lm.day} (${lbLandmarkIdx + 1}/${LANDMARKS.length})`;
+        lbSub.textContent = `${lm.cap} · ${lm.price}`;
+        lbBtnEnv.textContent = "上一景点 ←";
+        lbBtnDish.textContent = "下一景点 →";
+        lbBtnEnv.classList.remove("active");
+        lbBtnDish.classList.remove("active");
       } else if (lbCurrent) {
         const photos = DINING_PHOTOS[lbCurrent.id] || {};
         lbImg.src = photos[lbMode] || "";
@@ -3429,6 +4165,13 @@
       lb.classList.remove("hidden");
     }
 
+    function openVilla2Lightbox(idx) {
+      lbContext = "villa2";
+      lbVilla2Idx = ((idx % VILLA2_PHOTOS.length) + VILLA2_PHOTOS.length) % VILLA2_PHOTOS.length;
+      updateLightbox();
+      lb.classList.remove("hidden");
+    }
+
     function openGymLightbox(idx) {
       lbContext = "gym";
       lbGymIdx = ((idx % GYMS.length) + GYMS.length) % GYMS.length;
@@ -3450,39 +4193,55 @@
       lb.classList.remove("hidden");
     }
 
+    function openLandmarkLightbox(idx) {
+      lbContext = "landmark";
+      lbLandmarkIdx = ((idx % LANDMARKS.length) + LANDMARKS.length) % LANDMARKS.length;
+      updateLightbox();
+      lb.classList.remove("hidden");
+    }
+
     function closeLightbox() { lb.classList.add("hidden"); }
     lbBtnEnv.addEventListener("click", () => {
       if (lbContext === "villa") openVillaLightbox(lbVillaIdx - 1);
+      else if (lbContext === "villa2") openVilla2Lightbox(lbVilla2Idx - 1);
       else if (lbContext === "gym") openGymLightbox(lbGymIdx - 1);
       else if (lbContext === "wellness") openWellnessLightbox(lbWellIdx - 1);
       else if (lbContext === "dive") openDiveLightbox(lbDiveIdx - 1);
+      else if (lbContext === "landmark") openLandmarkLightbox(lbLandmarkIdx - 1);
       else { lbMode = "env"; updateLightbox(); }
     });
     lbBtnDish.addEventListener("click", () => {
       if (lbContext === "villa") openVillaLightbox(lbVillaIdx + 1);
+      else if (lbContext === "villa2") openVilla2Lightbox(lbVilla2Idx + 1);
       else if (lbContext === "gym") openGymLightbox(lbGymIdx + 1);
       else if (lbContext === "wellness") openWellnessLightbox(lbWellIdx + 1);
       else if (lbContext === "dive") openDiveLightbox(lbDiveIdx + 1);
+      else if (lbContext === "landmark") openLandmarkLightbox(lbLandmarkIdx + 1);
       else { lbMode = "dish"; updateLightbox(); }
     });
     document.getElementById("lbClose").addEventListener("click", closeLightbox);
     document.getElementById("openVillaTourBtn").addEventListener("click", () => openVillaLightbox(0));
+    document.getElementById("openVilla2TourBtn").addEventListener("click", () => openVilla2Lightbox(0));
     lb.addEventListener("click", e => { if (e.target === lb) closeLightbox(); });
     document.addEventListener("keydown", e => {
       if (lb.classList.contains("hidden")) return;
       if (e.key === "Escape") closeLightbox();
       if (e.key === "ArrowLeft") {
         if (lbContext === "villa") openVillaLightbox(lbVillaIdx - 1);
+        else if (lbContext === "villa2") openVilla2Lightbox(lbVilla2Idx - 1);
         else if (lbContext === "gym") openGymLightbox(lbGymIdx - 1);
         else if (lbContext === "wellness") openWellnessLightbox(lbWellIdx - 1);
         else if (lbContext === "dive") openDiveLightbox(lbDiveIdx - 1);
+      else if (lbContext === "landmark") openLandmarkLightbox(lbLandmarkIdx - 1);
         else { lbMode = "env"; updateLightbox(); }
       }
       if (e.key === "ArrowRight") {
         if (lbContext === "villa") openVillaLightbox(lbVillaIdx + 1);
+        else if (lbContext === "villa2") openVilla2Lightbox(lbVilla2Idx + 1);
         else if (lbContext === "gym") openGymLightbox(lbGymIdx + 1);
         else if (lbContext === "wellness") openWellnessLightbox(lbWellIdx + 1);
         else if (lbContext === "dive") openDiveLightbox(lbDiveIdx + 1);
+      else if (lbContext === "landmark") openLandmarkLightbox(lbLandmarkIdx + 1);
         else { lbMode = "dish"; updateLightbox(); }
       }
     });
@@ -3550,6 +4309,7 @@
       if (c !== lastCols) {
         lastCols = c;
         renderMasonry();
+        renderLandmarks();
         renderGyms();
         renderWellness();
         renderDining();
@@ -3557,8 +4317,10 @@
       }
     });
     renderVillaGallery();
+    renderVilla2Gallery();
     renderDivePhotos();
     renderMasonry();
+    renderLandmarks();
     renderGyms();
     renderWellness();
     renderDining();
