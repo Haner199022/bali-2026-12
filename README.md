@@ -4,6 +4,7 @@ Monochrome Apple × 1mage.ai Masonry interactive travel handbook for the Decembe
 
 - **Live Site**: https://haner199022.github.io/bali-2026-12/
 - **Highlights**:
+  - Live Open-Meteo weather for Canggu, Ubud, Lovina, Padang Bai, Nusa Penida, and Uluwatu, with 12-hour rain outlook and December 12–22 daily forecasts
   - 11-day 5-person dual-villa masonry itinerary (`Villa Nanu 3` + Echo Beach `Dimora`)
   - Late-riser (`11:00+`) 4-Region Classic Landmarks Visual Gallery (**21 verified real photos**: Ubud, Lovina & North Bali, Nusa Penida East & West, Uluwatu & Tanah Lot) with full-screen lightbox
   - 6 Canggu free social run clubs + 9 open-air bamboo HYROX/CrossFit/dance/climbing/surf venues + 9 stretch/spa/meditation sanctuaries

@@ -1595,6 +1595,172 @@
       background: rgba(255, 255, 255, 0.13);
     }
 
+    .weather-panel {
+      margin: 0 0 16px;
+      border-radius: var(--r-card);
+      background: var(--bg-white);
+      overflow: hidden;
+      text-align: left;
+      scroll-margin-top: 84px;
+    }
+    .weather-head {
+      padding: 26px 28px 18px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .weather-head h2 {
+      margin: 0;
+      font-size: 23px;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+    }
+    .weather-status {
+      flex-shrink: 0;
+      padding-top: 4px;
+      color: var(--ink-light);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+    .weather-locations {
+      display: flex;
+      gap: 8px;
+      padding: 0 28px 22px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .weather-locations::-webkit-scrollbar, .weather-days::-webkit-scrollbar { display: none; }
+    .weather-location {
+      flex-shrink: 0;
+      border: 1px solid var(--line-light);
+      border-radius: var(--r-pill);
+      padding: 7px 13px;
+      background: var(--bg-canvas);
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .weather-location.active {
+      border-color: var(--bg-black);
+      background: var(--bg-black);
+      color: var(--ink-on-dark);
+    }
+    .weather-location:focus-visible, .weather-refresh:focus-visible {
+      outline: 2px solid var(--ink-black);
+      outline-offset: 3px;
+    }
+    .weather-current {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 32px;
+      padding: 30px 28px;
+      background: var(--bg-black);
+      color: var(--ink-on-dark);
+    }
+    .weather-place {
+      color: var(--ink-on-dark-muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .weather-reading { display: flex; align-items: flex-start; margin: 10px 0 6px; }
+    .weather-temp {
+      font-size: clamp(58px, 8vw, 88px);
+      font-weight: 650;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+    }
+    .weather-unit { margin: 5px 0 0 8px; font-size: 22px; font-weight: 500; }
+    .weather-summary { color: var(--ink-on-dark-muted); font-size: 13px; }
+    .weather-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-content: center;
+    }
+    .weather-metric { padding: 12px 0 12px 22px; border-left: 1px solid var(--line-dark); }
+    .weather-metric-label { color: var(--ink-on-dark-muted); font-size: 11px; }
+    .weather-metric-value {
+      margin-top: 3px;
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .weather-hourly-wrap { padding: 22px 28px 24px; border-bottom: 1px solid var(--line-light); }
+    .weather-subhead {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 15px;
+      color: var(--ink-light);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .weather-hourly { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .weather-hour { padding: 0 14px; border-left: 1px solid var(--line-light); }
+    .weather-hour:first-child { padding-left: 0; border-left: 0; }
+    .weather-hour-time { color: var(--ink-light); font-family: var(--font-mono); font-size: 11px; }
+    .weather-hour-rain { margin-top: 5px; font-family: var(--font-mono); font-size: 17px; font-weight: 650; }
+    .weather-hour-temp { margin-top: 2px; color: var(--ink-muted); font-size: 11px; }
+    .weather-forecast { padding: 22px 0 0; }
+    .weather-forecast .weather-subhead { padding: 0 28px; }
+    .weather-days {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(94px, 1fr);
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      scrollbar-width: none;
+      border-top: 1px solid var(--line-light);
+      border-bottom: 1px solid var(--line-light);
+    }
+    .weather-day {
+      min-height: 178px;
+      padding: 16px 13px;
+      border-left: 1px solid var(--line-light);
+      scroll-snap-align: start;
+    }
+    .weather-day:first-child { border-left: 0; }
+    .weather-day.is-today { background: var(--bg-black); color: var(--ink-on-dark); }
+    .weather-day-top { display: flex; justify-content: space-between; gap: 5px; font-family: var(--font-mono); font-size: 10px; }
+    .weather-day-date { color: var(--ink-light); }
+    .weather-day.is-today .weather-day-date, .weather-day.is-today .weather-day-rain { color: var(--ink-on-dark-muted); }
+    .weather-day-icon { height: 34px; margin: 15px 0 8px; }
+    .weather-day-icon svg { width: 29px; height: 29px; }
+    .weather-day-name { min-height: 18px; color: inherit; font-size: 11px; }
+    .weather-day-temps { margin-top: 6px; font-family: var(--font-mono); font-size: 15px; font-weight: 650; white-space: nowrap; }
+    .weather-day-temps span { color: var(--ink-light); font-size: 12px; font-weight: 400; }
+    .weather-day-rain { margin-top: 7px; color: var(--ink-muted); font-family: var(--font-mono); font-size: 10px; }
+    .weather-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 28px;
+      color: var(--ink-light);
+      font-size: 10.5px;
+    }
+    .weather-source a { text-decoration: underline; text-underline-offset: 3px; }
+    .weather-refresh {
+      flex-shrink: 0;
+      border: 0;
+      padding: 4px 0;
+      background: transparent;
+      color: var(--ink-black);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .weather-empty { padding: 28px; color: var(--ink-muted); font-size: 13px; }
+
     .hidden { display: none !important; }
     .table-scroll { overflow-x: auto; }
 
@@ -1611,6 +1777,7 @@
       .bento.span-3, .bento.span-4 { grid-column: span 6; }
       .bento.span-8 { grid-column: span 12; }
       .flight-strip { grid-template-columns: repeat(2, 1fr); }
+      .weather-days { grid-auto-columns: minmax(92px, 1fr); }
       .calc-grid { grid-template-columns: 1fr; }
       .pax-row { grid-template-columns: repeat(2, 1fr); }
     }
@@ -1623,6 +1790,20 @@
       .nav-badge { display: none; }
       .stage-black { padding: 24px 18px; border-radius: 22px; }
       .hero { padding: 48px 0 32px; }
+      .weather-head { padding: 22px 20px 16px; }
+      .weather-head h2 { font-size: 20px; }
+      .weather-status { max-width: 105px; text-align: right; }
+      .weather-locations { padding: 0 20px 18px; }
+      .weather-current { grid-template-columns: 1fr; gap: 20px; padding: 26px 20px; }
+      .weather-metric { padding: 10px 14px 10px 0; border-left: 0; }
+      .weather-metric:nth-child(even) { padding-left: 16px; border-left: 1px solid var(--line-dark); }
+      .weather-hourly-wrap { padding: 20px; }
+      .weather-hourly { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 20px; }
+      .weather-hour { padding: 0 12px; }
+      .weather-hour:nth-child(4) { padding-left: 0; border-left: 0; }
+      .weather-forecast .weather-subhead { padding: 0 20px; }
+      .weather-days { grid-auto-columns: 94px; }
+      .weather-foot { align-items: flex-start; padding: 14px 20px; }
     }
     @media print {
       .nav-shell, .hero-cta-row, .pill-bar, .calc-box { display: none !important; }
@@ -1642,6 +1823,7 @@
       </div>
       <nav class="nav-links">
         <a href="#overview">总览</a>
+        <a href="#weather">实时天气</a>
         <a href="#villa">住所</a>
         <a href="#waterfall">11天行程</a>
         <a href="#landmarks">四大景区</a>
@@ -1667,6 +1849,49 @@
       <div class="hero-cta-row">
         <a class="pill-btn solid" href="#waterfall">探索 11 天瀑布流</a>
         <a class="pill-btn outline" href="#packing">打开打包与行前清单</a>
+      </div>
+
+      <div class="weather-panel" id="weather" aria-labelledby="weatherTitle" aria-busy="true">
+        <div class="weather-head">
+          <div>
+            <div class="b-eyebrow">Live Bali Weather · 12.12—12.22</div>
+            <h2 id="weatherTitle">巴厘岛天气，按目的地看。</h2>
+          </div>
+          <div class="weather-status" id="weatherStatus" role="status" aria-live="polite">正在连接实时天气</div>
+        </div>
+        <div class="weather-locations" role="group" aria-label="选择天气目的地">
+          <button class="weather-location active" type="button" data-weather-location="canggu" aria-pressed="true">苍古</button>
+          <button class="weather-location" type="button" data-weather-location="ubud" aria-pressed="false">乌布</button>
+          <button class="weather-location" type="button" data-weather-location="lovina" aria-pressed="false">罗威纳</button>
+          <button class="weather-location" type="button" data-weather-location="padangbai" aria-pressed="false">巴丹拜</button>
+          <button class="weather-location" type="button" data-weather-location="penida" aria-pressed="false">佩尼达</button>
+          <button class="weather-location" type="button" data-weather-location="uluwatu" aria-pressed="false">乌鲁瓦图</button>
+        </div>
+        <div class="weather-current">
+          <div>
+            <div class="weather-place" id="weatherPlace">苍古 · Canggu</div>
+            <div class="weather-reading"><span class="weather-temp" id="weatherTemp">--</span><span class="weather-unit">°C</span></div>
+            <div class="weather-summary" id="weatherSummary">正在获取实时天气与今日日出日落</div>
+          </div>
+          <div class="weather-metrics">
+            <div class="weather-metric"><div class="weather-metric-label">体感温度</div><div class="weather-metric-value" id="weatherFeels">--°</div></div>
+            <div class="weather-metric"><div class="weather-metric-label">相对湿度</div><div class="weather-metric-value" id="weatherHumidity">--%</div></div>
+            <div class="weather-metric"><div class="weather-metric-label">当前风速</div><div class="weather-metric-value" id="weatherWind">-- km/h</div></div>
+            <div class="weather-metric"><div class="weather-metric-label">今日最高降雨概率</div><div class="weather-metric-value" id="weatherRainToday">--%</div></div>
+          </div>
+        </div>
+        <div class="weather-hourly-wrap">
+          <div class="weather-subhead"><span>未来 12 小时 · 每 2 小时</span><span>降雨概率 / 气温</span></div>
+          <div class="weather-hourly" id="weatherHourly"></div>
+        </div>
+        <div class="weather-forecast">
+          <div class="weather-subhead"><span>旅行 11 天逐日预报</span><span>高温 / 低温 · 日内最高降雨概率</span></div>
+          <div class="weather-days tabular" id="weatherDays"><div class="weather-empty">正在加载 12 月 12–22 日天气预报…</div></div>
+        </div>
+        <div class="weather-foot">
+          <div class="weather-source"><span id="weatherUpdated">印尼中部时间 WITA · UTC+8</span> · 数据 <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo ↗</a></div>
+          <button class="weather-refresh" id="weatherRefresh" type="button">刷新天气</button>
+        </div>
       </div>
 
       <!-- APPLE BENTO GRID (PURE B&W) -->
@@ -2695,7 +2920,7 @@
   </div>
 
   <footer>
-    BALI 2026.12 PLAN A · 6-PAX DUAL-VILLA EDITION · MONOCHROME APPLE × 1MAGE.AI MASONRY · UPDATED 2026-12-10
+    BALI 2026.12 PLAN A · 6-PAX DUAL-VILLA EDITION · MONOCHROME APPLE × 1MAGE.AI MASONRY · UPDATED 2026-12-11
   </footer>
 
   <script>
@@ -4248,6 +4473,135 @@
         renderDining();
       });
     });
+
+    const WEATHER_LOCATIONS = {
+      canggu: { name: "苍古", en: "Canggu", lat: -8.6478, lon: 115.1385 },
+      ubud: { name: "乌布", en: "Ubud", lat: -8.5069, lon: 115.2625 },
+      lovina: { name: "罗威纳", en: "Lovina", lat: -8.1606, lon: 115.0301 },
+      padangbai: { name: "巴丹拜", en: "Padang Bai", lat: -8.5306, lon: 115.5073 },
+      penida: { name: "佩尼达", en: "Nusa Penida", lat: -8.6780, lon: 115.4510 },
+      uluwatu: { name: "乌鲁瓦图", en: "Uluwatu", lat: -8.8291, lon: 115.0849 }
+    };
+    const WEATHER_TRIP_DATES = Array.from({ length: 11 }, (_, i) => `2026-12-${String(i + 12).padStart(2, "0")}`);
+    const weatherPanel = document.getElementById("weather");
+    let activeWeatherLocation = "canggu";
+    let renderedWeatherLocation = "";
+    let weatherRequestId = 0;
+
+    function weatherText(code) {
+      if (code === 0) return "晴";
+      if (code === 1) return "大致晴朗";
+      if (code === 2) return "局部多云";
+      if (code === 3) return "阴";
+      if ([45, 48].includes(code)) return "雾";
+      if ([51, 53, 55, 56, 57].includes(code)) return "毛毛雨";
+      if ([61, 80].includes(code)) return "小阵雨";
+      if ([63, 81].includes(code)) return "阵雨";
+      if ([65, 82].includes(code)) return "强阵雨";
+      if ([95, 96, 99].includes(code)) return "雷雨";
+      return "天气多变";
+    }
+
+    function weatherIcon(code) {
+      let shape = `<circle cx="16" cy="16" r="6"/><path d="M16 2v3M16 27v3M2 16h3M27 16h3M6.1 6.1l2.1 2.1M23.8 23.8l2.1 2.1M25.9 6.1l-2.1 2.1M8.2 23.8l-2.1 2.1"/>`;
+      if ([2, 3].includes(code)) shape = `<path d="M9 24h15a6 6 0 0 0 .8-11.9A8 8 0 0 0 9.4 10 7 7 0 0 0 9 24Z"/>`;
+      if ([1, 45, 48].includes(code)) shape = `<circle cx="12" cy="12" r="5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M4 25h24M7 29h18"/>`;
+      if ([51, 53, 55, 56, 57, 61, 63, 65, 80, 81, 82].includes(code)) shape = `<path d="M8 20h16a5 5 0 0 0 .7-9.9A7 7 0 0 0 11.3 8 6 6 0 0 0 8 20ZM11 24l-1 3M17 24l-1 3M23 24l-1 3"/>`;
+      if ([95, 96, 99].includes(code)) shape = `<path d="M8 19h16a5 5 0 0 0 .7-9.9A7 7 0 0 0 11.3 7 6 6 0 0 0 8 19ZM17 20l-4 6h4l-2 5 7-8h-4l3-3"/>`;
+      return `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shape}</svg>`;
+    }
+
+    function renderWeather(data) {
+      const location = WEATHER_LOCATIONS[activeWeatherLocation];
+      const current = data.current;
+      const currentDate = current.time.slice(0, 10);
+      const todayIndex = Math.max(0, data.daily.time.indexOf(currentDate));
+      const rainToday = data.daily.precipitation_probability_max[todayIndex];
+      const sunrise = data.daily.sunrise[todayIndex]?.slice(11, 16) || "--:--";
+      const sunset = data.daily.sunset[todayIndex]?.slice(11, 16) || "--:--";
+
+      document.getElementById("weatherPlace").textContent = `${location.name} · ${location.en}`;
+      document.getElementById("weatherTemp").textContent = Math.round(current.temperature_2m);
+      document.getElementById("weatherSummary").textContent = `${weatherText(current.weather_code)} · 日出 ${sunrise} · 日落 ${sunset}`;
+      document.getElementById("weatherFeels").textContent = `${Math.round(current.apparent_temperature)}°`;
+      document.getElementById("weatherHumidity").textContent = `${Math.round(current.relative_humidity_2m)}%`;
+      document.getElementById("weatherWind").textContent = `${Math.round(current.wind_speed_10m)} km/h`;
+      document.getElementById("weatherRainToday").textContent = rainToday == null ? "--%" : `${Math.round(rainToday)}%`;
+      document.getElementById("weatherUpdated").textContent = `观测 ${current.time.slice(11, 16)} WITA · 每 10 分钟自动刷新`;
+
+      const currentHour = `${current.time.slice(0, 13)}:00`;
+      let hourlyStart = data.hourly.time.indexOf(currentHour);
+      if (hourlyStart < 0) hourlyStart = Math.max(0, data.hourly.time.findIndex(time => time >= current.time));
+      document.getElementById("weatherHourly").innerHTML = Array.from({ length: 6 }, (_, position) => {
+        const index = hourlyStart + position * 2;
+        if (index >= data.hourly.time.length) return "";
+        const probability = data.hourly.precipitation_probability[index];
+        const temperature = data.hourly.temperature_2m[index];
+        return `<div class="weather-hour"><div class="weather-hour-time">${position === 0 ? "现在" : data.hourly.time[index].slice(11, 16)}</div><div class="weather-hour-rain">${probability == null ? "--" : Math.round(probability)}%</div><div class="weather-hour-temp">${temperature == null ? "--" : Math.round(temperature)}°C</div></div>`;
+      }).join("");
+
+      const days = WEATHER_TRIP_DATES.map((date, tripIndex) => ({ date, tripIndex, index: data.daily.time.indexOf(date) })).filter(day => day.index >= 0);
+      document.getElementById("weatherDays").innerHTML = days.length ? days.map(day => {
+        const i = day.index;
+        const weekday = `周${["日", "一", "二", "三", "四", "五", "六"][new Date(`${day.date}T00:00:00Z`).getUTCDay()]}`;
+        const rain = data.daily.precipitation_probability_max[i];
+        const rainSum = data.daily.precipitation_sum[i];
+        return `<div class="weather-day ${day.date === currentDate ? "is-today" : ""}"><div class="weather-day-top"><span>D${String(day.tripIndex + 1).padStart(2, "0")}</span><span>${weekday}</span></div><div class="weather-day-date">${day.date.slice(5).replace("-", ".")}</div><div class="weather-day-icon">${weatherIcon(data.daily.weather_code[i])}</div><div class="weather-day-name">${weatherText(data.daily.weather_code[i])}</div><div class="weather-day-temps">${Math.round(data.daily.temperature_2m_max[i])}° <span>/ ${Math.round(data.daily.temperature_2m_min[i])}°</span></div><div class="weather-day-rain">雨 ${rain == null ? "--" : Math.round(rain)}% · ${rainSum == null ? "--" : rainSum.toFixed(1)}mm</div></div>`;
+      }).join("") : `<div class="weather-empty">旅行日期暂不在可预报范围内，请临近出行时刷新。</div>`;
+      renderedWeatherLocation = activeWeatherLocation;
+    }
+
+    async function loadWeather() {
+      const requestId = ++weatherRequestId;
+      const location = WEATHER_LOCATIONS[activeWeatherLocation];
+      weatherPanel.setAttribute("aria-busy", "true");
+      document.getElementById("weatherStatus").textContent = "正在更新实时天气";
+      const params = new URLSearchParams({
+        latitude: location.lat,
+        longitude: location.lon,
+        current: "temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m",
+        hourly: "temperature_2m,precipitation_probability,weather_code",
+        daily: "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,sunrise,sunset",
+        timezone: "Asia/Makassar",
+        forecast_days: "16"
+      });
+      try {
+        const response = await fetch(`https://api.open-meteo.com/v1/forecast?${params}`);
+        if (!response.ok) throw new Error(`Weather HTTP ${response.status}`);
+        const data = await response.json();
+        if (!data.current || !data.hourly || !data.daily) throw new Error("Incomplete weather data");
+        if (requestId !== weatherRequestId) return;
+        renderWeather(data);
+        document.getElementById("weatherStatus").textContent = "LIVE · 实时数据已更新";
+      } catch (error) {
+        if (requestId !== weatherRequestId) return;
+        document.getElementById("weatherStatus").textContent = "更新失败 · 请刷新重试";
+        if (renderedWeatherLocation !== activeWeatherLocation) {
+          document.getElementById("weatherTemp").textContent = "--";
+          document.getElementById("weatherSummary").textContent = "暂时无法连接天气服务，请稍后刷新";
+          document.getElementById("weatherHourly").innerHTML = "";
+          document.getElementById("weatherDays").innerHTML = `<div class="weather-empty">天气数据加载失败，请检查网络后点击“刷新天气”。</div>`;
+        }
+      } finally {
+        if (requestId === weatherRequestId) weatherPanel.setAttribute("aria-busy", "false");
+      }
+    }
+
+    document.querySelectorAll("[data-weather-location]").forEach(button => {
+      button.addEventListener("click", () => {
+        if (button.dataset.weatherLocation === activeWeatherLocation && renderedWeatherLocation) return;
+        activeWeatherLocation = button.dataset.weatherLocation;
+        document.querySelectorAll("[data-weather-location]").forEach(item => {
+          const selected = item === button;
+          item.classList.toggle("active", selected);
+          item.setAttribute("aria-pressed", String(selected));
+        });
+        loadWeather();
+      });
+    });
+    document.getElementById("weatherRefresh").addEventListener("click", loadWeather);
+    loadWeather();
+    window.setInterval(() => { if (!document.hidden) loadWeather(); }, 600000);
 
     /* Init & Responsive Resize Re-pack */
     let lastCols = getColCount(3);
